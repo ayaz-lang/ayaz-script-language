@@ -6,7 +6,7 @@ There was [a first one](first-engine.md), in C#. It was the teacher of this one,
 
 ## Where it stands
 
-Everything is written. Alper has read none of the parts yet, and a part is finished only when he says that he understands it.
+Everything is written. Claude wrote all of it, and the tests hold it. Alper has read it, but nobody has gone through it step by step yet to see whether the logic holds. Whoever knows Rust: this is where your eyes are worth the most.
 
 ```
 cd rust
@@ -81,4 +81,4 @@ A rule that no machine looks after is forgotten. So each one says who does. The 
 | 10 | What is new in the language stands in `docs` with its examples before it is built | we |
 | 11 | **Everything says what it is for,** in simple English: every file, class, field and function, also those that nobody sees from outside. Not what the code does, that stands there, but why, and with an example where one helps | `cargo clippy` |
 
-**A part is finished** when the tests pass and Alper has read it and says that he understands it. The second one matters more: a long function can be cut in two without any sense, and only somebody who reads sees that.
+**A part is finished** when the tests pass and a person has gone through it and says that he understands it. The second one matters more: a long function can be cut in two without any sense, and only somebody who reads sees that.
