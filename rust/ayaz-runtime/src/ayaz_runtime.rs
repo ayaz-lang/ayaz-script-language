@@ -31,6 +31,8 @@ mod ayaz_clock;
 mod ayaz_ending;
 /// Finds out whom the host means.
 mod ayaz_finding;
+/// The `where` of a measure, for a drawing.
+mod ayaz_gate;
 /// `repeat`.
 mod ayaz_going_round;
 /// Goes through many things.
@@ -86,6 +88,7 @@ mod ayaz_writing;
 
 pub use ayaz_argument::{AyazArgument, AyazArgumentValue};
 pub use ayaz_asked::{AyazAsk, AyazAsked};
+pub use ayaz_gate::{AyazGate, AyazGateSign, AyazStand};
 pub use ayaz_holding::AyazPace;
 pub use ayaz_home::{AyazHome, AyazRefusal};
 pub use ayaz_listening::AyazListened;

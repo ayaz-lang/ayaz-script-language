@@ -131,3 +131,41 @@ fn a_measure_can_be_looked_at() -> Result<(), AyazRefusal> {
     assert_eq!(seen(&runtime), [nearest, alive]);
     Ok(())
 }
+
+/// The `where` can be drawn as gates, and one sees what comes out of each of them for everybody.
+#[test]
+fn a_where_is_made_of_gates() -> Result<(), AyazRefusal> {
+    let choice = "measure many Wolf hungry\n   select x\n   from forest.wolf()\n   \
+                  where x.is_near() and (not x.likes(x) or x.health() > 2)\nend measure\n";
+    let work = ["each wolf from hungry", "   wolf.howl()", "end each"];
+    let sing = script("Sing", "forest.night_came", &work);
+    let (mut runtime, _) = forest(&format!("{choice}{sing}"))?;
+    let mut home = runtime.at(HOME);
+    home.set_things("forest.wolf()", &["anna", "ben"])?;
+    home.set("anna.is_near()", true)?;
+    home.set("anna.likes(anna)", true)?;
+    home.set_number("anna.health()", AyazNumber::from(5))?;
+    home.set("ben.is_near()", false)?;
+    let all = runtime.measures();
+    let gate = all.first().and_then(|own| own.gate.as_ref());
+    let mut open: Vec<_> = gate.into_iter().collect();
+    let mut seen = Vec::new();
+    while let Some(gate) = open.pop() {
+        let stands: Vec<_> = gate.stands.iter().map(|one| one.is).collect();
+        let shown = gate.stands.first().and_then(|one| one.shown.clone());
+        seen.push((format!("{:?}", gate.sign), gate.text.as_str(), stands, shown));
+        open.extend(gate.inside.iter().rev());
+    }
+    let (yes, no) = (Some(true), Some(false));
+    let whole = "x.is_near() and (not x.likes(x) or x.health() > 2)";
+    let expected = [
+        ("And", whole, vec![yes, no], None),
+        ("Ask", "x.is_near()", vec![yes, no], None),
+        ("Or", "not x.likes(x) or x.health() > 2", vec![yes, None], None),
+        ("Not", "not x.likes(x)", vec![no, None], None),
+        ("Ask", "x.likes(x)", vec![yes, None], None),
+        ("Compare", "x.health() > 2", vec![yes, None], Some("5 > 2".to_string())),
+    ];
+    assert_eq!(seen, expected.map(|(sign, text, is, shown)| (sign.to_string(), text, is, shown)));
+    Ok(())
+}

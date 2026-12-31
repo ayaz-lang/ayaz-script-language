@@ -1,3 +1,4 @@
+use crate::ayaz_gate::AyazGate;
 use crate::ayaz_sight::{AyazSight, AyazSilence};
 use crate::{AyazRuntime, AyazThing};
 use ayaz_analyzer::{
@@ -23,6 +24,8 @@ pub struct AyazMeasured {
     pub among: Vec<AyazMember>,
     /// Those of them whom it has chosen, in their order.
     pub chosen: Vec<String>,
+    /// Its `where`, if it has one.
+    pub gate: Option<AyazGate>,
 }
 
 /// One of the many whom a measure goes through.
@@ -52,13 +55,16 @@ impl AyazRuntime {
             is: is.ok(),
             among: Vec::new(),
             chosen: Vec::new(),
+            gate: None,
         };
         if let Some(choice) = self.model.choices.get(&id) {
             let all = sight.many(&AyazBoundMany::Things(choice.source.clone()));
             let chosen = sight.many(&AyazBoundMany::Choice(id)).map(|(_, all)| self.names(&all));
             let count = chosen.as_ref().map(|all| all.len()).map_err(Clone::clone);
+            let (all, filter) = (all.ok()?.1, choice.filter.as_ref());
             return Some(AyazMeasured {
-                among: sight.members(&all.ok()?.1, choice.filter.as_ref()),
+                among: sight.members(&all, filter),
+                gate: sight.gate(id, filter, &all),
                 chosen: chosen.unwrap_or_default(),
                 ..own(count.map(|count| u32::try_from(count).unwrap_or(u32::MAX).into()))
             });
@@ -71,7 +77,8 @@ impl AyazRuntime {
         let among = sight.members(&all, query.filter.as_ref());
         let is_in = among.iter().filter(|one| one.is_in == Some(true));
         let chosen = is_in.map(|one| one.name.clone()).collect();
-        Some(AyazMeasured { among, chosen, ..own })
+        let gate = sight.gate(id, query.filter.as_ref(), &all);
+        Some(AyazMeasured { among, chosen, gate, ..own })
     }
 
     /// How these things are called.
