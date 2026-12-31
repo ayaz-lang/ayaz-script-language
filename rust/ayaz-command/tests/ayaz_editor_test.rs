@@ -124,7 +124,7 @@ fn page(work: &str) -> String {
 fn an_editor_gets_its_answers() -> std::io::Result<()> {
     let mut editor = AyazEditor::start()?;
     editor.write(&page("gate.opne()"))?;
-    assert_eq!(editor.mistakes()?, ["'Door' has no 'opne'."]);
+    assert_eq!(editor.mistakes()?, ["'Door' has no 'opne'. Did you mean 'open'?"]);
     editor.write(&page("gate.open()"))?;
     assert!(editor.mistakes()?.is_empty());
     let told = editor.point("textDocument/hover", 11, 12)?;

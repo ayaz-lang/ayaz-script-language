@@ -2,6 +2,9 @@
 //!
 //! `dotnet run --project csharp/Ayaz.Language.Tests -- photograph projects <album> 1000` writes the
 //! album, and with `AYAZ_PROJECTS` another one is taken.
+//!
+//! In one place ours knows better: two letters that have changed places are one slip for it, so
+//! `thing_ba` is answered with `thing_ab`. There the album was corrected by hand.
 
 use ayaz_analyzer::{
     AyazAnalyzer, AyazDeclaration, AyazModel, AyazOffer, AyazOfferKind, AyazSymbolId, AyazValueType,

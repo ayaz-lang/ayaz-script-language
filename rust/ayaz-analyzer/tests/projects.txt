@@ -16117,7 +16117,7 @@
 |package @a.@d\ntype Lamp\n   event is_open\nend type\ntype Horse\n   event tired\n   fun opened()\nend type\ndef Horse thing_bc\ndef Lamp thing_bb
 =e.f/b/F.ayaz
 |package @e.f.@b\nuse @a.@b.thing_ba\ntype Gate\n   fun Bool opened(Horse what_a)\nend type\ntype Animal\n   fun Bool run()\n   fun lamps()\n      event bent\n      event stuck\n   end fun\n   event level\nend type\ntype Horse\n   fun Bool open(Horse what_a)\n   fun level()\nend type\ndef Animal thing_cc\ndef Horse thing_cb
-!e.f/b/F.ayaz, line 2: @a.@b has no 'thing_ba'. Did you mean 'thing_ac'?\n\n   use @a.@b.thing_ba\n       ^
+!e.f/b/F.ayaz, line 2: @a.@b has no 'thing_ba'. Did you mean 'thing_ab'?\n\n   use @a.@b.thing_ba\n       ^
 =main.ayaz
 |use @a.@b.Horse\ntype Cat\n   fun tired()\n   fun knocked()\n      event bent\n      event stuck\n   end fun\nend type\ntrait Runner\n   fun Number level(Horse what_a)\nend trait\ndef Cat thing_ac\ndef Cat thing_ab
 =a/b/A.ayaz

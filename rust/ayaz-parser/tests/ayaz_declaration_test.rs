@@ -6,6 +6,9 @@
 //! The teacher asks two things at once: whether a sentence is well formed, and whether the names in
 //! it are known. The parser asks only the first; the second is for the analyzer. So not every
 //! mistake of the teacher can be ours.
+//!
+//! In one place ours knows better: for `tpye` it asks whether `type` was meant. There the album was
+//! corrected by hand.
 
 use ayaz_lexer::{AyazError, AyazLexer, AyazVocabulary};
 use ayaz_parser::{
