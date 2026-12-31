@@ -1,0 +1,15 @@
+[package]
+name = "ayaz-rules"
+description = "Looks after the rules of the README. It is no part of the engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_rules.rs"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }

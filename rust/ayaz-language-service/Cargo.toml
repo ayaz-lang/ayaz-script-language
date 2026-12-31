@@ -1,0 +1,17 @@
+[package]
+name = "ayaz-language-service"
+description = "Tells an editor what the words of Ayaz mean"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_language_service.rs"
+
+[dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }
+ayaz-parser = { path = "../ayaz-parser" }
+ayaz-analyzer = { path = "../ayaz-analyzer" }
+
+[lints]
+workspace = true

@@ -1,0 +1,69 @@
+package @blind.@body
+
+# What the player can feel, what he can do, and what he can write down. No hole stands here, no bush and no wall: of the level he is told nothing.
+
+# He himself. He always runs to the right, and he feels where he is.
+type Hero
+   fun Number place()
+   fun Number height()
+   # He has fallen into a hole, or got stuck. Which of the two, nobody says. He shakes himself and stands at the beginning again.
+   event stumbled
+   # Where that was.
+   fun Number stumble_place()
+   # He begins again by himself, because he does not come any farther.
+   fun give_up()
+end type
+
+# The only button there is.
+type Button
+   fun press()
+   fun release()
+end type
+
+type Game
+   event began
+   event won
+end type
+
+# What he has found out about his own body. The game keeps it for him, because a script forgets everything when it ends.
+type Notebook
+   # Where he stood when he looked last.
+   fun Number last_place()
+   fun Number take_off()
+   # Three heights in the air, one after the other.
+   fun Number first_height()
+   fun Number second_height()
+   fun Number third_height()
+   fun keep_place(Number place)
+   fun keep_take_off(Number place)
+   fun keep_first(Number height)
+   fun keep_second(Number height)
+   fun keep_third(Number height)
+   fun keep_pull(Number pull)
+   # So far a jump of this strength goes.
+   fun keep_reach(Number strength, Number reach)
+end type
+
+# A jump that he plans: here he presses, and so strong it is. One is short, two is middle, three is long.
+type Jump
+   fun Number place()
+   fun Number strength()
+end type
+
+# What he wants to do in the next try. All questions but the first are about the last jump of the plan, because only that one is still being worked on.
+type Plan
+   fun many Jump jump()
+   fun Number count()
+   # The place where he stumbled, and over which this jump shall carry him.
+   fun Number target()
+   # How many steps before that place he presses.
+   fun Number lead()
+   fun Number strength()
+   # So far a jump of this strength goes. He has measured it himself.
+   fun Number reach()
+   # One more jump at the end, for a new place.
+   fun add(Number target)
+   fun choose(Number lead, Number strength)
+   fun press_at(Number place)
+   fun forget_last()
+end type

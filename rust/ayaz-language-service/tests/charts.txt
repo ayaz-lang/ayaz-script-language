@@ -1,0 +1,3266 @@
+#type Door\n   event knocked\n   event opened\n   fun open()\n      event bent\n      event stuck\n   end fun\n   fun shut()\n   fun give(Any what, Number much)\n   fun Bool is_open()\n   fun Bool is_near(Door other)\n   fun Number age()\nend type\ntype Lamp\n   fun light()\nend type\ndef Door gate\ndef Door door\ndef Lamp lamp\nconst Number two 2\nconst Number three 3\nconst Time short 2.second\nconst Time long 9.second\nconst Text hello "Hello."\nmeasure Number four from two + two\nmeasure Bool all_dark\n   select x\n   from 1 to 3\n   do exist(x)\nend measure\nscript Camera\n   input\n      Door way_in\n      Time how_long else short\n   end input\n   work\n      wait how_long\n      way_in.shut()\n   end work\n   output\n      Number level from two\n      Door seen from way_in\n      Bool dark from all_dark\n   end output\nend script\nscript Rest\n   work\n      wait short\n   end work\nend script\ntype Yard\n   fun many Door doors()\nend type\ndef Yard yard\nmeasure Number many_open\n   select x\n   from yard.doors()\n   where x.is_open()\n   do count(x)\nend measure\nmeasure Number share from four / many_open\nmeasure Number young from three - many_open\nscript Hear\n   trigger\n      gate.knocked\n   end trigger\n   work\n      lamp.light()\n      wait short\n      lamp.light()\n   end work\nend script\nscript Old\n   trigger\n      gate.age() > two\n   end trigger\n   work\n      await lamp.light()\n   end work\nend script\nscript Guests\n   trigger\n      many_open > two\n   end trigger\n   work\n      gate.give(lamp, many_open)\n   end work\nend script
+=secret script Story   # Why. "#"\n   work\n      await Rest one_a\n         on failed   # Why. "#"\n            repeat two.turn within long   # Why. "#"\n               door.shut()\n               wait short\n            end repeat\n         end on\n      gate.open()\n      if gate.is_open() and (all_dark or two > 0) then\n         repeat until four <> gate.age() within long and three.turn   # Why. "#"\n            wait until gate.opened   # Why. "#"\n            wait short\n         end repeat\n         wait long\n      else if gate.is_open() then   # Why. "#"\n         repeat three.turn   # Why. "#"\n            door.shut()\n            wait short\n         end repeat\n         if four <> gate.age() then\n            wait until Rest failed\n         else\n            gate.give(door, two)\n         end if\n      end if\n   end work\n   output\n      Number how_many from two\n      Door which from gate   # Why. "#"\n      Bool is_dark from all_dark\n   end output\n   finally\n      gate.open()\n      gate.open()   # Why. "#"\n      if gate.is_open() and (all_dark or two > 0) then\n         gate.give(lamp, two)\n         gate.open()\n      end if\n      on flawed\n         gate.open()\n      end on\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Rest 4 0
+/do
+ 4 Await 4 await Rest one_a
+ > failed
+  6 Repeat - repeat two.turn within long
+  > again
+   7 Work - door.shut()
+   8 Wait - wait short
+  > done
+ > flawless or flawed
+ 11 Work - gate.open()
+ 12 If - if gate.is_open() and (all_dark or two > 0)
+ > yes
+  13 Repeat - repeat until four <> gate.age() within long and three.turn
+  > no
+   14 Until - wait until gate.opened
+   15 Wait - wait short
+  > yes
+  17 Wait - wait long
+ > no
+  18 If - if gate.is_open()
+  > yes
+   19 Repeat - repeat three.turn
+   > again
+    20 Work - door.shut()
+    21 Wait - wait short
+   > done
+   23 If - if four <> gate.age()
+   > yes
+    24 Until - wait until Rest failed
+   > no
+    26 Work - gate.give(door, two)
+  > no
+/finally
+ 36 Work - gate.open()
+ 37 Work - gate.open()
+ 38 If - if gate.is_open() and (all_dark or two > 0)
+ > yes
+  39 Work - gate.give(lamp, two)
+  40 Work - gate.open()
+ > no
+ 42 Way - how it went
+ > flawed
+  43 Work - gate.open()
+ > flawless or failed
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:77
+/do
+ 83 Wait - wait how_long
+ 84 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:92
+/do
+ 94 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:109
+?111 gate.knocked
+/do
+ 114 Work - lamp.light()
+ 115 Wait - wait short
+ 116 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:119
+?121 gate.age() > two
+/do
+ 124 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:127
+?129 many_open > two
+/do
+ 132 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      door.opened and not gate.is_open()\n   end trigger   # Why. "#"\n   work\n      task Camera one_a(way_in: gate)\n      await gate.open()\n         on stuck\n            gate.give(hello, two)\n         end on\n         on bent   # Why. "#"\n            gate.give(hello, four)\n         end on\n      if not door.is_open() then\n         if gate.age() >= two then   # Why. "#"\n            wait long\n         end if   # Why. "#"\n         gate.open()\n      end if\n      wait until gate.opened\n   end work\n   finally\n      gate.open()\n   end finally\n   ensure\n      promise gate.open()\n   end ensure   # Why. "#"\nend script   # Why. "#"
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 door.opened and not gate.is_open()
+&one_a @a.@b.Camera 7 1
+/do
+ 7 Task 7 task Camera one_a(way_in: gate)
+ 8 Await - await gate.open()
+ > stuck
+  10 Work - gate.give(hello, two)
+ > bent
+  13 Work - gate.give(hello, four)
+ > end
+ 15 If - if not door.is_open()
+ > yes
+  16 If - if gate.age() >= two
+  > yes
+   17 Wait - wait long
+  > no
+  19 Work - gate.open()
+ > no
+ 21 Until - wait until gate.opened
+/finally
+ 24 Work - gate.open()
+/ensure
+ 27 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:60
+/do
+ 66 Wait - wait how_long
+ 67 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:75
+/do
+ 77 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:92
+?94 gate.knocked
+/do
+ 97 Work - lamp.light()
+ 98 Wait - wait short
+ 99 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:102
+?104 gate.age() > two
+/do
+ 107 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:110
+?112 many_open > two
+/do
+ 115 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.age() > two and door.is_near(gate)\n   end trigger\n   work\n      await gate.open()\n         on bent\n            gate.open()\n         end on\n      wait short\n      await Camera one_a(how_long: long, way_in: door)\n         on flawed\n            task Rest one_b\n         end on\n      await Camera one_c(how_long: long, way_in: door)\n         on failed\n            gate.give(hello, two)   # Why. "#"\n         end on\n         on flawed or flawless\n            repeat two.turn\n               wait until all_dark\n               wait short\n            end repeat\n         end on\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.age() > two and door.is_near(gate)
+&one_a @a.@b.Camera 12 0
+&one_b @a.@b.Rest 14 1
+&one_c @a.@b.Camera 16 0
+/do
+ 7 Await - await gate.open()
+ > bent
+  9 Work - gate.open()
+ > end
+ 11 Wait - wait short
+ 12 Await 12 await Camera one_a(how_long: long, way_in: door)
+ > flawed
+  14 Task 14 task Rest one_b
+ > flawless or failed
+ 16 Await 16 await Camera one_c(how_long: long, way_in: door)
+ > failed
+  18 Work - gate.give(hello, two)
+ > flawed or flawless
+  21 Repeat - repeat two.turn
+  > again
+   22 Until - wait until all_dark
+   23 Wait - wait short
+  > done
+/finally
+/ensure
+ 28 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:61
+/do
+ 67 Wait - wait how_long
+ 68 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:76
+/do
+ 78 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:93
+?95 gate.knocked
+/do
+ 98 Work - lamp.light()
+ 99 Wait - wait short
+ 100 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:103
+?105 gate.age() > two
+/do
+ 108 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:111
+?113 many_open > two
+/do
+ 116 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.knocked\n   end trigger\n   work\n      repeat three.turn\n         gate.open()\n         wait short\n      end repeat\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.knocked
+/do
+ 7 Repeat - repeat three.turn
+ > again
+  8 Work - gate.open()
+  9 Wait - wait short
+ > done
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:43
+/do
+ 49 Wait - wait how_long
+ 50 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:58
+/do
+ 60 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:75
+?77 gate.knocked
+/do
+ 80 Work - lamp.light()
+ 81 Wait - wait short
+ 82 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:85
+?87 gate.age() > two
+/do
+ 90 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:93
+?95 many_open > two
+/do
+ 98 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   work\n      if four <> gate.age() then\n         repeat two.turn within long\n            await gate.open()\n            wait short\n         end repeat\n         if not door.is_open() then\n            repeat until gate.is_open() and (all_dark or two > 0) within long\n               wait until gate.opened\n               wait short\n            end repeat   # Why. "#"\n         end if\n      else if gate.age() >= two then\n         gate.open()\n         wait until gate.knocked or door.opened\n         gate.open()\n      end if\n      gate.open()\n      if gate.is_open() and (all_dark or two > 0) then\n         gate.give(hello, two)   # Why. "#"\n         gate.open()\n         wait short\n         if gate.is_open() and (all_dark or two > 0) then\n            await gate.open()\n               on stuck\n                  wait short\n               end on\n         else   # Why. "#"\n            wait long\n         end if\n      else\n         await gate.open()\n            on stuck\n               gate.give(door, four)\n            end on\n            on bent\n               wait until gate.opened   # Why. "#"\n            end on\n         await gate.open() within long   # Why. "#"\n            on bent   # Why. "#"\n               wait until gate.is_open() and (all_dark or two > 0)\n            end on\n            on stuck\n               door.shut()\n            end on\n         gate.open()\n         repeat three.turn\n            wait long\n            wait short\n         end repeat\n      end if\n      wait until Rest failed\n   end work\n   ensure   # Why. "#"\n      within long\n      promise gate.open()\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 4 If - if four <> gate.age()
+ > yes
+  5 Repeat - repeat two.turn within long
+  > again
+   6 Await - await gate.open()
+   7 Wait - wait short
+  > done
+  9 If - if not door.is_open()
+  > yes
+   10 Repeat - repeat until gate.is_open() and (all_dark or two > 0) within long
+   > no
+    11 Until - wait until gate.opened
+    12 Wait - wait short
+   > yes
+  > no
+ > no
+  15 If - if gate.age() >= two
+  > yes
+   16 Work - gate.open()
+   17 Until - wait until gate.knocked or door.opened
+   18 Work - gate.open()
+  > no
+ 20 Work - gate.open()
+ 21 If - if gate.is_open() and (all_dark or two > 0)
+ > yes
+  22 Work - gate.give(hello, two)
+  23 Work - gate.open()
+  24 Wait - wait short
+  25 If - if gate.is_open() and (all_dark or two > 0)
+  > yes
+   26 Await - await gate.open()
+   > stuck
+    28 Wait - wait short
+   > end
+  > no
+   31 Wait - wait long
+ > no
+  34 Await - await gate.open()
+  > stuck
+   36 Work - gate.give(door, four)
+  > bent
+   39 Until - wait until gate.opened
+  > end
+  41 Await - await gate.open() within long
+  > bent
+   43 Until - wait until gate.is_open() and (all_dark or two > 0)
+  > stuck
+   46 Work - door.shut()
+  > end
+  48 Work - gate.open()
+  49 Repeat - repeat three.turn
+  > again
+   50 Wait - wait long
+   51 Wait - wait short
+  > done
+ 54 Until - wait until Rest failed
+/finally
+/ensure
+ 57 Promise - within long
+ 58 Promise - promise gate.open()
+ 59 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:92
+/do
+ 98 Wait - wait how_long
+ 99 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:107
+/do
+ 109 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:124
+?126 gate.knocked
+/do
+ 129 Work - lamp.light()
+ 130 Wait - wait short
+ 131 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:134
+?136 gate.age() > two
+/do
+ 139 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:142
+?144 many_open > two
+/do
+ 147 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.knocked\n   end trigger\n   work\n      gate.give(door, two)\n      gate.open()\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.knocked
+/do
+ 7 Work - gate.give(door, two)
+ 8 Work - gate.open()
+/finally
+/ensure
+ 11 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:44
+/do
+ 50 Wait - wait how_long
+ 51 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:59
+/do
+ 61 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:76
+?78 gate.knocked
+/do
+ 81 Work - lamp.light()
+ 82 Wait - wait short
+ 83 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:86
+?88 gate.age() > two
+/do
+ 91 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:94
+?96 many_open > two
+/do
+ 99 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      door.opened and not gate.is_open()\n   end trigger\n   work\n      door.shut()\n   end work\n   ensure\n      within long\n      promise door.shut()\n   end ensure   # Why. "#"\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 door.opened and not gate.is_open()
+/do
+ 7 Work - door.shut()
+/finally
+/ensure
+ 10 Promise - within long
+ 11 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:44
+/do
+ 50 Wait - wait how_long
+ 51 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:59
+/do
+ 61 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:76
+?78 gate.knocked
+/do
+ 81 Work - lamp.light()
+ 82 Wait - wait short
+ 83 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:86
+?88 gate.age() > two
+/do
+ 91 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:94
+?96 many_open > two
+/do
+ 99 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "Once upon a time."\n      "The end."\n   end intent\n   work\n      if gate.is_open() and (all_dark or two > 0) then\n         gate.give(door, two)\n      else\n         repeat\n            door.shut()\n            wait short\n         end repeat\n         door.shut()\n         wait long\n         gate.open()\n      end if\n   end work   # Why. "#"\n   output\n      Number how_many from two\n      Door which from gate\n   end output\n   finally\n      gate.open()\n   end finally\n   ensure\n      within long\n      promise door.shut()\n      promise gate.open()\n   end ensure\nend script   # Why. "#"
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:63
+/do
+ 69 Wait - wait how_long
+ 70 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:78
+/do
+ 80 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:95
+?97 gate.knocked
+/do
+ 100 Work - lamp.light()
+ 101 Wait - wait short
+ 102 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:105
+?107 gate.age() > two
+/do
+ 110 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:113
+?115 many_open > two
+/do
+ 118 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "The end."   # Why. "#"\n      "Once upon a time."\n   end intent\n   trigger\n      gate.age() > two and door.is_near(gate)\n   end trigger\n   work\n      await Rest one_a\n         on flawless or flawed\n            gate.give(hello, two)\n         end on\n         on failed\n            if not door.is_open() then\n               wait long\n            else if not door.is_open() then\n               gate.give(door, two)\n            end if\n         end on\n   end work   # Why. "#"\n   output   # Why. "#"\n      Number how_many from four\n      Door which from gate\n      Bool is_dark from all_dark   # Why. "#"\n   end output\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 gate.age() > two and door.is_near(gate)
+&one_a @a.@b.Rest 11 0
+/do
+ 11 Await 11 await Rest one_a
+ > flawless or flawed
+  13 Work - gate.give(hello, two)
+ > failed
+  16 If - if not door.is_open()
+  > yes
+   17 Wait - wait long
+  > no
+   18 If - if not door.is_open()
+   > yes
+    19 Work - gate.give(door, two)
+   > no
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:59
+/do
+ 65 Wait - wait how_long
+ 66 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:74
+/do
+ 76 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:91
+?93 gate.knocked
+/do
+ 96 Work - lamp.light()
+ 97 Wait - wait short
+ 98 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:101
+?103 gate.age() > two
+/do
+ 106 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:109
+?111 many_open > two
+/do
+ 114 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   intent\n      "The end."\n   end intent\n   trigger   # Why. "#"\n      gate.knocked\n   end trigger\n   work\n      repeat three.turn\n         door.shut()\n         await Rest one_a\n            on failed\n               wait until Rest failed\n            end on\n            on flawless   # Why. "#"\n               wait long\n            end on\n         await Camera one_b(how_long: long, way_in: door)\n         wait short\n      end repeat\n      wait long\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?7 gate.knocked
+&one_a @a.@b.Rest 12 0
+&one_b @a.@b.Camera 19 0
+/do
+ 10 Repeat - repeat three.turn
+ > again
+  11 Work - door.shut()
+  12 Await 12 await Rest one_a
+  > failed
+   14 Until - wait until Rest failed
+  > flawless
+   17 Wait - wait long
+  > flawed
+  19 Await 19 await Camera one_b(how_long: long, way_in: door)
+  20 Wait - wait short
+ > done
+ 22 Wait - wait long
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:55
+/do
+ 61 Wait - wait how_long
+ 62 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:70
+/do
+ 72 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:87
+?89 gate.knocked
+/do
+ 92 Work - lamp.light()
+ 93 Wait - wait short
+ 94 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:97
+?99 gate.age() > two
+/do
+ 102 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:105
+?107 many_open > two
+/do
+ 110 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input\n      Number much   # Why. "#"\n   end input\n   work\n      repeat three.turn\n         gate.open()\n         gate.open()\n         wait until gate.knocked or door.opened\n         wait short\n      end repeat\n      gate.open()\n      gate.give(short, four)   # Why. "#"\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 7 Repeat - repeat three.turn
+ > again
+  8 Work - gate.open()
+  9 Work - gate.open()
+  10 Until - wait until gate.knocked or door.opened
+  11 Wait - wait short
+ > done
+ 13 Work - gate.open()
+ 14 Work - gate.give(short, four)
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:47
+/do
+ 53 Wait - wait how_long
+ 54 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:62
+/do
+ 64 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:79
+?81 gate.knocked
+/do
+ 84 Work - lamp.light()
+ 85 Wait - wait short
+ 86 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:89
+?91 gate.age() > two
+/do
+ 94 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:97
+?99 many_open > two
+/do
+ 102 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.age() > two and door.is_near(gate)\n   end trigger\n   work\n      wait until gate.opened\n      wait until gate.opened\n   end work\n   finally\n      if gate.is_open() and (all_dark or two > 0) then\n         gate.open()\n         gate.open()\n         gate.open()\n      end if\n      gate.open()\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.age() > two and door.is_near(gate)
+/do
+ 7 Until - wait until gate.opened
+ 8 Until - wait until gate.opened
+/finally
+ 11 If - if gate.is_open() and (all_dark or two > 0)
+ > yes
+  12 Work - gate.open()
+  13 Work - gate.open()
+  14 Work - gate.open()
+ > no
+ 16 Work - gate.open()
+ 17 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:50
+/do
+ 56 Wait - wait how_long
+ 57 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:65
+/do
+ 67 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:82
+?84 gate.knocked
+/do
+ 87 Work - lamp.light()
+ 88 Wait - wait short
+ 89 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:92
+?94 gate.age() > two
+/do
+ 97 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:100
+?102 many_open > two
+/do
+ 105 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      Rest flawless or failed\n   end trigger\n   work\n      wait long\n      if gate.is_open() then   # Why. "#"\n         if four <> gate.age() then\n            wait until gate.opened\n         end if\n         door.shut()   # Why. "#"\n         wait until gate.opened   # Why. "#"\n      end if\n      await Rest one_a\n      wait until gate.knocked or door.opened\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 Rest flawless or failed
+&one_a @a.@b.Rest 15 0
+/do
+ 7 Wait - wait long
+ 8 If - if gate.is_open()
+ > yes
+  9 If - if four <> gate.age()
+  > yes
+   10 Until - wait until gate.opened
+  > no
+  12 Work - door.shut()
+  13 Until - wait until gate.opened
+ > no
+ 15 Await 15 await Rest one_a
+ 16 Until - wait until gate.knocked or door.opened
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:49
+/do
+ 55 Wait - wait how_long
+ 56 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:64
+/do
+ 66 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:81
+?83 gate.knocked
+/do
+ 86 Work - lamp.light()
+ 87 Wait - wait short
+ 88 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:91
+?93 gate.age() > two
+/do
+ 96 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:99
+?101 many_open > two
+/do
+ 104 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   trigger   # Why. "#"\n      door.opened and not gate.is_open()\n   end trigger\n   work\n      await Camera one_a(way_in: gate)\n         on failed\n            repeat two.turn   # Why. "#"\n               gate.give(door, two)\n               wait short\n            end repeat\n         end on\n         on flawless or flawed\n            wait long\n         end on   # Why. "#"\n      repeat three.turn\n         if four <> gate.age() then\n            gate.open()\n         end if   # Why. "#"\n         wait short   # Why. "#"\n      end repeat\n   end work\n   finally\n      gate.open()   # Why. "#"\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 door.opened and not gate.is_open()
+&one_a @a.@b.Camera 7 0
+/do
+ 7 Await 7 await Camera one_a(way_in: gate)
+ > failed
+  9 Repeat - repeat two.turn
+  > again
+   10 Work - gate.give(door, two)
+   11 Wait - wait short
+  > done
+ > flawless or flawed
+  15 Wait - wait long
+ 17 Repeat - repeat three.turn
+ > again
+  18 If - if four <> gate.age()
+  > yes
+   19 Work - gate.open()
+  > no
+  21 Wait - wait short
+ > done
+/finally
+ 25 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:58
+/do
+ 64 Wait - wait how_long
+ 65 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:73
+/do
+ 75 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:90
+?92 gate.knocked
+/do
+ 95 Work - lamp.light()
+ 96 Wait - wait short
+ 97 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:100
+?102 gate.age() > two
+/do
+ 105 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:108
+?110 many_open > two
+/do
+ 113 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   intent\n      "Once upon a time."\n      "Once upon a time."\n   end intent   # Why. "#"\n   trigger\n      all_dark\n   end trigger\n   work   # Why. "#"\n      gate.open()\n      wait short\n      gate.open()\n      await Rest one_a\n   end work\n   finally\n      gate.open()\n      gate.open()\n      gate.open()\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 all_dark
+&one_a @a.@b.Rest 14 0
+/do
+ 11 Work - gate.open()
+ 12 Wait - wait short
+ 13 Work - gate.open()
+ 14 Await 14 await Rest one_a
+/finally
+ 17 Work - gate.open()
+ 18 Work - gate.open()
+ 19 Work - gate.open()
+ 20 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:53
+/do
+ 59 Wait - wait how_long
+ 60 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:68
+/do
+ 70 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:85
+?87 gate.knocked
+/do
+ 90 Work - lamp.light()
+ 91 Wait - wait short
+ 92 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:95
+?97 gate.age() > two
+/do
+ 100 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:103
+?105 many_open > two
+/do
+ 108 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   intent   # Why. "#"\n      "Once upon a time."\n   end intent\n   trigger\n      gate.knocked\n   end trigger\n   work\n      if gate.is_open() then   # Why. "#"\n         task Rest one_a\n      else if gate.age() >= two then\n         wait until Rest failed\n      else if gate.is_open() then\n         task Rest one_b\n         gate.give(door, four)\n         repeat until not door.is_open() within long and three.turn\n            gate.give(short, four)\n            wait short\n         end repeat\n      else if four <> gate.age() then\n         gate.open()\n         repeat two.turn within long\n            wait long\n            wait short\n         end repeat\n         gate.open()\n      else\n         task Rest one_c   # Why. "#"\n         repeat until gate.is_open() within long\n            await Camera one_d(how_long: long, way_in: door)\n               on flawless\n                  wait short\n               end on\n               on failed\n                  gate.open()\n               end on\n               on flawed\n                  gate.open()\n               end on\n            wait short\n         end repeat\n         repeat three.turn\n            if four <> gate.age() then\n               gate.give(hello, four)\n            else\n               gate.give(lamp, two)\n            end if\n            wait short\n         end repeat\n         repeat three.turn\n            door.shut()\n            wait short\n         end repeat\n      end if\n   end work\n   finally\n      gate.open()\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?7 gate.knocked
+&one_a @a.@b.Rest 11 1
+&one_b @a.@b.Rest 15 1
+&one_c @a.@b.Rest 29 1
+&one_d @a.@b.Camera 31 0
+/do
+ 10 If - if gate.is_open()
+ > yes
+  11 Task 11 task Rest one_a
+ > no
+  12 If - if gate.age() >= two
+  > yes
+   13 Until - wait until Rest failed
+  > no
+   14 If - if gate.is_open()
+   > yes
+    15 Task 15 task Rest one_b
+    16 Work - gate.give(door, four)
+    17 Repeat - repeat until not door.is_open() within long and three.turn
+    > no
+     18 Work - gate.give(short, four)
+     19 Wait - wait short
+    > yes
+   > no
+    21 If - if four <> gate.age()
+    > yes
+     22 Work - gate.open()
+     23 Repeat - repeat two.turn within long
+     > again
+      24 Wait - wait long
+      25 Wait - wait short
+     > done
+     27 Work - gate.open()
+    > no
+     29 Task 29 task Rest one_c
+     30 Repeat - repeat until gate.is_open() within long
+     > no
+      31 Await 31 await Camera one_d(how_long: long, way_in: door)
+      > flawless
+       33 Wait - wait short
+      > failed
+       36 Work - gate.open()
+      > flawed
+       39 Work - gate.open()
+      41 Wait - wait short
+     > yes
+     43 Repeat - repeat three.turn
+     > again
+      44 If - if four <> gate.age()
+      > yes
+       45 Work - gate.give(hello, four)
+      > no
+       47 Work - gate.give(lamp, two)
+      49 Wait - wait short
+     > done
+     51 Repeat - repeat three.turn
+     > again
+      52 Work - door.shut()
+      53 Wait - wait short
+     > done
+/finally
+ 58 Work - gate.open()
+ 59 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:92
+/do
+ 98 Wait - wait how_long
+ 99 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:107
+/do
+ 109 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:124
+?126 gate.knocked
+/do
+ 129 Work - lamp.light()
+ 130 Wait - wait short
+ 131 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:134
+?136 gate.age() > two
+/do
+ 139 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:142
+?144 many_open > two
+/do
+ 147 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      all_dark   # Why. "#"\n   end trigger\n   work   # Why. "#"\n      task Camera one_a(way_in: gate)\n      repeat\n         wait short\n         gate.give(hello, two)   # Why. "#"\n         gate.open()\n         wait short\n      end repeat until four <> gate.age() within long\n      await gate.open() within long\n      task Camera one_b(way_in: gate)\n   end work\n   finally\n      gate.open()\n      gate.open()\n      gate.open()\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 all_dark
+&one_a @a.@b.Camera 7 1
+&one_b @a.@b.Camera 15 1
+/do
+ 7 Task 7 task Camera one_a(way_in: gate)
+ 8 Repeat - repeat … until four <> gate.age() within long
+ > no
+  9 Wait - wait short
+  10 Work - gate.give(hello, two)
+  11 Work - gate.open()
+  12 Wait - wait short
+ > yes
+ 14 Await - await gate.open() within long
+ 15 Task 15 task Camera one_b(way_in: gate)
+/finally
+ 18 Work - gate.open()
+ 19 Work - gate.open()
+ 20 Work - gate.open()
+ 21 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:54
+/do
+ 60 Wait - wait how_long
+ 61 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:69
+/do
+ 71 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:86
+?88 gate.knocked
+/do
+ 91 Work - lamp.light()
+ 92 Wait - wait short
+ 93 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:96
+?98 gate.age() > two
+/do
+ 101 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:104
+?106 many_open > two
+/do
+ 109 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "Once upon a time."\n   end intent   # Why. "#"\n   input\n      Number much\n   end input\n   work\n      gate.open()\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 10 Work - gate.open()
+/finally
+/ensure
+ 13 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:46
+/do
+ 52 Wait - wait how_long
+ 53 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:61
+/do
+ 63 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:78
+?80 gate.knocked
+/do
+ 83 Work - lamp.light()
+ 84 Wait - wait short
+ 85 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:88
+?90 gate.age() > two
+/do
+ 93 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:96
+?98 many_open > two
+/do
+ 101 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input\n      Number much\n   end input   # Why. "#"\n   work\n      gate.open()\n   end work\n   output\n      Number how_many from two\n   end output   # Why. "#"\n   ensure\n      promise gate.open()\n   end ensure   # Why. "#"\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 7 Work - gate.open()
+/finally
+/ensure
+ 13 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:46
+/do
+ 52 Wait - wait how_long
+ 53 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:61
+/do
+ 63 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:78
+?80 gate.knocked
+/do
+ 83 Work - lamp.light()
+ 84 Wait - wait short
+ 85 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:88
+?90 gate.age() > two
+/do
+ 93 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:96
+?98 many_open > two
+/do
+ 101 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.age() > two and door.is_near(gate)\n   end trigger\n   work\n      await gate.open() within long\n      gate.open()\n      await Rest one_a\n      door.shut()\n   end work\n   ensure\n      promise gate.open()\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.age() > two and door.is_near(gate)
+&one_a @a.@b.Rest 9 0
+/do
+ 7 Await - await gate.open() within long
+ 8 Work - gate.open()
+ 9 Await 9 await Rest one_a
+ 10 Work - door.shut()
+/finally
+/ensure
+ 13 Promise - promise gate.open()
+ 14 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:47
+/do
+ 53 Wait - wait how_long
+ 54 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:62
+/do
+ 64 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:79
+?81 gate.knocked
+/do
+ 84 Work - lamp.light()
+ 85 Wait - wait short
+ 86 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:89
+?91 gate.age() > two
+/do
+ 94 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:97
+?99 many_open > two
+/do
+ 102 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   trigger\n      all_dark\n   end trigger\n   work   # Why. "#"\n      wait until gate.is_open()\n      door.shut()   # Why. "#"\n      if gate.is_open() then\n         gate.open()\n         if all_dark then\n            gate.open()\n         else if four <> gate.age() then\n            await Rest one_a\n               on flawless or flawed\n                  gate.open()\n               end on\n         end if\n         wait until gate.age() >= two\n         if all_dark then   # Why. "#"\n            repeat three.turn   # Why. "#"\n               wait long\n               wait short\n            end repeat\n         end if\n      else if gate.is_open() then   # Why. "#"\n         repeat two.turn within long\n            if gate.is_open() then\n               gate.give(lamp, two)\n            else if gate.is_open() and (all_dark or two > 0) then\n               door.shut()\n            end if   # Why. "#"\n            wait short\n         end repeat\n         if four <> gate.age() then\n            repeat\n               gate.give(hello, four)\n               wait short\n            end repeat\n         end if\n         await Rest one_b\n            on failed\n               gate.open()   # Why. "#"\n            end on   # Why. "#"\n      end if\n   end work\n   finally\n      if all_dark then\n         gate.open()   # Why. "#"\n         gate.give(door, two)\n      else\n         gate.open()\n         if gate.is_open() then\n            gate.open()\n         end if\n         door.shut()\n      end if\n      gate.open()\n      gate.give(hello, four)\n   end finally\n   ensure\n      within long\n      promise door.shut()\n      promise gate.open()   # Why. "#"\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 all_dark
+&one_a @a.@b.Rest 14 0
+&one_b @a.@b.Rest 41 0
+/do
+ 7 Until - wait until gate.is_open()
+ 8 Work - door.shut()
+ 9 If - if gate.is_open()
+ > yes
+  10 Work - gate.open()
+  11 If - if all_dark
+  > yes
+   12 Work - gate.open()
+  > no
+   13 If - if four <> gate.age()
+   > yes
+    14 Await 14 await Rest one_a
+    > flawless or flawed
+     16 Work - gate.open()
+    > failed
+   > no
+  19 Until - wait until gate.age() >= two
+  20 If - if all_dark
+  > yes
+   21 Repeat - repeat three.turn
+   > again
+    22 Wait - wait long
+    23 Wait - wait short
+   > done
+  > no
+ > no
+  26 If - if gate.is_open()
+  > yes
+   27 Repeat - repeat two.turn within long
+   > again
+    28 If - if gate.is_open()
+    > yes
+     29 Work - gate.give(lamp, two)
+    > no
+     30 If - if gate.is_open() and (all_dark or two > 0)
+     > yes
+      31 Work - door.shut()
+     > no
+    33 Wait - wait short
+   > done
+   35 If - if four <> gate.age()
+   > yes
+    36 Repeat - repeat
+    > again
+     37 Work - gate.give(hello, four)
+     38 Wait - wait short
+   > no
+   41 Await 41 await Rest one_b
+   > failed
+    43 Work - gate.open()
+   > flawless or flawed
+  > no
+/finally
+ 48 If - if all_dark
+ > yes
+  49 Work - gate.open()
+  50 Work - gate.give(door, two)
+ > no
+  52 Work - gate.open()
+  53 If - if gate.is_open()
+  > yes
+   54 Work - gate.open()
+  > no
+  56 Work - door.shut()
+ 58 Work - gate.open()
+ 59 Work - gate.give(hello, four)
+/ensure
+ 62 Promise - within long
+ 63 Promise - promise door.shut()
+ 64 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:97
+/do
+ 103 Wait - wait how_long
+ 104 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:112
+/do
+ 114 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:129
+?131 gate.knocked
+/do
+ 134 Work - lamp.light()
+ 135 Wait - wait short
+ 136 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:139
+?141 gate.age() > two
+/do
+ 144 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:147
+?149 many_open > two
+/do
+ 152 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      all_dark\n   end trigger\n   work\n      repeat three.turn\n         gate.give(hello, two)\n         repeat three.turn\n            await Camera one_a(way_in: gate)\n               on flawed\n                  wait short\n               end on\n               on failed\n                  door.shut()   # Why. "#"\n               end on\n         end repeat\n         gate.open()\n         wait short\n      end repeat   # Why. "#"\n      gate.open()\n      wait short\n      gate.open()\n   end work\n   ensure\n      promise door.shut()   # Why. "#"\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 all_dark
+&one_a @a.@b.Camera 10 0
+/do
+ 7 Repeat - repeat three.turn
+ > again
+  8 Work - gate.give(hello, two)
+  9 Repeat - repeat three.turn
+  > again
+   10 Await 10 await Camera one_a(way_in: gate)
+   > flawed
+    12 Wait - wait short
+   > failed
+    15 Work - door.shut()
+   > flawless
+  > done
+  18 Work - gate.open()
+  19 Wait - wait short
+ > done
+ 21 Work - gate.open()
+ 22 Wait - wait short
+ 23 Work - gate.open()
+/finally
+/ensure
+ 26 Promise - promise door.shut()
+ 27 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:60
+/do
+ 66 Wait - wait how_long
+ 67 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:75
+/do
+ 77 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:92
+?94 gate.knocked
+/do
+ 97 Work - lamp.light()
+ 98 Wait - wait short
+ 99 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:102
+?104 gate.age() > two
+/do
+ 107 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:110
+?112 many_open > two
+/do
+ 115 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "Once upon a time."   # Why. "#"\n      "Once upon a time."\n   end intent\n   trigger\n      door.opened and not gate.is_open()\n   end trigger   # Why. "#"\n   work\n      wait until gate.age() >= two   # Why. "#"\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 door.opened and not gate.is_open()
+/do
+ 11 Until - wait until gate.age() >= two
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:44
+/do
+ 50 Wait - wait how_long
+ 51 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:59
+/do
+ 61 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:76
+?78 gate.knocked
+/do
+ 81 Work - lamp.light()
+ 82 Wait - wait short
+ 83 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:86
+?88 gate.age() > two
+/do
+ 91 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:94
+?96 many_open > two
+/do
+ 99 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.knocked\n   end trigger\n   work   # Why. "#"\n      if all_dark then\n         if gate.is_open() and (all_dark or two > 0) then\n            gate.open()   # Why. "#"\n         else if gate.is_open() and (all_dark or two > 0) then\n            gate.give(short, two)\n         end if\n         if four <> gate.age() then\n            await Camera one_a(way_in: gate)\n         else if four <> gate.age() then\n            await gate.open()\n         end if   # Why. "#"\n         await Camera one_b(how_long: long, way_in: door)\n      else if four <> gate.age() then\n         repeat three.turn\n            door.shut()\n            wait short\n         end repeat\n      else if all_dark then\n         if not door.is_open() then\n            await Camera one_c(how_long: long, way_in: door)\n               on flawed\n                  wait long\n               end on\n               on failed or flawless\n                  wait short   # Why. "#"\n               end on\n         else\n            wait long\n         end if\n         gate.open()   # Why. "#"\n         await Camera one_d(way_in: gate)\n         if gate.is_open() then\n            wait until Rest failed\n         else if gate.is_open() then\n            door.shut()\n         end if\n      end if\n      gate.open()\n      wait until gate.opened\n   end work   # Why. "#"\n   finally\n      gate.open()\n      door.shut()\n      gate.open()\n      gate.open()\n   end finally\n   ensure\n      promise gate.open()   # Why. "#"\n      promise door.shut()   # Why. "#"\n   end ensure\nend script   # Why. "#"
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.knocked
+&one_a @a.@b.Camera 14 0
+&one_b @a.@b.Camera 18 0
+&one_c @a.@b.Camera 26 0
+&one_d @a.@b.Camera 37 0
+/do
+ 7 If - if all_dark
+ > yes
+  8 If - if gate.is_open() and (all_dark or two > 0)
+  > yes
+   9 Work - gate.open()
+  > no
+   10 If - if gate.is_open() and (all_dark or two > 0)
+   > yes
+    11 Work - gate.give(short, two)
+   > no
+  13 If - if four <> gate.age()
+  > yes
+   14 Await 14 await Camera one_a(way_in: gate)
+  > no
+   15 If - if four <> gate.age()
+   > yes
+    16 Await - await gate.open()
+   > no
+  18 Await 18 await Camera one_b(how_long: long, way_in: door)
+ > no
+  19 If - if four <> gate.age()
+  > yes
+   20 Repeat - repeat three.turn
+   > again
+    21 Work - door.shut()
+    22 Wait - wait short
+   > done
+  > no
+   24 If - if all_dark
+   > yes
+    25 If - if not door.is_open()
+    > yes
+     26 Await 26 await Camera one_c(how_long: long, way_in: door)
+     > flawed
+      28 Wait - wait long
+     > failed or flawless
+      31 Wait - wait short
+    > no
+     34 Wait - wait long
+    36 Work - gate.open()
+    37 Await 37 await Camera one_d(way_in: gate)
+    38 If - if gate.is_open()
+    > yes
+     39 Until - wait until Rest failed
+    > no
+     40 If - if gate.is_open()
+     > yes
+      41 Work - door.shut()
+     > no
+   > no
+ 44 Work - gate.open()
+ 45 Until - wait until gate.opened
+/finally
+ 48 Work - gate.open()
+ 49 Work - door.shut()
+ 50 Work - gate.open()
+ 51 Work - gate.open()
+/ensure
+ 54 Promise - promise gate.open()
+ 55 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:88
+/do
+ 94 Wait - wait how_long
+ 95 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:103
+/do
+ 105 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:120
+?122 gate.knocked
+/do
+ 125 Work - lamp.light()
+ 126 Wait - wait short
+ 127 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:130
+?132 gate.age() > two
+/do
+ 135 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:138
+?140 many_open > two
+/do
+ 143 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "Once upon a time."\n   end intent\n   input\n      Number much\n      Door who else gate\n      Time so_long else long\n   end input\n   work\n      task Camera one_a(way_in: gate)\n      door.shut()   # Why. "#"\n      wait until four <> gate.age()\n      wait short\n   end work   # Why. "#"\n   ensure\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Camera 12 1
+/do
+ 12 Task 12 task Camera one_a(way_in: gate)
+ 13 Work - door.shut()
+ 14 Until - wait until four <> gate.age()
+ 15 Wait - wait short
+/finally
+/ensure
+ 18 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:51
+/do
+ 57 Wait - wait how_long
+ 58 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:66
+/do
+ 68 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:83
+?85 gate.knocked
+/do
+ 88 Work - lamp.light()
+ 89 Wait - wait short
+ 90 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:93
+?95 gate.age() > two
+/do
+ 98 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:101
+?103 many_open > two
+/do
+ 106 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent   # Why. "#"\n      "Once upon a time."\n      "The end."\n   end intent\n   trigger\n      Rest flawless or failed\n   end trigger\n   work\n      gate.open()   # Why. "#"\n      repeat three.turn\n         gate.open()\n         repeat until all_dark within long\n            wait until gate.opened\n            wait short   # Why. "#"\n         end repeat\n         wait until gate.is_open()\n      end repeat   # Why. "#"\n      if all_dark then\n         gate.open()\n         task Rest one_a\n         if all_dark then\n            gate.open()\n         end if\n      end if   # Why. "#"\n      wait until Rest failed\n   end work\n   finally\n      gate.open()\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 Rest flawless or failed
+&one_a @a.@b.Rest 22 1
+/do
+ 11 Work - gate.open()
+ 12 Repeat - repeat three.turn
+ > again
+  13 Work - gate.open()
+  14 Repeat - repeat until all_dark within long
+  > no
+   15 Until - wait until gate.opened
+   16 Wait - wait short
+  > yes
+  18 Until - wait until gate.is_open()
+ > done
+ 20 If - if all_dark
+ > yes
+  21 Work - gate.open()
+  22 Task 22 task Rest one_a
+  23 If - if all_dark
+  > yes
+   24 Work - gate.open()
+  > no
+ > no
+ 27 Until - wait until Rest failed
+/finally
+ 30 Work - gate.open()
+ 31 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:64
+/do
+ 70 Wait - wait how_long
+ 71 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:79
+/do
+ 81 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:96
+?98 gate.knocked
+/do
+ 101 Work - lamp.light()
+ 102 Wait - wait short
+ 103 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:106
+?108 gate.age() > two
+/do
+ 111 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:114
+?116 many_open > two
+/do
+ 119 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      Rest flawless or failed\n   end trigger\n   work\n      await Rest one_a\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 Rest flawless or failed
+&one_a @a.@b.Rest 7 0
+/do
+ 7 Await 7 await Rest one_a
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:40
+/do
+ 46 Wait - wait how_long
+ 47 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:55
+/do
+ 57 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:72
+?74 gate.knocked
+/do
+ 77 Work - lamp.light()
+ 78 Wait - wait short
+ 79 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:82
+?84 gate.age() > two
+/do
+ 87 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:90
+?92 many_open > two
+/do
+ 95 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "The end."\n      "Once upon a time."   # Why. "#"\n   end intent   # Why. "#"\n   input\n      Number much\n      Door who\n      Time so_long else long\n   end input\n   work\n      wait until gate.opened\n      repeat three.turn\n         repeat until gate.is_open() within two.turn and short\n            await Rest one_a\n            wait short   # Why. "#"\n         end repeat\n         gate.give(lamp, four)   # Why. "#"\n         if gate.age() >= two then\n            gate.open()\n         end if\n         wait short\n      end repeat\n   end work   # Why. "#"\n   output\n      Number how_many from four\n      Door which from gate   # Why. "#"\n      Bool is_dark from all_dark\n   end output\n   finally\n      on flawless\n         gate.open()   # Why. "#"\n      end on\n      on flawed\n         door.shut()\n         if gate.is_open() then\n            gate.give(short, two)\n         else if four <> gate.age() then\n            gate.open()\n         else if four <> gate.age() then\n            gate.open()\n         else if all_dark then\n            gate.open()\n         end if\n      end on\n      gate.open()\n      gate.open()\n      door.shut()\n   end finally   # Why. "#"\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Rest 16 0
+/do
+ 13 Until - wait until gate.opened
+ 14 Repeat - repeat three.turn
+ > again
+  15 Repeat - repeat until gate.is_open() within two.turn and short
+  > no
+   16 Await 16 await Rest one_a
+   17 Wait - wait short
+  > yes
+  19 Work - gate.give(lamp, four)
+  20 If - if gate.age() >= two
+  > yes
+   21 Work - gate.open()
+  > no
+  23 Wait - wait short
+ > done
+/finally
+ 32 Way - how it went
+ > flawless
+  33 Work - gate.open()
+ > flawed
+  36 Work - door.shut()
+  37 If - if gate.is_open()
+  > yes
+   38 Work - gate.give(short, two)
+  > no
+   39 If - if four <> gate.age()
+   > yes
+    40 Work - gate.open()
+   > no
+    41 If - if four <> gate.age()
+    > yes
+     42 Work - gate.open()
+    > no
+     43 If - if all_dark
+     > yes
+      44 Work - gate.open()
+     > no
+ > failed
+ 47 Work - gate.open()
+ 48 Work - gate.open()
+ 49 Work - door.shut()
+/ensure
+ 52 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:85
+/do
+ 91 Wait - wait how_long
+ 92 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:100
+/do
+ 102 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:117
+?119 gate.knocked
+/do
+ 122 Work - lamp.light()
+ 123 Wait - wait short
+ 124 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:127
+?129 gate.age() > two
+/do
+ 132 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:135
+?137 many_open > two
+/do
+ 140 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   trigger\n      Rest flawless or failed   # Why. "#"\n   end trigger   # Why. "#"\n   work\n      gate.open()\n      door.shut()\n      gate.give(short, four)   # Why. "#"\n   end work\n   finally   # Why. "#"\n      gate.open()   # Why. "#"\n      gate.give(door, four)\n      if gate.is_open() then\n         gate.open()   # Why. "#"\n      else if gate.is_open() and (all_dark or two > 0) then\n         gate.open()\n         if gate.is_open() and (all_dark or two > 0) then   # Why. "#"\n            gate.give(lamp, four)\n         end if\n         gate.give(short, two)\n      else if gate.age() >= two then\n         gate.open()\n         if gate.is_open() and (all_dark or two > 0) then\n            gate.open()   # Why. "#"\n         else if not door.is_open() then\n            if four <> gate.age() then\n               gate.open()   # Why. "#"\n            else if gate.is_open() then\n               gate.give(short, two)\n            end if   # Why. "#"\n         else\n            gate.open()\n         end if\n         gate.open()\n         gate.open()\n      else\n         gate.open()\n         gate.open()   # Why. "#"\n         gate.open()   # Why. "#"\n      end if\n      gate.open()\n   end finally\n   ensure\n      promise gate.open()\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 Rest flawless or failed
+/do
+ 7 Work - gate.open()
+ 8 Work - door.shut()
+ 9 Work - gate.give(short, four)
+/finally
+ 12 Work - gate.open()
+ 13 Work - gate.give(door, four)
+ 14 If - if gate.is_open()
+ > yes
+  15 Work - gate.open()
+ > no
+  16 If - if gate.is_open() and (all_dark or two > 0)
+  > yes
+   17 Work - gate.open()
+   18 If - if gate.is_open() and (all_dark or two > 0)
+   > yes
+    19 Work - gate.give(lamp, four)
+   > no
+   21 Work - gate.give(short, two)
+  > no
+   22 If - if gate.age() >= two
+   > yes
+    23 Work - gate.open()
+    24 If - if gate.is_open() and (all_dark or two > 0)
+    > yes
+     25 Work - gate.open()
+    > no
+     26 If - if not door.is_open()
+     > yes
+      27 If - if four <> gate.age()
+      > yes
+       28 Work - gate.open()
+      > no
+       29 If - if gate.is_open()
+       > yes
+        30 Work - gate.give(short, two)
+       > no
+     > no
+      33 Work - gate.open()
+    35 Work - gate.open()
+    36 Work - gate.open()
+   > no
+    38 Work - gate.open()
+    39 Work - gate.open()
+    40 Work - gate.open()
+ 42 Work - gate.open()
+/ensure
+ 45 Promise - promise gate.open()
+ 46 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:79
+/do
+ 85 Wait - wait how_long
+ 86 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:94
+/do
+ 96 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:111
+?113 gate.knocked
+/do
+ 116 Work - lamp.light()
+ 117 Wait - wait short
+ 118 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:121
+?123 gate.age() > two
+/do
+ 126 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:129
+?131 many_open > two
+/do
+ 134 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      all_dark\n   end trigger\n   work\n      gate.open()\n      repeat three.turn\n         gate.open()\n         wait short\n      end repeat\n      repeat until gate.is_open() within long\n         gate.open()\n         wait until gate.opened\n         repeat two.turn\n            gate.open()\n            wait short\n         end repeat\n         await Camera one_a(how_long: long, way_in: door)\n         wait short\n      end repeat\n      if four <> gate.age() then\n         repeat three.turn\n            if gate.age() >= two then\n               gate.open()\n            end if\n            wait short\n         end repeat\n         gate.give(hello, two)\n         gate.open()\n         if gate.age() >= two then\n            wait until gate.knocked or door.opened   # Why. "#"\n         else\n            gate.give(short, four)\n         end if   # Why. "#"\n      else if gate.is_open() then\n         if all_dark then   # Why. "#"\n            await gate.open() within long\n               on stuck   # Why. "#"\n                  wait until gate.age() >= two\n               end on\n               on bent   # Why. "#"\n                  gate.give(door, four)\n               end on\n         else   # Why. "#"\n            repeat three.turn\n               wait long\n               wait short\n            end repeat\n         end if   # Why. "#"\n      end if\n   end work\n   output   # Why. "#"\n      Number how_many from four\n      Door which from gate   # Why. "#"\n   end output\n   finally\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 all_dark
+&one_a @a.@b.Camera 19 0
+/do
+ 7 Work - gate.open()
+ 8 Repeat - repeat three.turn
+ > again
+  9 Work - gate.open()
+  10 Wait - wait short
+ > done
+ 12 Repeat - repeat until gate.is_open() within long
+ > no
+  13 Work - gate.open()
+  14 Until - wait until gate.opened
+  15 Repeat - repeat two.turn
+  > again
+   16 Work - gate.open()
+   17 Wait - wait short
+  > done
+  19 Await 19 await Camera one_a(how_long: long, way_in: door)
+  20 Wait - wait short
+ > yes
+ 22 If - if four <> gate.age()
+ > yes
+  23 Repeat - repeat three.turn
+  > again
+   24 If - if gate.age() >= two
+   > yes
+    25 Work - gate.open()
+   > no
+   27 Wait - wait short
+  > done
+  29 Work - gate.give(hello, two)
+  30 Work - gate.open()
+  31 If - if gate.age() >= two
+  > yes
+   32 Until - wait until gate.knocked or door.opened
+  > no
+   34 Work - gate.give(short, four)
+ > no
+  36 If - if gate.is_open()
+  > yes
+   37 If - if all_dark
+   > yes
+    38 Await - await gate.open() within long
+    > stuck
+     40 Until - wait until gate.age() >= two
+    > bent
+     43 Work - gate.give(door, four)
+    > end
+   > no
+    46 Repeat - repeat three.turn
+    > again
+     47 Wait - wait long
+     48 Wait - wait short
+    > done
+  > no
+/finally
+ 58 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:91
+/do
+ 97 Wait - wait how_long
+ 98 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:106
+/do
+ 108 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:123
+?125 gate.knocked
+/do
+ 128 Work - lamp.light()
+ 129 Wait - wait short
+ 130 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:133
+?135 gate.age() > two
+/do
+ 138 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:141
+?143 many_open > two
+/do
+ 146 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story   # Why. "#"\n   intent   # Why. "#"\n      "The end."\n      "The end."   # Why. "#"\n   end intent\n   trigger\n      Rest flawless or failed\n   end trigger\n   work\n      gate.open()\n      door.shut()\n      if gate.is_open() and (all_dark or two > 0) then\n         if gate.is_open() then\n            wait long   # Why. "#"\n         else   # Why. "#"\n            gate.open()\n         end if\n         await gate.open() within long\n            on bent\n               wait until gate.is_open()\n            end on\n         await Rest one_a   # Why. "#"\n            on flawless\n               wait short   # Why. "#"\n            end on\n            on flawed\n               door.shut()\n            end on\n         door.shut()\n      else\n         door.shut()\n         repeat three.turn\n            wait long\n            wait short\n         end repeat\n      end if\n   end work\n   ensure\n      promise gate.open()\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 Rest flawless or failed
+&one_a @a.@b.Rest 23 0
+/do
+ 11 Work - gate.open()
+ 12 Work - door.shut()
+ 13 If - if gate.is_open() and (all_dark or two > 0)
+ > yes
+  14 If - if gate.is_open()
+  > yes
+   15 Wait - wait long
+  > no
+   17 Work - gate.open()
+  19 Await - await gate.open() within long
+  > bent
+   21 Until - wait until gate.is_open()
+  > end
+  23 Await 23 await Rest one_a
+  > flawless
+   25 Wait - wait short
+  > flawed
+   28 Work - door.shut()
+  > failed
+  30 Work - door.shut()
+ > no
+  32 Work - door.shut()
+  33 Repeat - repeat three.turn
+  > again
+   34 Wait - wait long
+   35 Wait - wait short
+  > done
+/finally
+/ensure
+ 40 Promise - promise gate.open()
+ 41 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:74
+/do
+ 80 Wait - wait how_long
+ 81 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:89
+/do
+ 91 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:106
+?108 gate.knocked
+/do
+ 111 Work - lamp.light()
+ 112 Wait - wait short
+ 113 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:116
+?118 gate.age() > two
+/do
+ 121 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:124
+?126 many_open > two
+/do
+ 129 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   trigger\n      all_dark\n   end trigger\n   work\n      door.shut()\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 all_dark
+/do
+ 7 Work - door.shut()
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:40
+/do
+ 46 Wait - wait how_long
+ 47 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:55
+/do
+ 57 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:72
+?74 gate.knocked
+/do
+ 77 Work - lamp.light()
+ 78 Wait - wait short
+ 79 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:82
+?84 gate.age() > two
+/do
+ 87 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:90
+?92 many_open > two
+/do
+ 95 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story   # Why. "#"\n   trigger\n      gate.age() > two and door.is_near(gate)   # Why. "#"\n   end trigger\n   work\n      door.shut()\n      await gate.open() within long\n   end work\n   ensure\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.age() > two and door.is_near(gate)
+/do
+ 7 Work - door.shut()
+ 8 Await - await gate.open() within long
+/finally
+/ensure
+ 11 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:44
+/do
+ 50 Wait - wait how_long
+ 51 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:59
+/do
+ 61 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:76
+?78 gate.knocked
+/do
+ 81 Work - lamp.light()
+ 82 Wait - wait short
+ 83 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:86
+?88 gate.age() > two
+/do
+ 91 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:94
+?96 many_open > two
+/do
+ 99 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   work\n      door.shut()\n   end work\n   ensure\n      promise door.shut()\n   end ensure   # Why. "#"\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 4 Work - door.shut()
+/finally
+/ensure
+ 7 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:40
+/do
+ 46 Wait - wait how_long
+ 47 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:55
+/do
+ 57 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:72
+?74 gate.knocked
+/do
+ 77 Work - lamp.light()
+ 78 Wait - wait short
+ 79 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:82
+?84 gate.age() > two
+/do
+ 87 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:90
+?92 many_open > two
+/do
+ 95 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   intent\n      "The end."\n      "Once upon a time."\n   end intent\n   trigger   # Why. "#"\n      Rest flawless or failed\n   end trigger\n   work   # Why. "#"\n      task Camera one_a(way_in: gate)\n      gate.open()\n      await one_a\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 Rest flawless or failed
+&one_a @a.@b.Camera 11 1
+/do
+ 11 Task 11 task Camera one_a(way_in: gate)
+ 12 Work - gate.open()
+ 13 Await 11 await one_a
+/finally
+/ensure
+ 16 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:49
+/do
+ 55 Wait - wait how_long
+ 56 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:64
+/do
+ 66 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:81
+?83 gate.knocked
+/do
+ 86 Work - lamp.light()
+ 87 Wait - wait short
+ 88 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:91
+?93 gate.age() > two
+/do
+ 96 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:99
+?101 many_open > two
+/do
+ 104 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input\n      Number much else two\n      Door who else gate\n   end input   # Why. "#"\n   work\n      task Rest one_a\n      if not door.is_open() then\n         gate.open()\n         gate.open()\n         repeat two.turn within long   # Why. "#"\n            gate.open()\n            wait short\n         end repeat\n      else if gate.is_open() and (all_dark or two > 0) then\n         wait long\n         wait long\n      end if\n      gate.open()\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Rest 8 1
+/do
+ 8 Task 8 task Rest one_a
+ 9 If - if not door.is_open()
+ > yes
+  10 Work - gate.open()
+  11 Work - gate.open()
+  12 Repeat - repeat two.turn within long
+  > again
+   13 Work - gate.open()
+   14 Wait - wait short
+  > done
+ > no
+  16 If - if gate.is_open() and (all_dark or two > 0)
+  > yes
+   17 Wait - wait long
+   18 Wait - wait long
+  > no
+ 20 Work - gate.open()
+/finally
+/ensure
+ 23 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:56
+/do
+ 62 Wait - wait how_long
+ 63 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:71
+/do
+ 73 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:88
+?90 gate.knocked
+/do
+ 93 Work - lamp.light()
+ 94 Wait - wait short
+ 95 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:98
+?100 gate.age() > two
+/do
+ 103 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:106
+?108 many_open > two
+/do
+ 111 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "Once upon a time."\n      "The end."\n   end intent\n   work\n      wait until gate.is_open() and (all_dark or two > 0)\n   end work\n   output\n      Number how_many from four   # Why. "#"\n      Door which from gate\n   end output\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 8 Until - wait until gate.is_open() and (all_dark or two > 0)
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:45
+/do
+ 51 Wait - wait how_long
+ 52 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:60
+/do
+ 62 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:77
+?79 gate.knocked
+/do
+ 82 Work - lamp.light()
+ 83 Wait - wait short
+ 84 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:87
+?89 gate.age() > two
+/do
+ 92 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:95
+?97 many_open > two
+/do
+ 100 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story   # Why. "#"\n   trigger\n      gate.age() > two and door.is_near(gate)\n   end trigger\n   work\n      door.shut()\n      repeat three.turn\n         gate.open()\n         door.shut()\n         gate.open()\n         wait short   # Why. "#"\n      end repeat\n      if gate.is_open() then\n         gate.open()\n      else if all_dark then\n         wait until gate.knocked or door.opened\n      else if not door.is_open() then\n         task Rest one_a\n         if all_dark then\n            gate.give(short, two)\n         else if gate.is_open() and (all_dark or two > 0) then\n            gate.give(hello, four)\n         else if gate.is_open() and (all_dark or two > 0) then   # Why. "#"\n            repeat three.turn   # Why. "#"\n               gate.open()\n               wait short\n            end repeat\n         else if gate.is_open() then\n            repeat two.turn within long\n               wait short\n               wait short   # Why. "#"\n            end repeat\n         else if gate.is_open() and (all_dark or two > 0) then\n            gate.open()\n         else if four <> gate.age() then\n            gate.open()\n         else\n            if gate.is_open() and (all_dark or two > 0) then\n               gate.open()\n            end if\n         end if\n         gate.open()\n      else\n         await Rest one_b\n         await gate.open()\n            on stuck or bent   # Why. "#"\n               wait until gate.knocked or door.opened\n            end on\n         await gate.open() within long\n            on stuck\n               gate.give(hello, two)\n            end on\n      end if\n   end work\n   ensure\n      promise door.shut()\n      promise gate.open()\n   end ensure   # Why. "#"\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.age() > two and door.is_near(gate)
+&one_a @a.@b.Rest 19 1
+&one_b @a.@b.Rest 45 0
+/do
+ 7 Work - door.shut()
+ 8 Repeat - repeat three.turn
+ > again
+  9 Work - gate.open()
+  10 Work - door.shut()
+  11 Work - gate.open()
+  12 Wait - wait short
+ > done
+ 14 If - if gate.is_open()
+ > yes
+  15 Work - gate.open()
+ > no
+  16 If - if all_dark
+  > yes
+   17 Until - wait until gate.knocked or door.opened
+  > no
+   18 If - if not door.is_open()
+   > yes
+    19 Task 19 task Rest one_a
+    20 If - if all_dark
+    > yes
+     21 Work - gate.give(short, two)
+    > no
+     22 If - if gate.is_open() and (all_dark or two > 0)
+     > yes
+      23 Work - gate.give(hello, four)
+     > no
+      24 If - if gate.is_open() and (all_dark or two > 0)
+      > yes
+       25 Repeat - repeat three.turn
+       > again
+        26 Work - gate.open()
+        27 Wait - wait short
+       > done
+      > no
+       29 If - if gate.is_open()
+       > yes
+        30 Repeat - repeat two.turn within long
+        > again
+         31 Wait - wait short
+         32 Wait - wait short
+        > done
+       > no
+        34 If - if gate.is_open() and (all_dark or two > 0)
+        > yes
+         35 Work - gate.open()
+        > no
+         36 If - if four <> gate.age()
+         > yes
+          37 Work - gate.open()
+         > no
+          39 If - if gate.is_open() and (all_dark or two > 0)
+          > yes
+           40 Work - gate.open()
+          > no
+    43 Work - gate.open()
+   > no
+    45 Await 45 await Rest one_b
+    46 Await - await gate.open()
+    > stuck or bent
+     48 Until - wait until gate.knocked or door.opened
+    > end
+    50 Await - await gate.open() within long
+    > stuck
+     52 Work - gate.give(hello, two)
+    > end
+/finally
+/ensure
+ 57 Promise - promise door.shut()
+ 58 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:91
+/do
+ 97 Wait - wait how_long
+ 98 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:106
+/do
+ 108 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:123
+?125 gate.knocked
+/do
+ 128 Work - lamp.light()
+ 129 Wait - wait short
+ 130 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:133
+?135 gate.age() > two
+/do
+ 138 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:141
+?143 many_open > two
+/do
+ 146 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      Rest flawless or failed\n   end trigger\n   work\n      await Rest one_a   # Why. "#"\n         on flawed or failed\n            task Camera one_b(way_in: gate)\n         end on\n         on flawless\n            gate.open()\n         end on\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 Rest flawless or failed
+&one_a @a.@b.Rest 7 0
+&one_b @a.@b.Camera 9 1
+/do
+ 7 Await 7 await Rest one_a
+ > flawed or failed
+  9 Task 9 task Camera one_b(way_in: gate)
+ > flawless
+  12 Work - gate.open()
+/finally
+/ensure
+ 16 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:49
+/do
+ 55 Wait - wait how_long
+ 56 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:64
+/do
+ 66 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:81
+?83 gate.knocked
+/do
+ 86 Work - lamp.light()
+ 87 Wait - wait short
+ 88 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:91
+?93 gate.age() > two
+/do
+ 96 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:99
+?101 many_open > two
+/do
+ 104 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "The end."\n      "Once upon a time."\n   end intent\n   trigger\n      all_dark\n   end trigger\n   work\n      await gate.open()\n      task Camera one_a(way_in: gate)\n      gate.open()   # Why. "#"\n   end work\n   finally   # Why. "#"\n      gate.open()\n      gate.open()\n      gate.open()\n      gate.open()\n   end finally\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?8 all_dark
+&one_a @a.@b.Camera 12 1
+/do
+ 11 Await - await gate.open()
+ 12 Task 12 task Camera one_a(way_in: gate)
+ 13 Work - gate.open()
+/finally
+ 16 Work - gate.open()
+ 17 Work - gate.open()
+ 18 Work - gate.open()
+ 19 Work - gate.open()
+/ensure
+ 22 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:55
+/do
+ 61 Wait - wait how_long
+ 62 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:70
+/do
+ 72 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:87
+?89 gate.knocked
+/do
+ 92 Work - lamp.light()
+ 93 Wait - wait short
+ 94 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:97
+?99 gate.age() > two
+/do
+ 102 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:105
+?107 many_open > two
+/do
+ 110 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      all_dark\n   end trigger\n   work\n      gate.open()\n      gate.open()\n      await Camera one_a(way_in: gate)\n         on failed or flawless\n            wait long\n         end on\n         on flawed\n            wait short\n         end on\n   end work\n   output\n      Number how_many from four\n      Door which from gate\n      Bool is_dark from all_dark\n   end output   # Why. "#"\n   finally\n      if not door.is_open() then\n         gate.open()\n         if not door.is_open() then\n            gate.open()\n         end if\n         gate.open()\n         if gate.is_open() then\n            gate.open()   # Why. "#"\n         else\n            gate.open()\n         end if\n      end if   # Why. "#"\n   end finally\n   ensure\n      within long\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 all_dark
+&one_a @a.@b.Camera 9 0
+/do
+ 7 Work - gate.open()
+ 8 Work - gate.open()
+ 9 Await 9 await Camera one_a(way_in: gate)
+ > failed or flawless
+  11 Wait - wait long
+ > flawed
+  14 Wait - wait short
+/finally
+ 23 If - if not door.is_open()
+ > yes
+  24 Work - gate.open()
+  25 If - if not door.is_open()
+  > yes
+   26 Work - gate.open()
+  > no
+  28 Work - gate.open()
+  29 If - if gate.is_open()
+  > yes
+   30 Work - gate.open()
+  > no
+   32 Work - gate.open()
+ > no
+/ensure
+ 37 Promise - within long
+ 38 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:71
+/do
+ 77 Wait - wait how_long
+ 78 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:86
+/do
+ 88 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:103
+?105 gate.knocked
+/do
+ 108 Work - lamp.light()
+ 109 Wait - wait short
+ 110 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:113
+?115 gate.age() > two
+/do
+ 118 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:121
+?123 many_open > two
+/do
+ 126 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "Once upon a time."\n   end intent\n   input\n      Number much else two   # Why. "#"\n      Door who\n   end input\n   work\n      door.shut()\n      wait until all_dark\n      repeat three.turn\n         repeat three.turn\n            gate.open()\n            wait short\n         end repeat\n         gate.open()\n         if gate.age() >= two then\n            gate.open()\n         else\n            if gate.is_open() then\n               gate.open()\n            end if\n         end if\n         wait short\n         wait short\n      end repeat\n      gate.give(short, two)\n   end work   # Why. "#"\n   output\n      Number how_many from four\n   end output   # Why. "#"\n   finally\n      gate.open()\n      gate.open()   # Why. "#"\n      door.shut()\n      gate.open()\n   end finally\n   ensure\n      promise door.shut()   # Why. "#"\n      promise gate.open()\n   end ensure\nend script   # Why. "#"
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 11 Work - door.shut()
+ 12 Until - wait until all_dark
+ 13 Repeat - repeat three.turn
+ > again
+  14 Repeat - repeat three.turn
+  > again
+   15 Work - gate.open()
+   16 Wait - wait short
+  > done
+  18 Work - gate.open()
+  19 If - if gate.age() >= two
+  > yes
+   20 Work - gate.open()
+  > no
+   22 If - if gate.is_open()
+   > yes
+    23 Work - gate.open()
+   > no
+  26 Wait - wait short
+  27 Wait - wait short
+ > done
+ 29 Work - gate.give(short, two)
+/finally
+ 35 Work - gate.open()
+ 36 Work - gate.open()
+ 37 Work - door.shut()
+ 38 Work - gate.open()
+/ensure
+ 41 Promise - promise door.shut()
+ 42 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:75
+/do
+ 81 Wait - wait how_long
+ 82 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:90
+/do
+ 92 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:107
+?109 gate.knocked
+/do
+ 112 Work - lamp.light()
+ 113 Wait - wait short
+ 114 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:117
+?119 gate.age() > two
+/do
+ 122 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:125
+?127 many_open > two
+/do
+ 130 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story   # Why. "#"\n   trigger\n      Rest flawless or failed\n   end trigger\n   work\n      door.shut()\n      wait until Rest failed\n   end work\n   finally\n      gate.open()\n      gate.open()\n   end finally   # Why. "#"\n   ensure\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 Rest flawless or failed
+/do
+ 7 Work - door.shut()
+ 8 Until - wait until Rest failed
+/finally
+ 11 Work - gate.open()
+ 12 Work - gate.open()
+/ensure
+ 15 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:48
+/do
+ 54 Wait - wait how_long
+ 55 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:63
+/do
+ 65 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:80
+?82 gate.knocked
+/do
+ 85 Work - lamp.light()
+ 86 Wait - wait short
+ 87 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:90
+?92 gate.age() > two
+/do
+ 95 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:98
+?100 many_open > two
+/do
+ 103 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story   # Why. "#"\n   trigger\n      gate.age() > two and door.is_near(gate)   # Why. "#"\n   end trigger\n   work\n      door.shut()\n      repeat three.turn\n         if not door.is_open() then\n            await gate.open() within long   # Why. "#"\n               on bent or stuck   # Why. "#"\n                  wait short   # Why. "#"\n               end on\n         end if\n         wait until gate.knocked or door.opened\n         gate.open()\n         wait until Rest failed\n         wait short\n      end repeat\n      gate.open()\n      gate.open()\n   end work\n   output\n      Number how_many from four\n      Door which from gate\n   end output\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.age() > two and door.is_near(gate)
+/do
+ 7 Work - door.shut()
+ 8 Repeat - repeat three.turn
+ > again
+  9 If - if not door.is_open()
+  > yes
+   10 Await - await gate.open() within long
+   > bent or stuck
+    12 Wait - wait short
+   > end
+  > no
+  15 Until - wait until gate.knocked or door.opened
+  16 Work - gate.open()
+  17 Until - wait until Rest failed
+  18 Wait - wait short
+ > done
+ 20 Work - gate.open()
+ 21 Work - gate.open()
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:58
+/do
+ 64 Wait - wait how_long
+ 65 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:73
+/do
+ 75 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:90
+?92 gate.knocked
+/do
+ 95 Work - lamp.light()
+ 96 Wait - wait short
+ 97 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:100
+?102 gate.age() > two
+/do
+ 105 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:108
+?110 many_open > two
+/do
+ 113 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input\n      Number much\n   end input\n   work\n      if not door.is_open() then\n         wait until gate.opened\n      else if four <> gate.age() then\n         repeat three.turn\n            repeat two.turn within long\n               gate.give(lamp, four)\n            end repeat\n            wait short\n         end repeat\n      else if gate.is_open() and (all_dark or two > 0) then\n         if gate.is_open() and (all_dark or two > 0) then\n            await Camera one_a(way_in: gate)\n               on flawless\n                  gate.open()\n               end on\n         else if not door.is_open() then\n            wait short\n         else\n            gate.give(short, two)\n         end if\n         repeat three.turn\n            wait until gate.opened\n            wait short\n         end repeat\n         door.shut()   # Why. "#"\n      end if   # Why. "#"\n      await Rest one_b\n         on failed\n            wait until all_dark\n         end on\n         on flawed\n            wait short\n         end on\n      await gate.open() within long\n         on bent\n            gate.open()\n         end on\n         on stuck\n            wait until not door.is_open()\n         end on\n   end work   # Why. "#"\n   output\n      Number how_many from four\n   end output\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:82
+/do
+ 88 Wait - wait how_long
+ 89 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:97
+/do
+ 99 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:114
+?116 gate.knocked
+/do
+ 119 Work - lamp.light()
+ 120 Wait - wait short
+ 121 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:124
+?126 gate.age() > two
+/do
+ 129 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:132
+?134 many_open > two
+/do
+ 137 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story   # Why. "#"\n   work   # Why. "#"\n      wait until Rest failed\n      gate.open()\n      repeat three.turn   # Why. "#"\n         repeat three.turn\n            await Rest one_a\n               on failed\n                  gate.give(door, four)\n               end on\n            wait short\n         end repeat\n         gate.open()   # Why. "#"\n         wait short\n      end repeat\n   end work\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Rest 8 0
+/do
+ 4 Until - wait until Rest failed
+ 5 Work - gate.open()
+ 6 Repeat - repeat three.turn
+ > again
+  7 Repeat - repeat three.turn
+  > again
+   8 Await 8 await Rest one_a
+   > failed
+    10 Work - gate.give(door, four)
+   > flawless or flawed
+   12 Wait - wait short
+  > done
+  14 Work - gate.open()
+  15 Wait - wait short
+ > done
+/finally
+/ensure
+ 19 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:52
+/do
+ 58 Wait - wait how_long
+ 59 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:67
+/do
+ 69 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:84
+?86 gate.knocked
+/do
+ 89 Work - lamp.light()
+ 90 Wait - wait short
+ 91 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:94
+?96 gate.age() > two
+/do
+ 99 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:102
+?104 many_open > two
+/do
+ 107 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   intent\n      "The end."\n      "Once upon a time."\n   end intent\n   work\n      await gate.open() within long\n         on bent\n            gate.open()\n         end on\n         on stuck\n            gate.open()\n         end on\n   end work   # Why. "#"\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 8 Await - await gate.open() within long
+ > bent
+  10 Work - gate.open()
+ > stuck
+  13 Work - gate.open()
+ > end
+/finally
+/ensure
+ 17 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:50
+/do
+ 56 Wait - wait how_long
+ 57 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:65
+/do
+ 67 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:82
+?84 gate.knocked
+/do
+ 87 Work - lamp.light()
+ 88 Wait - wait short
+ 89 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:92
+?94 gate.age() > two
+/do
+ 97 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:100
+?102 many_open > two
+/do
+ 105 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   trigger\n      door.opened and not gate.is_open()\n   end trigger\n   work\n      gate.give(hello, two)\n      if not door.is_open() then\n         if gate.is_open() and (all_dark or two > 0) then   # Why. "#"\n            door.shut()\n         else if gate.is_open() and (all_dark or two > 0) then\n            repeat two.turn within long\n               door.shut()   # Why. "#"\n               wait short   # Why. "#"\n            end repeat\n         else if four <> gate.age() then\n            repeat three.turn\n               door.shut()\n               wait short   # Why. "#"\n            end repeat\n         else\n            await gate.open()\n               on stuck or bent\n                  gate.open()\n               end on\n         end if\n         repeat\n            door.shut()\n            wait short\n         end repeat until not door.is_open() within two.turn and short\n      else if gate.is_open() and (all_dark or two > 0) then\n         if not door.is_open() then\n            task Rest one_a\n         end if\n         gate.give(hello, four)\n         await gate.open() within long\n         gate.open()\n      else\n         repeat three.turn\n            door.shut()\n         end repeat\n         gate.open()\n      end if\n      gate.open()\n      door.shut()\n   end work\n   output\n      Number how_many from four\n      Door which from gate\n   end output\n   ensure\n      promise door.shut()\n      promise gate.open()\n   end ensure   # Why. "#"\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 door.opened and not gate.is_open()
+/do
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:86
+/do
+ 92 Wait - wait how_long
+ 93 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:101
+/do
+ 103 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:118
+?120 gate.knocked
+/do
+ 123 Work - lamp.light()
+ 124 Wait - wait short
+ 125 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:128
+?130 gate.age() > two
+/do
+ 133 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:136
+?138 many_open > two
+/do
+ 141 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.knocked\n   end trigger\n   work   # Why. "#"\n      if four <> gate.age() then\n         await Rest one_a\n            on failed\n               door.shut()\n            end on   # Why. "#"\n         await gate.open() within long   # Why. "#"\n            on bent\n               door.shut()\n            end on\n            on stuck\n               door.shut()\n            end on   # Why. "#"\n      else   # Why. "#"\n         await Camera one_b(way_in: gate)\n            on flawless\n               gate.open()\n            end on\n            on failed or flawed\n               wait short\n            end on\n         await gate.open()\n            on stuck\n               wait long\n            end on\n         wait long   # Why. "#"\n         repeat three.turn\n            await Camera one_c(way_in: gate)\n            wait short   # Why. "#"\n         end repeat\n      end if\n      gate.give(door, four)\n      gate.open()\n   end work\n   finally\n      gate.open()\n      gate.open()\n      gate.open()\n      on flawless\n         gate.open()\n      end on   # Why. "#"\n      on flawed\n         gate.open()\n      end on\n      on failed\n         if all_dark then\n            gate.open()\n         else if four <> gate.age() then\n            door.shut()\n         else if all_dark then\n            gate.open()\n         else\n            gate.open()\n         end if\n      end on\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.knocked
+&one_a @a.@b.Rest 8 0
+&one_b @a.@b.Camera 20 0
+&one_c @a.@b.Camera 33 0
+/do
+ 7 If - if four <> gate.age()
+ > yes
+  8 Await 8 await Rest one_a
+  > failed
+   10 Work - door.shut()
+  > flawless or flawed
+  12 Await - await gate.open() within long
+  > bent
+   14 Work - door.shut()
+  > stuck
+   17 Work - door.shut()
+  > end
+ > no
+  20 Await 20 await Camera one_b(way_in: gate)
+  > flawless
+   22 Work - gate.open()
+  > failed or flawed
+   25 Wait - wait short
+  27 Await - await gate.open()
+  > stuck
+   29 Wait - wait long
+  > end
+  31 Wait - wait long
+  32 Repeat - repeat three.turn
+  > again
+   33 Await 33 await Camera one_c(way_in: gate)
+   34 Wait - wait short
+  > done
+ 37 Work - gate.give(door, four)
+ 38 Work - gate.open()
+/finally
+ 41 Work - gate.open()
+ 42 Work - gate.open()
+ 43 Work - gate.open()
+ 44 Way - how it went
+ > flawless
+  45 Work - gate.open()
+ > flawed
+  48 Work - gate.open()
+ > failed
+  51 If - if all_dark
+  > yes
+   52 Work - gate.open()
+  > no
+   53 If - if four <> gate.age()
+   > yes
+    54 Work - door.shut()
+   > no
+    55 If - if all_dark
+    > yes
+     56 Work - gate.open()
+    > no
+     58 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:93
+/do
+ 99 Wait - wait how_long
+ 100 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:108
+/do
+ 110 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:125
+?127 gate.knocked
+/do
+ 130 Work - lamp.light()
+ 131 Wait - wait short
+ 132 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:135
+?137 gate.age() > two
+/do
+ 140 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:143
+?145 many_open > two
+/do
+ 148 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent   # Why. "#"\n      "Once upon a time."\n   end intent\n   input   # Why. "#"\n      Number much else four\n      Door who   # Why. "#"\n   end input\n   work\n      task Rest one_a\n   end work\n   output\n      Number how_many from two\n      Door which from gate\n   end output\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Rest 11 1
+/do
+ 11 Task 11 task Rest one_a
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:48
+/do
+ 54 Wait - wait how_long
+ 55 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:63
+/do
+ 65 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:80
+?82 gate.knocked
+/do
+ 85 Work - lamp.light()
+ 86 Wait - wait short
+ 87 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:90
+?92 gate.age() > two
+/do
+ 95 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:98
+?100 many_open > two
+/do
+ 103 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      gate.knocked\n   end trigger\n   work\n      await Camera one_a(way_in: gate)\n      gate.give(one_a.seen, one_a.level)\n      gate.give(hello, four)\n   end work\n   finally\n      door.shut()   # Why. "#"\n      on flawed or failed\n         gate.open()\n         gate.open()\n         if all_dark then\n            gate.open()\n         end if\n      end on\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.knocked
+&one_a @a.@b.Camera 7 0
+/do
+ 7 Await 7 await Camera one_a(way_in: gate)
+ 8 Work - gate.give(one_a.seen, one_a.level)
+ 9 Work - gate.give(hello, four)
+/finally
+ 12 Work - door.shut()
+ 13 Way - how it went
+ > flawed or failed
+  14 Work - gate.open()
+  15 Work - gate.open()
+  16 If - if all_dark
+  > yes
+   17 Work - gate.open()
+  > no
+ > flawless
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:52
+/do
+ 58 Wait - wait how_long
+ 59 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:67
+/do
+ 69 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:84
+?86 gate.knocked
+/do
+ 89 Work - lamp.light()
+ 90 Wait - wait short
+ 91 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:94
+?96 gate.age() > two
+/do
+ 99 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:102
+?104 many_open > two
+/do
+ 107 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   trigger\n      Rest flawless or failed\n   end trigger   # Why. "#"\n   work   # Why. "#"\n      gate.open()\n      gate.open()   # Why. "#"\n      repeat two.turn within long\n         repeat three.turn\n            await gate.open()\n            wait short\n         end repeat\n      end repeat\n   end work\n   output\n      Number how_many from four\n   end output   # Why. "#"\n   ensure\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 Rest flawless or failed
+/do
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:53
+/do
+ 59 Wait - wait how_long
+ 60 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:68
+/do
+ 70 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:85
+?87 gate.knocked
+/do
+ 90 Work - lamp.light()
+ 91 Wait - wait short
+ 92 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:95
+?97 gate.age() > two
+/do
+ 100 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:103
+?105 many_open > two
+/do
+ 108 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input\n      Number much else two\n   end input\n   work\n      door.shut()\n      await Camera one_a(how_long: long, way_in: door)\n      gate.open()\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Camera 8 0
+/do
+ 7 Work - door.shut()
+ 8 Await 8 await Camera one_a(how_long: long, way_in: door)
+ 9 Work - gate.open()
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:42
+/do
+ 48 Wait - wait how_long
+ 49 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:57
+/do
+ 59 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:74
+?76 gate.knocked
+/do
+ 79 Work - lamp.light()
+ 80 Wait - wait short
+ 81 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:84
+?86 gate.age() > two
+/do
+ 89 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:92
+?94 many_open > two
+/do
+ 97 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   trigger\n      gate.knocked\n   end trigger\n   work\n      await gate.open() within long\n   end work\nend script   # Why. "#"
+@@a.@b.Story Story a/b/A.ayaz:2
+?4 gate.knocked
+/do
+ 7 Await - await gate.open() within long
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:40
+/do
+ 46 Wait - wait how_long
+ 47 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:55
+/do
+ 57 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:72
+?74 gate.knocked
+/do
+ 77 Work - lamp.light()
+ 78 Wait - wait short
+ 79 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:82
+?84 gate.age() > two
+/do
+ 87 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:90
+?92 many_open > two
+/do
+ 95 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   work\n      gate.open()\n   end work\n   finally\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 4 Work - gate.open()
+/finally
+ 7 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:40
+/do
+ 46 Wait - wait how_long
+ 47 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:55
+/do
+ 57 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:72
+?74 gate.knocked
+/do
+ 77 Work - lamp.light()
+ 78 Wait - wait short
+ 79 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:82
+?84 gate.age() > two
+/do
+ 87 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:90
+?92 many_open > two
+/do
+ 95 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   intent\n      "The end."\n      "Once upon a time."\n   end intent\n   work\n      door.shut()\n      wait until gate.age() >= two\n      wait long\n      if not door.is_open() then   # Why. "#"\n         repeat three.turn\n            wait until gate.opened\n         end repeat\n         gate.open()\n      else\n         if all_dark then\n            wait long\n         end if\n      end if\n   end work   # Why. "#"\n   ensure\n      promise door.shut()\n      promise gate.open()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 8 Work - door.shut()
+ 9 Until - wait until gate.age() >= two
+ 10 Wait - wait long
+ 11 If - if not door.is_open()
+ > yes
+  12 Repeat - repeat three.turn
+  > again
+   13 Until - wait until gate.opened
+  > done
+  15 Work - gate.open()
+ > no
+  17 If - if all_dark
+  > yes
+   18 Wait - wait long
+  > no
+/finally
+/ensure
+ 23 Promise - promise door.shut()
+ 24 Promise - promise gate.open()
+@@a.@b.Camera Camera a/b/A.ayaz:57
+/do
+ 63 Wait - wait how_long
+ 64 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:72
+/do
+ 74 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:89
+?91 gate.knocked
+/do
+ 94 Work - lamp.light()
+ 95 Wait - wait short
+ 96 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:99
+?101 gate.age() > two
+/do
+ 104 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:107
+?109 many_open > two
+/do
+ 112 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   work\n      await Camera one_a(way_in: gate)\n         on flawed\n            wait long\n         end on\n         on failed   # Why. "#"\n            await Rest one_b\n         end on\n      wait until gate.is_open()\n      repeat three.turn   # Why. "#"\n         repeat two.turn within long\n            door.shut()\n            wait short\n         end repeat   # Why. "#"\n         wait short\n      end repeat\n      gate.give(lamp, four)   # Why. "#"\n   end work\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Camera 4 0
+&one_b @a.@b.Rest 9 0
+/do
+ 4 Await 4 await Camera one_a(way_in: gate)
+ > flawed
+  6 Wait - wait long
+ > failed
+  9 Await 9 await Rest one_b
+ > flawless
+ 11 Until - wait until gate.is_open()
+ 12 Repeat - repeat three.turn
+ > again
+  13 Repeat - repeat two.turn within long
+  > again
+   14 Work - door.shut()
+   15 Wait - wait short
+  > done
+  17 Wait - wait short
+ > done
+ 19 Work - gate.give(lamp, four)
+/finally
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:52
+/do
+ 58 Wait - wait how_long
+ 59 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:67
+/do
+ 69 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:84
+?86 gate.knocked
+/do
+ 89 Work - lamp.light()
+ 90 Wait - wait short
+ 91 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:94
+?96 gate.age() > two
+/do
+ 99 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:102
+?104 many_open > two
+/do
+ 107 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input   # Why. "#"\n      Number much\n      Door who else gate\n   end input\n   work\n      repeat three.turn\n         wait until gate.opened\n         await Rest one_a\n            on flawed\n               gate.give(lamp, two)\n            end on\n         gate.open()\n      end repeat   # Why. "#"\n   end work\n   finally\n      gate.open()\n      gate.open()\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+&one_a @a.@b.Rest 10 0
+/do
+ 8 Repeat - repeat three.turn
+ > again
+  9 Until - wait until gate.opened
+  10 Await 10 await Rest one_a
+  > flawed
+   12 Work - gate.give(lamp, two)
+  > flawless or failed
+  14 Work - gate.open()
+ > done
+/finally
+ 18 Work - gate.open()
+ 19 Work - gate.open()
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:52
+/do
+ 58 Wait - wait how_long
+ 59 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:67
+/do
+ 69 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:84
+?86 gate.knocked
+/do
+ 89 Work - lamp.light()
+ 90 Wait - wait short
+ 91 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:94
+?96 gate.age() > two
+/do
+ 99 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:102
+?104 many_open > two
+/do
+ 107 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=secret script Story\n   work\n      if all_dark then\n         repeat until all_dark\n            gate.give(lamp, two)\n            wait short\n         end repeat   # Why. "#"\n         gate.give(lamp, two)\n         gate.give(hello, four)\n      end if\n      if all_dark then\n         door.shut()\n      end if\n   end work\n   finally\n      if gate.age() >= two then\n         if all_dark then\n            gate.open()   # Why. "#"\n         end if\n      end if\n      if gate.is_open() then\n         gate.open()\n         gate.open()\n         if gate.is_open() and (all_dark or two > 0) then\n            gate.open()\n         end if\n         gate.open()\n      end if\n      gate.open()   # Why. "#"\n      gate.give(door, four)   # Why. "#"\n   end finally\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 4 If - if all_dark
+ > yes
+  5 Repeat - repeat until all_dark
+  > no
+   6 Work - gate.give(lamp, two)
+   7 Wait - wait short
+  > yes
+  9 Work - gate.give(lamp, two)
+  10 Work - gate.give(hello, four)
+ > no
+ 12 If - if all_dark
+ > yes
+  13 Work - door.shut()
+ > no
+/finally
+ 17 If - if gate.age() >= two
+ > yes
+  18 If - if all_dark
+  > yes
+   19 Work - gate.open()
+  > no
+ > no
+ 22 If - if gate.is_open()
+ > yes
+  23 Work - gate.open()
+  24 Work - gate.open()
+  25 If - if gate.is_open() and (all_dark or two > 0)
+  > yes
+   26 Work - gate.open()
+  > no
+  28 Work - gate.open()
+ > no
+ 30 Work - gate.open()
+ 31 Work - gate.give(door, four)
+/ensure
+@@a.@b.Camera Camera a/b/A.ayaz:64
+/do
+ 70 Wait - wait how_long
+ 71 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:79
+/do
+ 81 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:96
+?98 gate.knocked
+/do
+ 101 Work - lamp.light()
+ 102 Wait - wait short
+ 103 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:106
+?108 gate.age() > two
+/do
+ 111 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:114
+?116 many_open > two
+/do
+ 119 Work - gate.give(lamp, many_open)
+/finally
+/ensure
+=script Story\n   input\n      Number much\n      Door who   # Why. "#"\n      Time so_long\n   end input\n   work\n      wait short\n      gate.open()\n      door.shut()\n   end work   # Why. "#"\n   output\n      Number how_many from four\n      Door which from gate\n   end output\n   ensure\n      promise gate.open()\n      promise door.shut()\n   end ensure\nend script
+@@a.@b.Story Story a/b/A.ayaz:2
+/do
+ 9 Wait - wait short
+ 10 Work - gate.open()
+ 11 Work - door.shut()
+/finally
+/ensure
+ 18 Promise - promise gate.open()
+ 19 Promise - promise door.shut()
+@@a.@b.Camera Camera a/b/A.ayaz:52
+/do
+ 58 Wait - wait how_long
+ 59 Work - way_in.shut()
+/finally
+/ensure
+@@a.@b.Rest Rest a/b/A.ayaz:67
+/do
+ 69 Wait - wait short
+/finally
+/ensure
+@@a.@b.Hear Hear a/b/A.ayaz:84
+?86 gate.knocked
+/do
+ 89 Work - lamp.light()
+ 90 Wait - wait short
+ 91 Work - lamp.light()
+/finally
+/ensure
+@@a.@b.Old Old a/b/A.ayaz:94
+?96 gate.age() > two
+/do
+ 99 Await - await lamp.light()
+/finally
+/ensure
+@@a.@b.Guests Guests a/b/A.ayaz:102
+?104 many_open > two
+/do
+ 107 Work - gate.give(lamp, many_open)
+/finally
+/ensure

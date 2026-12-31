@@ -1,0 +1,7 @@
+type Lamp
+   event touched
+   fun Bool is_on()
+   fun Number oil()
+   fun light()
+end type
+def Lamp lamp

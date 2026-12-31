@@ -1,0 +1,18 @@
+package @first.@home
+type Lamp
+   event touched
+   fun light()
+end type
+def Lamp lamp
+const Time short 1.second
+script Light
+   trigger
+      lamp.touched
+   end trigger
+   work
+      repeat
+         await lamp.light()
+         wait short
+      end repeat
+   end work
+end script

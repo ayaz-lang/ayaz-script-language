@@ -1,0 +1,50 @@
+type Door
+   event knocked
+   event opened
+   fun open()
+      event bent
+      event stuck
+   end fun
+   fun shut()
+   fun give(Any what, Number much)
+   fun Bool is_open()
+   fun Bool is_near(Door other)
+   fun Number age()
+end type
+type Lamp
+   fun light()
+end type
+def Door gate
+def Door door
+def Lamp lamp
+const Number two 2
+const Number three 3
+const Time short 2.second
+const Time long 9.second
+const Text hello "Hello."
+measure Number four from two + two
+measure Bool all_dark
+   select x
+   from 1 to 3
+   do exist(x)
+end measure
+script Camera
+   input
+      Door way_in
+      Time how_long else short
+   end input
+   work
+      wait how_long
+      way_in.shut()
+   end work
+   output
+      Number level from two
+      Door seen from way_in
+      Bool dark from all_dark
+   end output
+end script
+script Rest
+   work
+      wait short
+   end work
+end script

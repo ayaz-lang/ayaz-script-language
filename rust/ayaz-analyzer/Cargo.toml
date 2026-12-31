@@ -1,0 +1,16 @@
+[package]
+name = "ayaz-analyzer"
+description = "Asks whether the sentences of Ayaz make sense"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_analyzer.rs"
+
+[dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }
+ayaz-parser = { path = "../ayaz-parser" }
+
+[lints]
+workspace = true

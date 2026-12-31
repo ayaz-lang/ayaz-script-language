@@ -1,0 +1,19 @@
+trait Singer
+   event howled
+   fun howl()
+end trait
+type Wolf
+   trait Singer
+   event woke
+   fun Bool is_near()
+   fun Number age()
+end type
+type Tree
+type Forest
+   event night_came
+   fun Bool is_dark()
+   fun Number age()
+   fun many Wolf wolf()
+   fun rest()
+end type
+def Forest forest

@@ -1,0 +1,51 @@
+package @a.@b
+
+type Wolf
+   fun Bool is_near()
+   fun Number health()
+   event died
+   fun howl()
+end type
+
+type Forest
+   event night_came
+   fun many Wolf wolf()
+   fun rest()
+end type
+
+def Forest forest
+
+# The one who is left when all the others are tired.
+measure many Wolf strongest
+   select x
+   from forest.wolf()
+   where x.is_near()
+   order x.health() descend
+   limit 1
+end measure
+
+script Night
+   trigger
+      forest.night_came
+   end trigger
+   work
+      each wolf from forest.wolf()
+         wolf.howl()
+      end each
+      forest.rest()
+      each wolf from strongest
+         if wolf.is_near() then
+            forest.rest()
+         end if
+      end each
+   end work
+end script
+
+script Mourn
+   trigger
+      pass wolf from forest.wolf() when wolf.died
+   end trigger
+   work
+      wolf.howl()
+   end work
+end script

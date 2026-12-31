@@ -1,0 +1,12 @@
+[package]
+name = "ayaz-lexer"
+description = "Cuts a page of Ayaz into lines, and the lines into words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_lexer.rs"
+
+[lints]
+workspace = true

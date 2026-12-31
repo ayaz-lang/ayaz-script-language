@@ -1,0 +1,50 @@
+package @evening.@world
+
+# What there is in this story, and what one can say to it. The program beside it, ayaz_evening.rs, does the work.
+
+# A place with a gate. It can be opened only when it is closed; then it opens, or it gets stuck.
+type Place
+   fun Bool is_open()
+   fun Bool is_frozen()
+   fun many Guard guard()
+   fun open() when not is_open()
+   fun close() when is_open()
+   event knocked
+   event opened when is_open()
+   event got_stuck when open() flawed
+end type
+
+# A trait is what somebody is able to do. Whoever has legs can walk: a horse and a guard, who have nothing else in common.
+trait Walker
+   fun walk_to(Place target)
+   event arrived
+end trait
+
+const Number hungry 50
+
+type Animal
+   trait Walker
+   fun Number hunger()
+   fun eat(Number hay)
+   event got_hungry when hunger() > hungry
+   event still_hungry when eat() flawless and hunger() > hungry
+end type
+
+# A horse is an animal, and can do more. While it drinks it tells of two things.
+type Horse extend Animal
+   fun drink()
+      event bent
+      event drank
+   end fun
+end type
+
+type Guard
+   trait Walker
+   fun Bool is_awake()
+   fun say(Any words)
+   fun count(Number posts)
+end type
+
+type Sky
+   fun Bool is_night()
+end type

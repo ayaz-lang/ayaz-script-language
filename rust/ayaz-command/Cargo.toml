@@ -1,0 +1,21 @@
+[package]
+name = "ayaz-command"
+description = "The command ayaz: finds mistakes in a project, and runs it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ayaz"
+path = "src/ayaz_command.rs"
+
+[dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }
+ayaz-parser = { path = "../ayaz-parser" }
+ayaz-analyzer = { path = "../ayaz-analyzer" }
+ayaz-host = { path = "../ayaz-host" }
+ayaz-runtime = { path = "../ayaz-runtime" }
+ayaz-language-service = { path = "../ayaz-language-service" }
+
+[lints]
+workspace = true

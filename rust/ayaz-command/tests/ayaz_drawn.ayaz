@@ -1,0 +1,17 @@
+package @lab.@test
+type Lamp
+   event pressed
+   fun shine()
+end type
+def Lamp lamp
+const Time long 1.hour
+script Greet
+   trigger
+      lamp.pressed
+   end trigger
+   work
+      lamp.shine()   # It is dark.
+      wait long
+      lamp.shine()
+   end work
+end script

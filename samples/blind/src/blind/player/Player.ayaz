@@ -1,0 +1,182 @@
+package @blind.@player
+
+use @blind.@body.Button
+use @blind.@body.Game
+use @blind.@body.Hero
+use @blind.@body.Jump
+use @blind.@body.Notebook
+use @blind.@body.Plan
+
+# The player with closed eyes. He runs, stumbles, and begins again, until he stands at the flag.
+
+def Hero hero
+def Button button
+def Game game
+def Notebook notebook
+def Plan plan
+
+const Number none 0
+const Number one 1
+const Number two 2
+const Number three 3
+
+# How long he can hold the button.
+const Time short_hold 0.05.second
+const Time middle_hold 0.15.second
+const Time long_hold 0.25.second
+
+# The time between two looks at his own height, once as a time and once as a number to work with.
+const Time beat 0.1.second
+const Number beat_long 0.1
+
+const Time breath 0.1.second
+const Time patience 0.3.second
+const Number ground 0
+
+# He divides a jump into so many steps, and tries them one after the other.
+const Number step_count 6
+const Number last_lead 5
+
+# Whoever stumbles only so little farther has not got over it.
+const Number a_little 20
+
+measure Number here from hero.place()
+measure Number up_here from hero.height()
+measure Number flown from here - notebook.take_off()
+
+# In the second beat he climbs less than in the first. What is missing, something has pulled down.
+measure Number first_climb from notebook.second_height() - notebook.first_height()
+measure Number second_climb from notebook.third_height() - notebook.second_height()
+measure Number pull from ((first_climb - second_climb) / beat_long) / beat_long
+
+# The jumps of the plan at whose place he has arrived.
+measure many Jump due
+   select x
+   from plan.jump()
+   where x.place() <= hero.place()
+end measure
+
+# What he will try next.
+measure Number stumble from hero.stumble_place()
+measure Number passed from plan.target() + a_little
+measure Number next_lead from plan.lead() + one
+measure Number same_strength from plan.strength()
+measure Number next_strength from plan.strength() + one
+measure Number stride from plan.reach() / step_count
+measure Number press_place from plan.target() - (plan.lead() * stride)
+
+# The first try. He does not know yet how high he jumps and how fast he falls, so he finds out.
+script LearnMyBody
+   intent
+      "He jumps three times, short, middle and long, and measures himself."
+   end intent
+   trigger
+      game.began
+   end trigger
+   work
+      wait breath
+      await TryJump short(hold: short_hold, strength: one)
+      await TryJump middle(hold: middle_hold, strength: two)
+      task FeelThePull feel
+      await TryJump long(hold: long_hold, strength: three)
+      await feel
+   end work
+end script
+
+# One jump, and how far it went.
+script TryJump
+   input
+      Time hold
+      Number strength
+   end input
+   work
+      await notebook.keep_take_off(here)
+      button.press()
+      wait hold
+      button.release()
+      wait until hero.height() = ground
+      await notebook.keep_reach(strength, flown)
+      wait breath
+   end work
+end script
+
+# Runs beside the long jump. As soon as nobody holds the button any more, only the pull is left.
+script FeelThePull
+   work
+      wait long_hold
+      await notebook.keep_first(up_here)
+      wait beat
+      await notebook.keep_second(up_here)
+      wait beat
+      await notebook.keep_third(up_here)
+      await notebook.keep_pull(pull)
+   end work
+end script
+
+# Every jump of the plan, when he comes to its place.
+script JumpAsPlanned
+   trigger
+      pass jump from due
+   end trigger
+   work
+      button.press()
+      if jump.strength() = one then
+         wait short_hold
+      else if jump.strength() = two then
+         wait middle_hold
+      else
+         wait long_hold
+      end if
+   end work
+   finally
+      button.release()
+   end finally
+end script
+
+# He has stumbled. Did the last jump carry him over the place? Then it stays, and a new one is needed. Otherwise he tries it in another way.
+script LearnFromIt
+   trigger
+      hero.stumbled
+   end trigger
+   work
+      if plan.count() = none then
+         await plan.add(stumble)
+      else if stumble > passed then
+         await plan.add(stumble)
+      else
+         await ThinkAgain other
+      end if
+      # Out of the lead and the stride follows where he presses.
+      await plan.press_at(press_place)
+   end work
+end script
+
+# First a step earlier, then a longer jump. If nothing helps, the jump before was the wrong one, and he thinks about that one.
+script ThinkAgain
+   work
+      repeat until plan.lead() < last_lead or plan.strength() < three
+         await plan.forget_last()
+      end repeat
+      if plan.lead() < last_lead then
+         await plan.choose(next_lead, same_strength)
+      else
+         await plan.choose(one, next_strength)
+      end if
+   end work
+end script
+
+# Before a wall nobody stumbles. But whoever always runs and still stands at the same place does not come any farther.
+script NoticeTheWall
+   trigger
+      game.began
+   end trigger
+   work
+      repeat
+         await notebook.keep_place(here)
+         wait patience
+         if here = notebook.last_place() then
+            await hero.give_up()
+         end if
+      end repeat
+   end work
+end script

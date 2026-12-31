@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["ayaz-lexer", "ayaz-parser", "ayaz-analyzer", "ayaz-runtime", "ayaz-language-service", "ayaz-host", "ayaz-command", "ayaz-docs", "ayaz-rules", "../samples/evening", "../samples/blind"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+# Rule 8: the engine never falls over.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+# Rule 11: whatever is written says what it is for.
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+# Rule 11, for what nobody sees from outside.
+missing_docs_in_private_items = "deny"

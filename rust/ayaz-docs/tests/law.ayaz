@@ -1,0 +1,42 @@
+type Gate
+   event knocked
+   fun Bool is_open()
+   fun Number guests()
+   fun Number cakes()
+   fun open()
+   fun close()
+   fun push()
+end type
+
+type Guard
+   fun Bool sleeps()
+   fun say(Text what)
+end type
+
+type Wolf
+   fun Number health()
+end type
+
+type Forest
+   fun many Wolf wolf()
+end type
+
+def Gate gate
+def Guard guard
+def Forest forest
+
+const Number seats 6
+const Number tables 3
+const Number broken_seats 1
+const Number enough 5
+const Time short_rest 5.second
+const Text greeting "Welcome."
+
+measure Number guest_count from gate.guests()
+measure Number cakes_each from gate.cakes() / guest_count
+
+script Watch
+   work
+      guard.say(greeting)
+   end work
+end script

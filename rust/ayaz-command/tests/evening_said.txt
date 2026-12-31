@@ -1,0 +1,25 @@
+not gate.is_open()
+old_guard.is_awake()
+not young_guard.is_awake()
+sky.is_night()
+horse.hunger() 0
+not gate.is_frozen()
+gate.knocked
+horse.arrived
+young_guard.arrived
+gate.is_open()
+horse.hunger() 0
+young_guard.arrived
+horse.arrived
+horse.hungr() 3
+hrse.hunger() 5
+horse.hunger()
+not gate.knocked
+gate.open()
+gate.opened
+Place.is_open()
+gate
+horse.hunger() -
+gate.is_open() 4
+gate.is_open
+horse.arrivedhorse.hunger() 0

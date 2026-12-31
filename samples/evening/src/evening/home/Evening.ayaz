@@ -1,0 +1,249 @@
+package @evening.@home
+
+use @evening.@world.Animal
+use @evening.@world.Guard
+use @evening.@world.Horse
+use @evening.@world.Place
+use @evening.@world.Sky
+use @evening.@world.Walker
+
+# One evening, and everything the language can do. Read it from top to bottom: first who is there, then what is counted, then what happens.
+
+def Sky sky
+def Place gate
+def Place stable
+def Horse horse
+def Guard old_guard
+def Guard young_guard
+
+const Number hay_unit 10
+const Number most_hay 6
+const Number one 1
+const Number push_count 3
+const Time short_rest 2.second
+const Time long_rest 2.second
+const Time gate_time 3.second
+
+const Text who_is_there "Who is there?"
+const Text come_in "Come in!"
+const Text easy "Easy, easy ..."
+const Text good_horse "Good horse."
+const Text it_eats "It eats."
+const Text no_hay "It does not want any hay."
+const Text alone "I am the only one awake."
+const Text all_awake "We keep watch together."
+const Text ice "There is ice on the gate."
+const Text push "Push harder!"
+const Text neigh "The horse is hungry."
+const Text more "It wants more hay."
+const Text sorry "Not tonight."
+const Text one_sleeps "One of us sleeps, the other keeps watch."
+const Text i_watch "I keep watch tonight."
+const Text snore "Zzz ..."
+const Text good_night
+   "
+   All is well.
+   My mother always said: ""Sleep now.""
+   "
+
+# How many guards of the gate are awake.
+measure Number guard_awake
+   select x
+   from gate.guard()
+   where x.is_awake()
+   do count(x)
+end measure
+
+# Those of them who sleep. This gives the guards themselves, and not how many they are.
+measure many Guard sleeper
+   select x
+   from gate.guard()
+   where not x.is_awake()
+end measure
+
+# And those who watch: they are awake, and it is night.
+measure many Guard night_guard
+   select x
+   from gate.guard()
+   where x.is_awake() and sky.is_night()
+end measure
+
+# The three farthest posts of the fence, two steps from each other: 10 + 8 + 6.
+measure Number far_post
+   select x
+   from 0 to 10 step 2
+   order x descend
+   limit 3
+   do sum(x)
+end measure
+
+# Much hunger, much hay, but never more than there is. What it would like to have is only a step on the way, so it stays on this page.
+secret measure Number hay_wanted from horse.hunger() / hay_unit
+measure Number hay from min(most_hay, hay_wanted)
+
+# Somebody knocks at night. The horse has come home.
+script ComeHome
+   intent
+      "The horse comes in, drinks and eats, and the gate is closed behind it."
+   end intent
+   trigger
+      gate.knocked and sky.is_night() and not gate.is_open()
+   end trigger
+   work
+      task KeepWatch watch(place: gate)
+      old_guard.say(who_is_there)
+      wait short_rest
+      # When the gate is stuck, or takes too long, the story ends here.
+      await gate.open() within gate_time
+      await GoTo way_home(who: horse, target: stable)
+      await horse.drink()
+         on bent
+            old_guard.say(easy)
+         end on
+         on drank
+            old_guard.say(good_horse)
+         end on
+      await Feed feed(hungry_one: horse, much: hay)
+         on flawless
+            old_guard.say(it_eats)
+         end on
+         on flawed or failed
+            old_guard.say(no_hay)
+         end on
+      await watch
+      if watch.awake = 0 then
+         old_guard.say(sorry)
+      else if watch.awake = one then
+         old_guard.say(alone)
+      else
+         old_guard.say(all_awake)
+      end if
+   end work
+   finally
+      if gate.is_open() then
+         gate.close()
+      end if
+      on failed
+         old_guard.say(sorry)
+      end on
+   end finally
+   ensure
+      promise gate.close()
+   end ensure
+end script
+
+# Runs beside the story, and hands on at its end what it has seen.
+script KeepWatch
+   input
+      Place place
+   end input
+   work
+      await GoTo round(who: young_guard, target: place)
+      wait long_rest
+      young_guard.count(far_post)
+   end work
+   output
+      Number awake from guard_awake
+   end output
+end script
+
+# Works for whoever can walk, a horse or a guard. Who it is makes no difference here.
+script GoTo
+   input
+      Walker who
+      Place target
+   end input
+   work
+      who.walk_to(target)
+      wait until who.arrived
+   end work
+end script
+
+# Works for every animal: it eats and rests, and again, until it is full. How long it rests may be given, or not.
+script Feed
+   input
+      Animal hungry_one
+      Number much
+      Time rest else short_rest
+   end input
+   work
+      repeat until hungry_one.hunger() = 0
+         hungry_one.eat(much)
+         wait rest
+      end repeat
+   end work
+end script
+
+# Nobody tells that the gate is open. It is so, and that is the news.
+script Welcome
+   trigger
+      gate.opened
+   end trigger
+   work
+      young_guard.say(come_in)
+   end work
+end script
+
+# The order was given and could not be done.
+script FreeTheGate
+   trigger
+      gate.got_stuck
+   end trigger
+   work
+      if gate.is_frozen() then
+         young_guard.say(ice)
+      else
+         repeat push_count.turn
+            young_guard.say(push)
+            wait short_rest
+         end repeat
+      end if
+   end work
+end script
+
+script HearTheHorse
+   trigger
+      horse.got_hungry
+   end trigger
+   work
+      young_guard.say(neigh)
+   end work
+end script
+
+# It has eaten, and is hungry all the same.
+script BringMore
+   trigger
+      horse.still_hungry
+   end trigger
+   work
+      young_guard.say(more)
+   end work
+end script
+
+# Wakes up when another script has ended.
+script SayGoodNight
+   trigger
+      ComeHome flawless or flawed
+   end trigger
+   work
+      old_guard.say(good_night)
+      # One of the two, and not both.
+      if old_guard.is_awake() xor young_guard.is_awake() then
+         old_guard.say(one_sleeps)
+      end if
+      # Once for each of those who sleep.
+      each guard from sleeper
+         guard.say(snore)
+      end each
+   end work
+end script
+
+# Whoever comes to those who watch is handed over to the script. So it runs once for each of them.
+script BeginTheWatch
+   trigger
+      pass guard from night_guard
+   end trigger
+   work
+      guard.say(i_watch)
+   end work
+end script

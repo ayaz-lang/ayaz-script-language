@@ -1,0 +1,57 @@
+Nobody is outside but you: what a script calls is only written down. Say what happened, or what is true. 'not' takes it back, an empty line ends. The scripts listen for:
+   old_guard.is_awake()
+   young_guard.is_awake()
+   sky.is_night()
+   horse.hunger() and its number
+   gate.knocked
+   gate.is_open()
+   horse.arrived
+   old_guard.arrived
+   young_guard.arrived
+   gate.is_frozen()
+
+gate.guard() are old_guard, young_guard.
+Now it is your turn. Write, for example: gate.knocked
+
+   0.0  nobody knows: old_guard.is_awake() is not in the notebook. The host has to write it: yes or no.
+   0.0  nobody knows: sky.is_night() is not in the notebook. The host has to write it: yes or no.
+   0.0  old_guard.say("I keep watch tonight.")
+   0.0  [BeginTheWatch (old_guard) flawless]
+   0.0  young_guard.walk_to(gate)
+   0.0  old_guard.say("Who is there?")
+   2.0  gate.open()
+   2.0  horse.walk_to(stable)
+   2.0  [GoTo flawless]
+   2.0  horse.drink()
+   2.0     bent
+   2.0     drank
+   2.0  old_guard.say("Easy, easy ...")
+   2.0  old_guard.say("Good horse.")
+   2.0  [Feed flawless]
+   2.0  old_guard.say("It eats.")
+   2.0  [GoTo flawless]
+   4.0  young_guard.count(24)
+   4.0  [KeepWatch flawless]
+   4.0  old_guard.say("I am the only one awake.")
+   4.0  [ComeHome flawed]
+          line 131, promise gate.close(): not kept
+   4.0  old_guard.say("All is well.
+                  My mother always said: "Sleep now."")
+   4.0  old_guard.say("One of us sleeps, the other keeps watch.")
+   4.0  young_guard.say("Zzz ...")
+   4.0  [SayGoodNight flawless]
+   4.0  young_guard.say("Come in!")
+   4.0  [Welcome flawless]
+Horse has no event or question 'hungr'. Did you mean 'hunger'?
+Nobody knows 'hrse'. Did you mean 'horse'?
+'Horse.hunger' is a number, and it stands behind: horse.hunger() 5
+What has happened cannot be taken back.
+'Place.open' is what a script tells you to do.
+Nobody tells of 'gate.opened'. It follows by itself, when is_open().
+'gate' is written neither like sand_gate.entered nor like first_guard.sleeps().
+'-' is no number.
+'Place.is_open' is answered with yes or no: gate.is_open(), or not gate.is_open()
+'Place.is_open' is asked with parentheses: gate.is_open().
+Two lines stand here in one. Write each on its own:
+   horse.arrived
+   horse.hunger() 0

@@ -1,0 +1,15 @@
+[package]
+name = "ayaz-parser"
+description = "Makes sentences of Ayaz out of words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_parser.rs"
+
+[dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }
+
+[lints]
+workspace = true

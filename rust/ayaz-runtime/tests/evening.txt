@@ -1,0 +1,21 @@
+0 Guard.say: old_guard i_watch
+BeginTheWatch (old_guard) Flawless
+0 Guard.say: young_guard i_watch
+BeginTheWatch (young_guard) Flawless
+0 Guard.say: old_guard who_is_there
+GoTo Flawless
+2 Guard.say: young_guard come_in
+Welcome Flawless
+3 Guard.count: young_guard far_post
+KeepWatch Flawless
+GoTo Flawless
+5 Guard.say: old_guard easy
+5 Guard.say: old_guard good_horse
+horse eats 3
+Feed Flawless
+7 Guard.say: old_guard it_eats
+7 Guard.say: old_guard all_awake
+gate closes
+ComeHome Flawless
+7 Guard.say: old_guard good_night
+SayGoodNight Flawless

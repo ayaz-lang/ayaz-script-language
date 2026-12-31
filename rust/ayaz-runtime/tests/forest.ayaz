@@ -1,0 +1,17 @@
+type Wolf
+   event howled
+   event died when health() <= 0
+   fun Bool is_near()
+   fun Bool likes(Wolf other)
+   fun Number health()
+   fun howl()
+end type
+type Forest
+   event night_came
+   fun Bool is_dark()
+   fun many Wolf wolf()
+end type
+type Hunter
+   fun Number distance(Wolf whom)
+end type
+def Forest forest

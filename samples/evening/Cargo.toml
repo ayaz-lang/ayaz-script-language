@@ -1,0 +1,19 @@
+[package]
+name = "ayaz-evening"
+description = "One evening, and everything the language can do"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+# It is built and checked together with the engine. Whoever copies this folder leaves the line out.
+workspace = "../../rust"
+
+[[bin]]
+name = "ayaz-evening"
+path = "ayaz_evening.rs"
+
+[dependencies]
+ayaz-host = { path = "../../rust/ayaz-host" }
+ayaz-runtime = { path = "../../rust/ayaz-runtime" }
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "ayaz-blind"
+description = "A player with closed eyes: scripts that learn a level by stumbling through it"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+# It is built and checked together with the engine. Whoever copies this folder leaves the line out.
+workspace = "../../rust"
+
+[[bin]]
+name = "ayaz-blind"
+path = "ayaz_blind.rs"
+
+[dependencies]
+ayaz-host = { path = "../../rust/ayaz-host" }
+ayaz-runtime = { path = "../../rust/ayaz-runtime" }
+
+[lints]
+workspace = true

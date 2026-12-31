@@ -1,0 +1,18 @@
+[package]
+name = "ayaz-host"
+description = "What a program around the scripts of Ayaz needs: the files, the clock, and the drawing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_host.rs"
+
+[dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }
+ayaz-analyzer = { path = "../ayaz-analyzer" }
+ayaz-runtime = { path = "../ayaz-runtime" }
+ayaz-language-service = { path = "../ayaz-language-service" }
+
+[lints]
+workspace = true

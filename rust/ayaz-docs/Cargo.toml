@@ -1,0 +1,20 @@
+[package]
+name = "ayaz-docs"
+description = "Plays every example on the pages of Ayaz, and compares it with what stands below it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/ayaz_docs.rs"
+
+[dependencies]
+ayaz-lexer = { path = "../ayaz-lexer" }
+ayaz-analyzer = { path = "../ayaz-analyzer" }
+ayaz-runtime = { path = "../ayaz-runtime" }
+
+[dev-dependencies]
+ayaz-host = { path = "../ayaz-host" }
+
+[lints]
+workspace = true
