@@ -43,6 +43,8 @@ mod ayaz_home;
 mod ayaz_listening;
 /// Everybody looks at what is new.
 mod ayaz_looking;
+/// How the measures stand, for a drawing.
+mod ayaz_measured;
 /// Works out measures.
 mod ayaz_measurement;
 /// The notebook.
@@ -87,6 +89,7 @@ pub use ayaz_asked::{AyazAsk, AyazAsked};
 pub use ayaz_holding::AyazPace;
 pub use ayaz_home::{AyazHome, AyazRefusal};
 pub use ayaz_listening::AyazListened;
+pub use ayaz_measured::{AyazMeasured, AyazMember};
 pub use ayaz_order::{AyazOrder, AyazTicket, AyazWork, AyazWorker};
 /// How a script went. It stands in the news, so whoever hears them needs it too.
 pub use ayaz_parser::AyazResult;
