@@ -64,7 +64,7 @@ The words are English because that is the language of technology today. They cou
 
 That is also why there are small pictures beside the code in the editor: a lightning for what happens, a scroll for a script, stones for what everything stands on. Everybody understands a picture, whatever he speaks.
 
-Everybody can lend a hand: a word, a page, a story, a mistake that you have found.
+Everybody can lend a hand: a word, a page, a story, a mistake that you have found. [How to](CONTRIBUTING.md) stands on a page of its own.
 
 ## Try it
 
