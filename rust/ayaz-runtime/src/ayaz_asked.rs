@@ -50,6 +50,8 @@ pub(crate) enum AyazLook<'a> {
     Name(AyazBoundName),
     /// Somebody who is asked.
     Call(&'a AyazBoundCall),
+    /// A command, and when it may be given.
+    Order(&'a AyazBoundCall),
     /// Whom an `each` goes through.
     Many(&'a AyazBoundMany),
 }
@@ -104,6 +106,11 @@ impl<'a> AyazAsker<'a> {
                     if let Some((when, owners)) = self.call(call, &things) {
                         open.push((AyazLook::Condition(when), owners));
                     }
+                }
+                AyazLook::Order(call) => {
+                    let names = std::iter::once(&call.owner).chain(&call.given);
+                    next.extend(names.map(|name| AyazLook::Name(*name)));
+                    open.extend(self.allowed(call));
                 }
                 AyazLook::Many(many) => {
                     let more = self.many(many, &mut next);
@@ -209,6 +216,15 @@ impl<'a> AyazAsker<'a> {
             self.found.push(AyazAsk { text, basic, is, is_needed, wants: None, who });
         }
         None
+    }
+
+    /// The condition behind the `when` of a command, and of whom it is asked. A script's own name
+    /// stands for nobody before it runs.
+    fn allowed(&mut self, call: &AyazBoundCall) -> Option<(AyazLook<'a>, Arc<[AyazThing]>)> {
+        let when = self.runtime.model.whens.get(&call.offer)?.condition.as_ref()?;
+        let owner = self.facts(call, &[]).into_iter().next()?.owner;
+        self.is_own |= matches!(call.owner, AyazBoundName::Local(_));
+        Some((AyazLook::Condition(when), Arc::from([owner])))
     }
 
     /// About whom a line of the notebook is, of those whom a `trigger` may be about.

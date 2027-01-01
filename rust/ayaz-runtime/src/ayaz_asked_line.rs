@@ -187,9 +187,10 @@ impl AyazRuntime {
             given.into_iter().map(|name| AyazLook::Name(*name)).collect()
         };
         match action {
-            Call(call) => names(std::iter::once(&call.owner).chain(&call.given).collect()),
+            Call(call) => vec![AyazLook::Order(call)],
             AwaitCall { call, within, .. } => {
-                names(std::iter::once(&call.owner).chain(&call.given).chain(within).collect())
+                let within = within.iter().map(|name| AyazLook::Name(*name));
+                std::iter::once(AyazLook::Order(call)).chain(within).collect()
             }
             Task(side) | AwaitScript(side, _) => {
                 let start = script.starts.get(*side);

@@ -236,3 +236,16 @@ fn a_where_is_made_of_gates() -> Result<(), AyazRefusal> {
     assert_eq!(seen, expected.map(|(sign, text, is, shown)| (sign.to_string(), text, is, shown)));
     Ok(())
 }
+
+/// A command that may be given only at times asks for that before, so that somebody can answer.
+#[test]
+fn a_command_asks_whether_it_may_be_given() -> Result<(), AyazRefusal> {
+    let page = "type Oven\n   fun Bool is_on()\n   fun light() when not is_on()\nend type\n\
+        def Oven oven\n";
+    let cook = script("Cook", "forest.night_came", &["await oven.light()"]);
+    let (runtime, _) = forest(&format!("{page}{cook}"))?;
+    let asks = runtime.asks().into_iter().flat_map(|own| own.asks);
+    let asks: Vec<_> = asks.map(|own| own.text).collect();
+    assert!(asks.contains(&"oven.is_on()".to_string()), "{asks:?}");
+    Ok(())
+}
