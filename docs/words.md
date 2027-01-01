@@ -67,21 +67,24 @@
 
 ## Words that are no keywords
 
-They come with the language too: types, units and calculations.
+18 more come with the language: types, units and calculations.
 
 | Word | What it is |
 |---|---|
+| **Types** | |
 | `Number` | a number |
 | `Time` | how long something takes |
 | `Text` | words for people |
 | `Bool` | yes or no |
 | `Any` | any of them; only for what a command takes |
+| **Units** | |
 | `millisecond` | a thousandth of a second |
 | `second` | a second |
 | `minute` | 60 seconds |
 | `hour` | 60 minutes |
 | `day` | 24 hours |
 | `turn` | one time round in a `repeat` |
+| **Calculations** | |
 | `count` | how many there are |
 | `exist` | whether there is at least one |
 | `sum` | all of them together |

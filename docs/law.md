@@ -588,6 +588,16 @@ error: 'letter' is a secret of its page in @sea.@ship. Only that page may use it
 | Result | `flawless` `flawed` `failed` |
 | Kept for later | `inject` |
 
-52 in all. Built-in types: `Number`, `Time`, `Text`, `Bool`, and `Any`, which stands for every one.
+52 in all.
+
+These 18 come with the language too, but they are no keywords. They are names that everybody has from the beginning:
+
+| Group | Word |
+|---|---|
+| Type | `Number` `Time` `Text` `Bool` `Any` |
+| Unit | `millisecond` `second` `minute` `hour` `day` `turn` |
+| Calculation | `count` `exist` `sum` `average` `min` `max` `mod` |
+
+`Any` stands for every type.
 
 Each of them in one line stands in [words](words.md), and how they work in [language](language.md).
