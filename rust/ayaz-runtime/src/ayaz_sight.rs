@@ -138,7 +138,9 @@ impl<'a> AyazSight<'a> {
             AyazBoundName::Symbol(id) => self.number_of_symbol(id),
             AyazBoundName::Local(at) => {
                 let given = self.given.get(at).and_then(Option::as_ref);
-                Ok(given.map_or(0.into(), AyazArgument::number))
+                // Before a script runs its own names stand for nothing, and that is not zero.
+                let given = given.ok_or_else(|| AyazSilence("it was never given".to_string()));
+                given.map(AyazArgument::number)
             }
             AyazBoundName::Subject | AyazBoundName::Own => Ok(self.number.unwrap_or(0.into())),
         }

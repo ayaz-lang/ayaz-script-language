@@ -60,6 +60,23 @@ pub enum AyazAction {
 }
 
 impl AyazAction {
+    /// The lines that stand inside of it, block by block.
+    pub fn blocks(&self) -> Vec<&[AyazStatement]> {
+        match self {
+            Self::AwaitCall { on, .. }
+            | Self::AwaitScript { on, .. }
+            | Self::AwaitTask { on, .. }
+            | Self::On(on) => on.iter().map(|one| one.inside.as_slice()).collect(),
+            Self::If(branches, otherwise) => {
+                let inside = branches.iter().map(|one| one.inside.as_slice());
+                inside.chain([otherwise.as_slice()]).collect()
+            }
+            Self::Repeat(own) => vec![&own.inside],
+            Self::Each(own) => vec![&own.inside],
+            Self::Call(_) | Self::WaitTime(_) | Self::WaitUntil(_) | Self::Task(_) => Vec::new(),
+        }
+    }
+
     /// `wait short_rest` or `wait until door.opened`.
     pub fn read_wait(mut sentence: AyazSentence) -> Result<Self, AyazError> {
         let action = if sentence.accept_keyword(AyazKeyword::Until) {

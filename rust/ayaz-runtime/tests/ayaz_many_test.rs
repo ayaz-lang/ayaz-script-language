@@ -8,7 +8,7 @@ mod ayaz_house;
 use ayaz_forest::{HOME, forest, script, who};
 use ayaz_house::seconds;
 use ayaz_lexer::AyazNumber;
-use ayaz_runtime::AyazRefusal;
+use ayaz_runtime::{AyazQuestioned, AyazRefusal, AyazRuntime};
 
 /// One `each` in the other: each has a name of its own, and the inner one begins anew every time.
 #[test]
@@ -129,6 +129,73 @@ fn a_measure_can_be_looked_at() -> Result<(), AyazRefusal> {
     let nearest = ("nearest".into(), Some(1.into()), false, all.clone(), "ben".into());
     let alive = ("alive".into(), Some(2.into()), false, all, "anna ben".into());
     assert_eq!(seen(&runtime), [nearest, alive]);
+    Ok(())
+}
+
+/// The first wire of a question: whether its script runs, what stands there, whether it is so, how
+/// one says it, and its numbers.
+type AyazWire = (bool, String, Option<bool>, Option<String>, Option<String>);
+
+/// The first wire of every `if`.
+fn questions(runtime: &AyazRuntime) -> Vec<AyazWire> {
+    let all = runtime.questions().into_iter();
+    let see = |own: AyazQuestioned| {
+        let gate = own.gate.inside.first().unwrap_or(&own.gate);
+        let stand = gate.stands.first()?.clone();
+        Some((own.run.is_some(), gate.text.clone(), stand.is, stand.said, stand.shown))
+    };
+    all.filter_map(see).collect()
+}
+
+/// Each wolf is asked, and the one who is not near is asked something else.
+const ASKING: [&str; 7] = [
+    "each wolf from forest.wolf()",
+    "   if wolf.is_near() and not wolf.likes(wolf) then",
+    "      wolf.howl()",
+    "   else if wolf.health() > low_health then",
+    "      wolf.howl()",
+    "   end if",
+    "end each",
+];
+
+/// The question of an `if` is made of gates too. Before the script runs nobody knows which wolf is
+/// meant, and then it is the one whose turn it is.
+#[test]
+fn a_question_is_made_of_gates() -> Result<(), AyazRefusal> {
+    let (mut runtime, _) = forest(&format!(
+        "const Number low_health 2\n{}",
+        script("Sing", "forest.night_came", &ASKING)
+    ))?;
+    let (near, health) = ("wolf.is_near()".to_string(), "wolf.health() > low_health".to_string());
+    let shown = |text: &str| Some(text.to_string());
+    assert_eq!(
+        questions(&runtime),
+        [
+            (false, near.clone(), None, None, None),
+            (false, health.clone(), None, None, shown("? > 2")),
+        ]
+    );
+    let mut home = runtime.at(HOME);
+    home.set_things("forest.wolf()", &["anna"])?;
+    home.set("anna.is_near()", true)?;
+    home.set("anna.likes(anna)", false)?;
+    home.set_number("anna.health()", AyazNumber::from(5))?;
+    runtime.hold();
+    runtime.start()?;
+    runtime.at(HOME).fire("forest.night_came")?;
+    // The first step is the `each`. Then it stands at the question.
+    for _ in 0..2 {
+        runtime.advance(seconds(0))?;
+        runtime.step_on();
+    }
+    runtime.advance(seconds(0))?;
+    assert_eq!(
+        questions(&runtime),
+        [
+            (true, near, Some(true), shown("anna.is_near()"), None),
+            (true, health, Some(true), None, shown("5 > 2")),
+        ]
+    );
     Ok(())
 }
 

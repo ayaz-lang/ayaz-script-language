@@ -31,7 +31,7 @@ mod ayaz_clock;
 mod ayaz_ending;
 /// Finds out whom the host means.
 mod ayaz_finding;
-/// The `where` of a measure, for a drawing.
+/// A `where` or the question of an `if`, for a drawing.
 mod ayaz_gate;
 /// `repeat`.
 mod ayaz_going_round;
@@ -59,6 +59,8 @@ mod ayaz_order;
 mod ayaz_ordering;
 /// The way in for other threads.
 mod ayaz_post;
+/// How the questions of the scripts stand, for a drawing.
+mod ayaz_questioned;
 /// Scripts that wait for each other in a ring.
 mod ayaz_ring;
 /// One script that is running.
@@ -97,6 +99,7 @@ pub use ayaz_order::{AyazOrder, AyazTicket, AyazWork, AyazWorker};
 /// How a script went. It stands in the news, so whoever hears them needs it too.
 pub use ayaz_parser::AyazResult;
 pub use ayaz_post::AyazPost;
+pub use ayaz_questioned::AyazQuestioned;
 pub use ayaz_step::{AyazMark, AyazNews, AyazStep};
 pub use ayaz_thing::{AyazFact, AyazKey, AyazThing};
 pub use ayaz_tree::AyazTree;

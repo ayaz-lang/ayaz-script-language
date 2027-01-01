@@ -3,8 +3,8 @@ use crate::ayaz_sight::AyazSight;
 use ayaz_analyzer::{AyazBoundCondition, AyazDeclaration, AyazSymbolId};
 use ayaz_parser::{AyazCondition, AyazOrigin};
 
-/// The `where` of a measure as something one can draw: gates that stand one behind the other, and
-/// at the beginning of every wire a question.
+/// The `where` of a measure or the question of an `if` as something one can draw: gates that stand
+/// one behind the other, and at the beginning of every wire a question.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AyazGate {
     /// What it does with its wires.
@@ -13,7 +13,8 @@ pub struct AyazGate {
     pub text: String,
     /// The wires that go in, from the top to the bottom. A question has none.
     pub inside: Vec<AyazGate>,
-    /// What comes out for each of those through whom the measure goes, in their order.
+    /// What comes out for each of those through whom a measure goes, in their order. An `if` is
+    /// asked once, so there is one.
     pub stands: Vec<AyazStand>,
 }
 
@@ -41,6 +42,9 @@ pub struct AyazStand {
     pub is: Option<bool>,
     /// The numbers of a comparison, such as `60 > 50`.
     pub shown: Option<String>,
+    /// How one says the answer to a question: `anna.is_near()`. Behind a name that stands for
+    /// nobody yet there is nothing to say.
+    pub said: Option<String>,
 }
 
 impl AyazSight<'_> {
@@ -59,16 +63,18 @@ impl AyazSight<'_> {
             },
             _ => None,
         };
-        Some(self.wire(written?, filter?, all))
+        let all: Vec<_> =
+            all.iter().map(|thing| AyazSight { subject: Some(thing), ..*self }).collect();
+        Some(self.wire(written?, filter?, &all))
     }
 
     /// One gate, and all that go into it. The two say the same: one as it is written, and one with
-    /// all names found.
-    fn wire(
+    /// all names found. `all` are those who look at it, one after the other.
+    pub fn wire(
         &self,
         written: &AyazCondition,
         meant: &AyazBoundCondition,
-        all: &[AyazThing],
+        all: &[AyazSight],
     ) -> AyazGate {
         use AyazBoundCondition as Meant;
         use AyazCondition as Written;
@@ -87,10 +93,13 @@ impl AyazSight<'_> {
             (_, Meant::Compare(..)) => (AyazGateSign::Compare, Vec::new()),
             _ => (AyazGateSign::Ask, Vec::new()),
         };
-        let stands = all.iter().map(|thing| {
-            let sight = AyazSight { subject: Some(thing), ..*self };
+        let stands = all.iter().map(|sight| {
             let shown = (sign == AyazGateSign::Compare).then(|| sight.stand(meant)).flatten();
-            AyazStand { is: sight.is(meant).ok(), shown }
+            let said = match meant {
+                Meant::Asks(call) => sight.fact(call).map(|fact| self.runtime.text_of(&fact)),
+                _ => None,
+            };
+            AyazStand { is: sight.is(meant).ok(), shown, said }
         });
         let stands = stands.collect();
         AyazGate { sign, text: written.to_text(&self.runtime.vocabulary), inside, stands }
