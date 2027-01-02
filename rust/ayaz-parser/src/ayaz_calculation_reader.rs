@@ -129,7 +129,7 @@ impl<'a, 'b> AyazCalculationReader<'a, 'b> {
         let measure = self.sentence.vocabulary().spelling_of(AyazKeyword::Measure);
         Err(self
             .sentence
-            .error(ayaz_message!(4014; "No function inside a function. Give it a name with \
+            .error(ayaz_message!(4014; "No [fun:function] inside a function. Give it a name with \
                 '{measure}'."; measure)))
     }
 
@@ -138,7 +138,7 @@ impl<'a, 'b> AyazCalculationReader<'a, 'b> {
         let token = self.sentence.now();
         if token.is_sign("-") {
             let message = ayaz_message!(4015; "A name is not turned round. Take it away from a \
-                const that is zero.");
+                [const:constant] that is zero.");
             return Err(self.sentence.error(message));
         }
         if self.depth == Self::DEEPEST && token.is_sign("(") {

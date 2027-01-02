@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazBlock, AyazEvent, AyazName, AyazParameter, AyazReturn, AyazWhen};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazVocabulary, ayaz_message};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazVocabulary, ayaz_message, ayaz_phrase};
 
 /// What one can say to a thing: a command, such as `fun open()`, or a question, such as
 /// `fun Bool is_open()`. The host does the work and knows the answer; here stands only that it can
@@ -67,7 +67,7 @@ impl AyazFunction {
         let mut sentence = AyazSentence::new(line, vocabulary);
         sentence.step();
         let returns = AyazReturn::read(&mut sentence)?;
-        let name = sentence.small_name("the name of the function")?;
+        let name = sentence.small_name(ayaz_phrase!("the name of the [fun:function]"))?;
         sentence.expect_sign("(")?;
         let mut takes = Vec::new();
         while !sentence.accept_sign(")") {
@@ -93,8 +93,8 @@ impl AyazFunction {
         let name = &self.name;
         if self.returns != AyazReturn::Nothing {
             return Err(sentence
-                .error(ayaz_message!(2010; "'{name}' only answers; only a function \
-                that does something tells of something on its way."; name)));
+                .error(ayaz_message!(2010; "'{name}' only answers; only a [fun:function] that \
+                    does something tells of something on its way."; name)));
         }
         let [function, event, when] =
             [AyazKeyword::Function, AyazKeyword::Event, AyazKeyword::When]

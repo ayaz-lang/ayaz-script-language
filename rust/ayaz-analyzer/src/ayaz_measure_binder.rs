@@ -215,8 +215,8 @@ impl AyazBinder<'_> {
         let Some(number) = self.fixed(&bound) else {
             let constant = self.word(AyazKeyword::Constant);
             return Err(place
-                .error(ayaz_message!(4097; "A step does not change; a number or a {constant} \
-                    stands here."; constant)));
+                .error(ayaz_message!(4097; "A step does not change; a number or a constant \
+                    ({constant}) stands here."; constant)));
         };
         if number.is_zero() || number.is_below_zero() {
             let message =

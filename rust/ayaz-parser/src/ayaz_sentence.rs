@@ -138,11 +138,11 @@ impl<'a> AyazSentence<'a> {
     pub fn value_name(&mut self) -> Result<AyazName, AyazError> {
         if let AyazTokenKind::Number(_) = self.now().kind {
             let constant = self.vocabulary.spelling_of(AyazKeyword::Constant);
-            let message = ayaz_message!(4059; "No bare number here. Give it a name with \
-                '{constant}'."; constant);
+            let message = ayaz_message!(4059; "No bare number here. Give it a name with a \
+                constant ({constant})."; constant);
             return Err(self.error(message));
         }
-        self.name("a const or a measure")
+        self.name(ayaz_phrase!("a [const:constant] or a measure"))
     }
 
     /// Takes a new name for something that is no type and no script.

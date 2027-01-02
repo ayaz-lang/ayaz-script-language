@@ -183,7 +183,7 @@ impl AyazRepeat {
         let [constant, repeat] =
             [AyazKeyword::Constant, AyazKeyword::Repeat].map(|word| words.spelling_of(word));
         let turn = words.spelling_of(AyazUnit::Turn);
-        sentence.error(ayaz_message!(3026; "No bare number here. Give it a name with \
-            '{constant}', and write: {repeat} push_count.{turn}"; constant, repeat, turn))
+        sentence.error(ayaz_message!(3026; "No bare number here. Give it a name with a constant \
+            ({constant}), and write: {repeat} push_count.{turn}"; constant, repeat, turn))
     }
 }

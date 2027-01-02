@@ -1,3 +1,4 @@
+use crate::AyazVocabulary;
 use std::fmt::{Display, Formatter, Result, Write};
 
 /// A sentence of the engine: its number, how it reads in English, and what stands in it.
@@ -12,7 +13,10 @@ use std::fmt::{Display, Formatter, Result, Write};
 /// let own = ayaz_message!(1030; "'{sign}' stands here, not {found}."; sign = ')', found => found);
 /// assert_eq!(own.to_string(), "')' stands here, not the end of the line.");
 /// assert_eq!(own.name(), "AYAZ1030");
-/// assert_eq!(own.parts[1].1, AyazMessage::from("the end of the line"));
+/// assert_eq!(own.parts[1].1.to_string(), "the end of the line");
+/// let own = ayaz_phrase!("a [const:constant]");
+/// assert_eq!(own.to_string(), "a constant (const)");
+/// assert_eq!(AyazMessage::from("[const:x]").to_string(), "[const:x]");
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct AyazMessage {
@@ -20,6 +24,9 @@ pub struct AyazMessage {
     pub code: u16,
     /// The sentence in English, with the names of its parts: `Here ends '{kind}'.`
     pub english: String,
+    /// Whether the engine has written it. Then `[const:constant]` stands for a word of the schema,
+    /// and is read as `constant (const)`. What somebody has written in a script stays as it is.
+    pub is_ours: bool,
     /// What stands in it, each with its name. It may be a piece of a sentence itself.
     pub parts: Vec<(&'static str, AyazMessage)>,
 }
@@ -51,6 +58,27 @@ impl AyazMessage {
         out.write_str(rest)
     }
 
+    /// The sentence in English, before its parts come into it.
+    pub(crate) fn in_english(&self, words: Option<&AyazVocabulary>) -> String {
+        if self.is_ours { Self::with_words(&self.english, words) } else { self.english.clone() }
+    }
+
+    /// `[const:constant]` becomes `constant (const)`. The sentence knows the word as the standard
+    /// writes it, and it is shown as it is written by whoever reads it.
+    pub(crate) fn with_words(text: &str, words: Option<&AyazVocabulary>) -> String {
+        let (mut all, mut rest) = (String::new(), text);
+        while let Some((before, (word, (name, behind)))) = rest.split_once('[').and_then(|own| {
+            let (word, after) = own.1.split_once(':')?;
+            Some((own.0, (word, after.split_once(']')?)))
+        }) {
+            let known = AyazVocabulary::STANDARD.iter().find(|(_, text)| *text == word);
+            let own = known.zip(words).map(|((keyword, _), words)| words.spelling_of(*keyword));
+            all.push_str(&format!("{before}{name} ({})", own.unwrap_or(word)));
+            rest = behind;
+        }
+        all + rest
+    }
+
     /// Whether nothing is said.
     pub fn is_empty(&self) -> bool {
         self.english.is_empty()
@@ -60,7 +88,8 @@ impl AyazMessage {
 /// The sentence in English.
 impl Display for AyazMessage {
     fn fmt(&self, out: &mut Formatter) -> Result {
-        self.fill(&self.english, out, &|part| part.to_string())
+        // The list of the standard stands in the sentence already, so nobody has to be asked.
+        self.fill(&self.in_english(None), out, &|part| part.to_string())
     }
 }
 
@@ -94,6 +123,7 @@ macro_rules! ayaz_message {
         $crate::AyazMessage {
             code: $code,
             english: $english.to_string(),
+            is_ours: true,
             parts: vec![$($(
                 (stringify!($name), $crate::ayaz_part!($name $(= $word)? $(=> $part)?))
             ),+)?],

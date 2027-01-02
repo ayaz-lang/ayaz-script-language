@@ -69,7 +69,7 @@
 =measure Number result from gate.steps_to(door, lamp) / gate.steps_to(door, lamp)
 !a/b/A.ayaz, line 2: Give what you divide by a name with 'measure', so that one can ask whether it is zero.\n\n   measure Number result from gate.steps_to(door, lamp) / gate.steps_to(door, lamp)\n                                                          ^
 =measure Number result from ) two)
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not ')'.\n\n   measure Number result from ) two)\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not ')'.\n\n   measure Number result from ) two)\n                              ^
 =measure Bool result\n   select x\n   all_dark from gate.lamps()\n   where gate.is_open()\n   limit 10\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 4: The query needs a 'from' here. The order is select, from, where, order, limit, do.\n\n      all_dark from gate.lamps()\n      ^
 =measure Time result from two / four / gate.age()
@@ -117,7 +117,7 @@
 =   limit\nmeasure Time result from two + gate.steps_to(door, lamp) + nine
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      limit\n      ^
 =measure Number result from mod(four,
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from mod(four,\n                                       ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from mod(four,\n                                       ^
 =secret measure Bool result\n   select x\n      from gate.lamps()\n   where x.is_lit()\n      do exist(x)\nend measure
 !a/b/A.ayaz, line 4: This line stands too far to the right: here are 6 spaces in front, and it needs 3.\n\n         from gate.lamps()\n         ^
 =measure Number result\n   select x\n   limit 10\n   order x descend\n   where x > 3\n   do min(x)\nend measure
@@ -191,7 +191,7 @@
 =secret measure Number result\n   select x\n   from two to four step two\n   where gate.is_open() or x = 1\n   do max(x)\nend measure
 .Number secret max of two to four step 2 where (or gate.is_open() (x = 1))
 =measure Number result from two +
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from two +\n                                   ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from two +\n                                   ^
 =measure Number result from gate.age() + nine
 .Number (+ gate.age() nine)
 =measure Time result from four + four + nine
@@ -199,7 +199,7 @@
 =measure Number result from gate.steps_to(door, lamp) + four
 .Number (+ gate.steps_to(door, lamp) four)
 =measure Bool result\n   select x\n   from two to\n   limit 1\n   do exist(x)\nend measure
-!a/b/A.ayaz, line 4: Here stands a const or a measure, not the end of the line.\n\n      from two to\n                 ^
+!a/b/A.ayaz, line 4: Here stands a constant (const) or a measure, not the end of the line.\n\n      from two to\n                 ^
 =measure Time result from
 !a/b/A.ayaz, line 2: Behind 'from' stands a question or a calculation: measure Time result from a + b. A query begins in the next line, without 'from' behind the name.\n\n   measure Time result from\n                           ^
 =measure Number result\n   select x\n   from 1 to four\n   do count(x)\nend measure
@@ -243,7 +243,7 @@
 =   measure Number result from two + (short not short) + nine
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from two + (short not short) + nine\n      ^
 =measure Time result from from / nine) + gate.steps_to(door, lamp) + four
-!a/b/A.ayaz, line 2: 'from' is a keyword; here stands a const or a measure.\n\n   measure Time result from from / nine) + gate.steps_to(door, lamp) + four\n                            ^
+!a/b/A.ayaz, line 2: 'from' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from from / nine) + gate.steps_to(door, lamp) + four\n                            ^
 =measure Number result from short + short
 !a/b/A.ayaz, line 2: This gives a Time, not a Number: measure Time result\n\n   measure Number result from short + short\n           ^
 =   limit 0\n   do count(x)\nmeasure Number result from max(four, four)
@@ -275,7 +275,7 @@
 =measure Number result\n   select x\n   from gate.lamps()\n   where not x.is_near(gate)\n   do count(x)\nend measure
 .Number count of gate.lamps() where (not x.is_near(gate))
 =measure Number result from nine - (gate.age() * / gate.steps_to(door, lamp))
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Number result from nine - (gate.age() * / gate.steps_to(door, lamp))\n                                                   ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Number result from nine - (gate.age() * / gate.steps_to(door, lamp))\n                                                   ^
 =   measure Number result from four / gate.steps_to(door, lamp)
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from four / gate.steps_to(door, lamp)\n      ^
 =   select x\n   from 0 to 10\n   limit 1\n   do max(x)\nend measure
@@ -709,7 +709,7 @@
 =measure Number result from max(two, four)
 .Number (max two four)
 =measure Number result from gate
-!a/b/A.ayaz, line 2: 'gate' is not a const or a measure.\n\n   measure Number result from gate\n                              ^
+!a/b/A.ayaz, line 2: 'gate' is not a constant (const) or a measure.\n\n   measure Number result from gate\n                              ^
 =measure Time result\n   select x\n   from gate.lamps()\n   limit 1\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 2: This gives a Bool, not a Time: measure Bool result\n\n   measure Time result\n           ^
 =measure Time result\n   select x\n   from gate.lamps()\n   where x.level() > 3 and x.is_lit()\n   do exist(x)\nend measure
@@ -745,7 +745,7 @@
 =measure Number result from gate.age() / (nine - four - nine)
 !a/b/A.ayaz, line 2: Give what you divide by a name with 'measure', so that one can ask whether it is zero.\n\n   measure Number result from gate.age() / (nine - four - nine)\n                                           ^
 =measure Time result from order mod(four, four, two)
-!a/b/A.ayaz, line 2: 'order' is a keyword; here stands a const or a measure.\n\n   measure Time result from order mod(four, four, two)\n                            ^
+!a/b/A.ayaz, line 2: 'order' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from order mod(four, four, two)\n                            ^
 =secret measure Number result\n      select x\n   from 1 to four step 0.5\n  where gate.is_open() or x = 1\n   do average(x)\nend measure
 !a/b/A.ayaz, line 5: One step to the right is 3 spaces; here are 2.\n\n     where gate.is_open() or x = 1\n     ^
 =measure Number result\n   select x\n   from gate.lamps()\n   where gate.is_open()\n   limit 3\n   do count(x)\nend measure
@@ -793,7 +793,7 @@
 =measure Number result\n   select x\n   from 1 to nine\n   do sum(x)\nend measure
 .Number sum of 1 to nine step 1
 =measure Number result from (gate.steps_to(door, lamp) * do * gate.age()) + gate.age() + four
-!a/b/A.ayaz, line 2: 'do' is a keyword; here stands a const or a measure.\n\n   measure Number result from (gate.steps_to(door, lamp) * do * gate.age()) + gate.age() + four\n                                                           ^
+!a/b/A.ayaz, line 2: 'do' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from (gate.steps_to(door, lamp) * do * gate.age()) + gate.age() + four\n                                                           ^
 =   measure Number result from four - nine
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from four - nine\n      ^
 =secret measure Number result\n 5  select x\n   from two to four\n   where gate.is_open() or x = 1\n      do average(x)\nend measure
@@ -949,7 +949,7 @@
 =measure Number result from mod(four, two)
 .Number (mod four two)
 =measure Number result from two - do - four
-!a/b/A.ayaz, line 2: 'do' is a keyword; here stands a const or a measure.\n\n   measure Number result from two - do - four\n                                    ^
+!a/b/A.ayaz, line 2: 'do' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from two - do - four\n                                    ^
 =measure Bool result\n   select x\n   from gate.lamps()\n   limit 10\n   do exist(x)\nend measure
 .Truth exist of gate.lamps() limit 10
 =   limit 2.5\nmeasure Number result from lamp) * nine * nine
@@ -969,7 +969,7 @@
 =measure Number result from gate.age()
 .Number gate.age()
 =measure Number result\n   select x\n   from 1 to four\n   order x\n   limit 1\n   do\nend measure
-!a/b/A.ayaz, line 7: Here stands the name of a function, not the end of the line.\n\n      do\n        ^
+!a/b/A.ayaz, line 7: Here stands the name of a function (fun), not the end of the line.\n\n      do\n        ^
 =   measure Number result from max(four, four)
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from max(four, four)\n      ^
 =measure Number result from min(four, two)
@@ -1097,13 +1097,13 @@
 =secret measure Number result\n      select x\n   from 0 to nine step two\n      order x descend\n   limit 3\n   do average(x)\nend measure
 !a/b/A.ayaz, line 3: This line stands too far to the right: here are 6 spaces in front, and it needs 3.\n\n         select x\n         ^
 =measure Number result from / lamp) - order lamp)
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Number result from / lamp) - order lamp)\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Number result from / lamp) - order lamp)\n                              ^
 =measure Number Time result from two / gate.steps_to(door, lamp) / two
 !a/b/A.ayaz, line 2: A name is written small; only a type or a script starts with a big letter.\n\n   measure Number Time result from two / gate.steps_to(door, lamp) / two\n                  ^
 =secret measure Bool result\n   select x\n   from gate.lamps()\n   where x.level() > 3 and x.is_lit()\n   do exist(x)\nend measure
 .Truth secret exist of gate.lamps() where (and (x.level() > 3) x.is_lit())
 =measure Number result from nine / four / , nine
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not ','.\n\n   measure Number result from nine / four / , nine\n                                            ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not ','.\n\n   measure Number result from nine / four / , nine\n                                            ^
 =measure Time result\n   select x\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 4: The query needs a 'from' here. The order is select, from, where, order, limit, do.\n\n      do exist(x)\n      ^
 =y measure Number result from mod(four, four)
@@ -1141,7 +1141,7 @@
 =secret measure Number result\n   select x\n   from two to four\n   order x\n   limit 1\n   do min(x)\nend measure
 .Number secret min of two to four step 1 up limit 1
 =measure Number result from gate.steps_to(door, lamp) - + nine + four
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from gate.steps_to(door, lamp) - + nine + four\n                                                          ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from gate.steps_to(door, lamp) - + nine + four\n                                                          ^
 =   select x\n  from gate.lamps()\n   where x.is_lit()\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 3: One step to the right is 3 spaces; here are 2.\n\n     from gate.lamps()\n     ^
 =0 Number from short + short
@@ -1317,7 +1317,7 @@
 =   measure Number result from gate.steps_to(door, lamp) + nine + four
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from gate.steps_to(door, lamp) + nine + four\n      ^
 =measure Time result from - mod(four, four, two)
-!a/b/A.ayaz, line 2: A name is not turned round. Take it away from a const that is zero.\n\n   measure Time result from - mod(four, four, two)\n                            ^
+!a/b/A.ayaz, line 2: A name is not turned round. Take it away from a constant (const) that is zero.\n\n   measure Time result from - mod(four, four, two)\n                            ^
 =step measure Number result\n   select x\n   from gate.lamps()\n   limit 10\n   do count(x)\nend measure
 !a/b/A.ayaz, line 7: No query is open here. A calculation is one line and has no end.\n\n   end measure\n       ^
 =measure Number result\nend measure\n   from 1 to nine\n   exist limit 3\n   do min(x)\n   select x
@@ -1359,7 +1359,7 @@
 =measure Time result from short + short
 .Time (+ short short)
 =measure Number result from four + descend + four
-!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a const or a measure.\n\n   measure Number result from four + descend + four\n                                     ^
+!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from four + descend + four\n                                     ^
 =measure Number four result from two - two
 !a/b/A.ayaz, line 25: 'four' is declared already. One name is one thing, so give one of them another name.\n\n   measure Number four from two + two\n                  ^
 =measure Number result from four + gate.steps_to(door, lamp)
@@ -1407,7 +1407,7 @@
 =measure Number result\n   select x\n   from two to four\n      do min(x)\nend measure
 !a/b/A.ayaz, line 5: This line stands too far to the right: here are 6 spaces in front, and it needs 3.\n\n         do min(x)\n         ^
 =measure Number result from (two - gate.steps_to(door, lamp) - four) - gate.steps_to(door, lamp) - 5
-!a/b/A.ayaz, line 2: No bare number here. Give it a name with 'const'.\n\n   measure Number result from (two - gate.steps_to(door, lamp) - four) - gate.steps_to(door, lamp) - 5\n                                                                                                     ^
+!a/b/A.ayaz, line 2: No bare number here. Give it a name with a constant (const).\n\n   measure Number result from (two - gate.steps_to(door, lamp) - four) - gate.steps_to(door, lamp) - 5\n                                                                                                     ^
 =measure Number result from short + short
 !a/b/A.ayaz, line 2: This gives a Time, not a Number: measure Time result\n\n   measure Number result from short + short\n           ^
 =secret measure Time result\n   select x\nnot   from gate.lamps()\n   where not x.is_near(gate)\n step  do exist(x)\nend measure
@@ -1487,7 +1487,7 @@
 =measure Number result\n   select x\n   two\n   from gate.lamps()\n   do count(x)\nend measure
 !a/b/A.ayaz, line 4: The query needs a 'from' here. The order is select, from, where, order, limit, do.\n\n      two\n      ^
 =measure Number result from end / gate.age() / gate.steps_to(door, lamp)
-!a/b/A.ayaz, line 2: 'end' is a keyword; here stands a const or a measure.\n\n   measure Number result from end / gate.age() / gate.steps_to(door, lamp)\n                              ^
+!a/b/A.ayaz, line 2: 'end' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from end / gate.age() / gate.steps_to(door, lamp)\n                              ^
 =secret measure Number result\n   select x\n   from two to 10\n  order x descend\n   limit 1\n   do count(x)\nend measure
 !a/b/A.ayaz, line 5: One step to the right is 3 spaces; here are 2.\n\n     order x descend\n     ^
 =measure Number result\n   select x\n   from two to 10\n   where x > 3\n   do average(x)\nend measure
@@ -1559,7 +1559,7 @@
 =measure Bool result\n   select x\n   from gate.lamps()\n   where not x.is_near(gate)\n  do exist(x)\nend measure
 !a/b/A.ayaz, line 6: One step to the right is 3 spaces; here are 2.\n\n     do exist(x)\n     ^
 =measure Number result from gate.steps_to(door, lamp) - descend (gate.steps_to(door, lamp) / nine / two) - nine
-!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a const or a measure.\n\n   measure Number result from gate.steps_to(door, lamp) - descend (gate.steps_to(door, lamp) / nine / two) - nine\n                                                          ^
+!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from gate.steps_to(door, lamp) - descend (gate.steps_to(door, lamp) / nine / two) - nine\n                                                          ^
 =measure Number result\n   select x\n      from 0 to 10 step 0.5\n   order x\n      limit 3\n   do count(x)\nend measure
 !a/b/A.ayaz, line 4: This line stands too far to the right: here are 6 spaces in front, and it needs 3.\n\n         from 0 to 10 step 0.5\n         ^
 =secret measure Number result\n   select x\n   from 0 to four step 0.5\n   where x > 3\n   do average(x)\nend measure
@@ -1695,9 +1695,9 @@
 =measure Number result\n   select x\n   from two to nine\n   order x\n   limit 1\n   do sum(x)\nend measure
 .Number sum of two to nine step 1 up limit 1
 =measure Number result from lamp) - nine - two
-!a/b/A.ayaz, line 2: 'lamp' is not a const or a measure.\n\n   measure Number result from lamp) - nine - two\n                              ^
+!a/b/A.ayaz, line 2: 'lamp' is not a constant (const) or a measure.\n\n   measure Number result from lamp) - nine - two\n                              ^
 =measure Bool result\n   select x\n   from two to\n   limit 1\n   do exist(x)\nend measure
-!a/b/A.ayaz, line 4: Here stands a const or a measure, not the end of the line.\n\n      from two to\n                 ^
+!a/b/A.ayaz, line 4: Here stands a constant (const) or a measure, not the end of the line.\n\n      from two to\n                 ^
 =measure Number to min(four, nine)
 !a/b/A.ayaz, line 2: 'to' is a keyword; here stands the name of the measure.\n\n   measure Number to min(four, nine)\n                  ^
 =   secret measure Bool result\n   select x\n   from gate.lamps()\n   do exist(x)\nend measure
@@ -1735,7 +1735,7 @@
 =measure Number result\n   select x\n   from 0 to 10\n   where x > 3\n   do max(x)\nend measure
 .Number max of 0 to 10 step 1 where (x > 3)
 =measure Number result from four + to gate.age() + four
-!a/b/A.ayaz, line 2: 'to' is a keyword; here stands a const or a measure.\n\n   measure Number result from four + to gate.age() + four\n                                     ^
+!a/b/A.ayaz, line 2: 'to' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from four + to gate.age() + four\n                                     ^
 =measure Number result from min(four, two)
 .Number (min four two)
 =measure Number result from (short + short) - nine - four
@@ -1773,7 +1773,7 @@
 =measure Number result from gate.age()
 .Number gate.age()
 =measure Number result from short + "a" short
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not a text.\n\n   measure Number result from short + "a" short\n                                      ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not a text.\n\n   measure Number result from short + "a" short\n                                      ^
 =measure Number result\n   from gate.lamps()\n   where gate.is_open()\n   limit 3\n   order x\n   do count(x)\nend measure
 !a/b/A.ayaz, line 3: A query starts with 'select'. A calculation stands in one line: measure Number result from a + b.\n\n      from gate.lamps()\n      ^
 =measure Number result from gate.steps_to(door, lamp) + four + gate.age()
@@ -1829,7 +1829,7 @@
 =measure Number + result\n   select x\n   from 1 to four\n   do count(x)\nend measure
 !a/b/A.ayaz, line 6: No query is open here. A calculation is one line and has no end.\n\n   end measure\n       ^
 =measure Number result from gate.steps_to(door, lamp) - nine - (gate.steps_to(door, lamp) + four + from gate.steps_to(door, lamp))
-!a/b/A.ayaz, line 2: 'from' is a keyword; here stands a const or a measure.\n\n   measure Number result from gate.steps_to(door, lamp) - nine - (gate.steps_to(door, lamp) + four + from gate.steps_to(door, lamp))\n                                                                                                     ^
+!a/b/A.ayaz, line 2: 'from' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from gate.steps_to(door, lamp) - nine - (gate.steps_to(door, lamp) + four + from gate.steps_to(door, lamp))\n                                                                                                     ^
 =measure Number result\n   select x\n   from gate.lamps()\n  where gate.is_open()\n   limit 3\n   do count(x)\nend measure
 !a/b/A.ayaz, line 5: One step to the right is 3 spaces; here are 2.\n\n     where gate.is_open()\n     ^
 =   where x > 2\nmeasure Number result from two + two + two
@@ -1865,7 +1865,7 @@
 =measure Number result\n      select x\n   from gate.lamps()\n   where gate.is_open()\n   do count(x)\nend measure
 !a/b/A.ayaz, line 3: This line stands too far to the right: here are 6 spaces in front, and it needs 3.\n\n         select x\n         ^
 =measure Time result from four / (short + / four
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Time result from four / (short + / four\n                                            ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Time result from four / (short + / four\n                                            ^
 =measure Number result from (two * four * four) / four
 .Number (/ (* two four four) four)
 =secret measure Number result\n   select x\n   from 1 to four\n   order x descend\n   limit 1\n   do min(x)\nend measure
@@ -1979,7 +1979,7 @@
 =measure Number result\n   select x\n   from two to 10 step two\n   where gate.is_open() or x = 1\n   do average(x)\nend measure
 .Number average of two to 10 step 2 where (or gate.is_open() (x = 1))
 =measure Number result from gate.steps_to(door, lamp) - / four
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Number result from gate.steps_to(door, lamp) - / four\n                                                          ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Number result from gate.steps_to(door, lamp) - / four\n                                                          ^
 =   select x\n   from gate.lamps()\n   where x.level() > 3 and x.is_lit()\n   do count(x)\nmeasure
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      select x\n      ^
 =measure Number result from mod(four, four)
@@ -2103,7 +2103,7 @@
 =measure Number result from nine - nine
 .Number (- nine nine)
 =measure Number result from two -
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from two -\n                                   ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from two -\n                                   ^
 =secret measure Bool result\n   limit 0\n   select x\n   from 1 to four\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 3: A query starts with 'select'. A calculation stands in one line: measure Bool result from a + b.\n\n      limit 0\n      ^
 =measure Number result\n      select x\n   from two to nine\n   where x <> two and x < 9\n   order x\n   select x\n   limit 10\n   do count(x)\nend measure
@@ -2117,7 +2117,7 @@
 =measure Number result\n   select x\n   from 0 to four step 0.5\n   do min(x)\nend measure
 .Number min of 0 to four step 0.5
 =measure Number result from nine + + gate.age()
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from nine + + gate.age()\n                                     ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from nine + + gate.age()\n                                     ^
 =measure math result\n   select x\n   do count(x)\n   from gate.lamps()\nend measure
 !a/b/A.ayaz, line 2: Say first what it is, a Number, a Time or a Bool: measure Number math\n\n   measure math result\n           ^
 =measure Bool result\n   select x\n   from gate.lamps()\n   where x.is_lit()\n   do exist(x)\nend measure
@@ -2201,7 +2201,7 @@
 =measure Time result from gate.steps_to(door, lamp) + nine
 !a/b/A.ayaz, line 2: This gives a Number, not a Time: measure Number result\n\n   measure Time result from gate.steps_to(door, lamp) + nine\n           ^
 =measure Number result from mod(two, , four)
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not ','.\n\n   measure Number result from mod(two, , four)\n                                       ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not ','.\n\n   measure Number result from mod(two, , four)\n                                       ^
 =   order x\n= measure Number result from gate.steps_to(door, lamp) / gate.age()
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      order x\n      ^
 =measure Number result from nine + four + nine
@@ -2407,7 +2407,7 @@
 =measure Time result from gate.age() / gate.age() / gate.steps_to(door, lamp)
 !a/b/A.ayaz, line 2: Give what you divide by a name with 'measure', so that one can ask whether it is zero.\n\n   measure Time result from gate.age() / gate.age() / gate.steps_to(door, lamp)\n                                         ^
 =measure Number result\n   select x\n   from gate.lamps()\n   do where x.is_lit()\n      do count(x)\nend measure
-!a/b/A.ayaz, line 5: 'where' is a keyword; here stands the name of a function.\n\n      do where x.is_lit()\n         ^
+!a/b/A.ayaz, line 5: 'where' is a keyword; here stands the name of a function (fun).\n\n      do where x.is_lit()\n         ^
 =measure Number result\n   select x\n   from two to four step 0.5\n   order x\n   limit 1\n   do average(x)\nend measure
 .Number average of two to four step 0.5 up limit 1
 =      measure Number result from max(four, four)
@@ -2483,7 +2483,7 @@
 =measure Number result\n   select x\n   from gate.lamps()\n   limit 3\n   do count(x)\nend measure
 .Number count of gate.lamps() limit 3
 =secret measure Number result\n   select x\n   from to 10\n   do count(x)\nend measure
-!a/b/A.ayaz, line 4: 'to' is a keyword; here stands a const or a measure.\n\n      from to 10\n           ^
+!a/b/A.ayaz, line 4: 'to' is a keyword; here stands a constant (const) or a measure.\n\n      from to 10\n           ^
 =measure Time result two * four
 !a/b/A.ayaz, line 2: Behind the name stands 'from': measure Time result from two * four\n\n   measure Time result two * four\n                       ^
 =measure Number result from gate.age() / four / gate.steps_to(door, lamp)
@@ -2609,7 +2609,7 @@
 =measure Bool result\n   select x\n   from 0 to four\n   where gate.is_open() or x = 1\n   order x\n   limit 1\n   do exist(x)\nend measure
 .Truth exist of 0 to four step 1 where (or gate.is_open() (x = 1)) up limit 1
 =measure Number result from min(two, ( nine)
-!a/b/A.ayaz, line 2: No function inside a function. Give it a name with 'measure'.\n\n   measure Number result from min(two, ( nine)\n                                       ^
+!a/b/A.ayaz, line 2: No function (fun) inside a function. Give it a name with 'measure'.\n\n   measure Number result from min(two, ( nine)\n                                       ^
 =measure Number result\n   select x\n   from two to nine step 2\n   where x <> two and x < 9\n   order x\n   limit 10\n   do min(x)\nend measure
 .Number min of two to nine step 2 where (and (x <> two) (x < 9)) up limit 10
 =measure Number result\n   select x\n      from 0 to 10\n   order x\n   limit 3\n   do max(x)\nend measure
@@ -2639,7 +2639,7 @@
 =secret measure Number result\n   limit 1\n   from two to four\n   select x\n   do max(x)\nend measure
 !a/b/A.ayaz, line 3: A query starts with 'select'. A calculation stands in one line: measure Number result from a + b.\n\n      limit 1\n      ^
 =measure Time result from descend two - two - gate.steps_to(door, Number
-!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a const or a measure.\n\n   measure Time result from descend two - two - gate.steps_to(door, Number\n                            ^
+!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from descend two - two - gate.steps_to(door, Number\n                            ^
 =measure Time result from mod(two, nine)
 !a/b/A.ayaz, line 2: This gives a Number, not a Time: measure Number result\n\n   measure Time result from mod(two, nine)\n           ^
 =measure Number result\n   select x\n   from 1 to four step 0.5\n   where x <> two and x < 9\n   do sum(x)\nend measure
@@ -2727,7 +2727,7 @@
 =   do count(x)\nmeasure Number result from short + short
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      do count(x)\n      ^
 =measure Number result from two - + four
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from two - + four\n                                    ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from two - + four\n                                    ^
 =measure Number result from gate.steps_to(door, lamp) nine / four
 !a/b/A.ayaz, line 2: A measure is a query that starts with 'select', or a calculation with + - * /, such as a + b.\n\n   measure Number result from gate.steps_to(door, lamp) nine / four\n                                                        ^
 =measure Bool result\n   select x\n   from two to four step 0.5\n   do exist(x)\n   measure
@@ -2851,7 +2851,7 @@
 =   from 1 to 3\nmeasure Time result y min(two, four)
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      from 1 to 3\n      ^
 =measure Number result from descend four)
-!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a const or a measure.\n\n   measure Number result from descend four)\n                              ^
+!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from descend four)\n                              ^
 =measure Number result from gate.age()
 .Number gate.age()
 =measure Bool result\n      select end\n   from gate.lamps()\n   where x.is_lit()\n   do exist(x)\nend measure
@@ -2999,7 +2999,7 @@
 =measure Time result from (four two * two) - two
 !a/b/A.ayaz, line 2: A measure is a query that starts with 'select', or a calculation with + - * /, such as a + b.\n\n   measure Time result from (four two * two) - two\n                                  ^
 =measure Time result from nine - (gate.age() / descend - gate four
-!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a const or a measure.\n\n   measure Time result from nine - (gate.age() / descend - gate four\n                                                 ^
+!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from nine - (gate.age() / descend - gate four\n                                                 ^
 =measure Number result from gate.age() / nine
 .Number (/ gate.age() nine)
 =secret measure Number result\n   select x\n   from gate.lamps()\n   where x.is_lit()\n   do count(x)\nend measure
@@ -3035,7 +3035,7 @@
 =measure Number result\n  0  select x\n   from 0 to four\n   order x\n   limit 1\n   do max(x)\nend measure
 !a/b/A.ayaz, line 3: One step to the right is 3 spaces; here are 2.\n\n     0  select x\n     ^
 =measure Number result from "a"
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not a text.\n\n   measure Number result from "a"\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not a text.\n\n   measure Number result from "a"\n                              ^
 =measure Time result from gate.age() - two
 !a/b/A.ayaz, line 2: This gives a Number, not a Time: measure Number result\n\n   measure Time result from gate.age() - two\n           ^
 =measure Number result from max(two, nine)
@@ -3129,7 +3129,7 @@
 =measure Number result\n   select x\n   from 0 to nine\n   where gate.is_open() or x = gate.age()\n   limit 1\n   do average(x)\nend measure
 .Number average of 0 to nine step 1 where (or gate.is_open() (x = gate.age())) limit 1
 =secret measure Number result\n   select x\n   from 1 to nine\n   where gate.is_open() or x = end\n   do min(x)\nend measure
-!a/b/A.ayaz, line 5: 'end' is a keyword; here stands a const or a measure.\n\n      where gate.is_open() or x = end\n                                  ^
+!a/b/A.ayaz, line 5: 'end' is a keyword; here stands a constant (const) or a measure.\n\n      where gate.is_open() or x = end\n                                  ^
 =0 2.5 Number result from (gate.age() + four + gate.age()) * nine * gate.age()
 !a/b/A.ayaz, line 2: A line starts with use, type, trait, def, const, measure or script, or with 'secret' in front of them, not with '0'.\n\n   0 2.5 Number result from (gate.age() + four + gate.age()) * nine * gate.age()\n   ^
 =measure Time result from four * two
@@ -3271,11 +3271,11 @@
 =measure Number result from short + short
 !a/b/A.ayaz, line 2: This gives a Time, not a Number: measure Time result\n\n   measure Number result from short + short\n           ^
 =measure Number result from nine / limit
-!a/b/A.ayaz, line 2: 'limit' is a keyword; here stands a const or a measure.\n\n   measure Number result from nine / limit\n                                     ^
+!a/b/A.ayaz, line 2: 'limit' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from nine / limit\n                                     ^
 =secret measure Time result\n   select x\n   from gate.lamps()\n   limit 10\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 2: This gives a Bool, not a Time: measure Bool result\n\n   secret measure Time result\n                  ^
 =measure Time result from four + (gate.steps_to(door, lamp) - gate.steps_to(door, lamp)) +
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Time result from four + (gate.steps_to(door, lamp) - gate.steps_to(door, lamp)) +\n                                                                                            ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Time result from four + (gate.steps_to(door, lamp) - gate.steps_to(door, lamp)) +\n                                                                                            ^
 =secret measure Bool result\n   select x\n   from gate.lamps()\n   limit 10\n   do exist(x)\nend measure
 .Truth secret exist of gate.lamps() limit 10
 =measure Number result\n   select x\n   from two to 10 step 2\n   where x <> two and x < 9\n   order x\n   limit 1\n   do max(x)\nend measure
@@ -3547,7 +3547,7 @@
 =measure Number result\n   select x\n   from 0 to four\n   do min(x)\nend measure
 .Number min of 0 to four step 1
 =measure Number result from four - two - from nine
-!a/b/A.ayaz, line 2: 'from' is a keyword; here stands a const or a measure.\n\n   measure Number result from four - two - from nine\n                                           ^
+!a/b/A.ayaz, line 2: 'from' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from four - two - from nine\n                                           ^
 = )   measure Number result from two - two - nine
 !a/b/A.ayaz, line 2: One step to the right is 3 spaces; here are 1.\n\n    )   measure Number result from two - two - nine\n    ^
 =measure Time result from short + short
@@ -3567,7 +3567,7 @@
 =measure Number result from (nine - two - four four) / four
 !a/b/A.ayaz, line 2: ')' stands here, not 'four'.\n\n   measure Number result from (nine - two - four four) / four\n                                                 ^
 =measure Number result from max(four, ( two)
-!a/b/A.ayaz, line 2: No function inside a function. Give it a name with 'measure'.\n\n   measure Number result from max(four, ( two)\n                                        ^
+!a/b/A.ayaz, line 2: No function (fun) inside a function. Give it a name with 'measure'.\n\n   measure Number result from max(four, ( two)\n                                        ^
 =secret measure Number result\n   select x\n   from gate.lamps()\n   do count(x)\nend measure
 .Number secret count of gate.lamps()
 =measure Number result from (two / nine) - nine - nine
@@ -3667,7 +3667,7 @@
 =measure Number result\n   select x\n   from two to nine\n   where gate.is_open() or x = 1\n   do max(x)\nend measure
 .Number max of two to nine step 1 where (or gate.is_open() (x = 1))
 =measure Number result from short + . short
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '.'.\n\n   measure Number result from short + . short\n                                      ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '.'.\n\n   measure Number result from short + . short\n                                      ^
 =measure Time result from gate.age() + nine + nine
 !a/b/A.ayaz, line 2: This gives a Number, not a Time: measure Number result\n\n   measure Time result from gate.age() + nine + nine\n           ^
 =measure Number result\n   select x\n   from 0 to four\n   limit 3\n   do max(x)\n exist  end measure
@@ -3685,7 +3685,7 @@
 =measure cuont Number result\n   select x\n   from 0 to 10 step two\n   do max(x)\nend measure
 !a/b/A.ayaz, line 6: No query is open here. A calculation is one line and has no end.\n\n   end measure\n       ^
 =measure Number result from short +
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from short +\n                                     ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from short +\n                                     ^
 =measure Number result from two * nine
 .Number (* two nine)
 =measure Bool result\n   select x\n   from gate.lamps()\n   limit 1\n   do exist(x)
@@ -3863,7 +3863,7 @@
 =secret measure Bool result\n   select x\n   from gate.lamps()\n   where x.level() > 3 and x.is_lit()\n   Lamp exist(x)\nend measure
 !a/b/A.ayaz, line 6: The query needs a 'do' here. The order is select, from, where, order, limit, do.\n\n      Lamp exist(x)\n      ^
 =measure Number result from / gate.age()
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Number result from / gate.age()\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Number result from / gate.age()\n                              ^
 =measure Number result from max(two, nine)
 .Number (max two nine)
 =secret measure Bool result\n   select x\n   where x > 3\n   do exist(x)\nend measure
@@ -3967,7 +3967,7 @@
 =measure Bool\n   select x\n   from gate.lamps()\n   do exist(x)\n   where not x.is_near(gate)\nend measure
 !a/b/A.ayaz, line 7: No query is open here. A calculation is one line and has no end.\n\n   end measure\n       ^
 =measure Number result\n   select x\n   from to four\n   where gate.is_open() or x = 1\n   order x descend\n   limit 3\n   do count(x)\nend measure
-!a/b/A.ayaz, line 4: 'to' is a keyword; here stands a const or a measure.\n\n      from to four\n           ^
+!a/b/A.ayaz, line 4: 'to' is a keyword; here stands a constant (const) or a measure.\n\n      from to four\n           ^
 =measure Number result from four / nine
 .Number (/ four nine)
 =measure Time result from gate.age() * is two
@@ -4045,7 +4045,7 @@
 =  lamp  limit 2.5\nmeasure Number result from gate.steps_to(door, lamp) * gate.age()
 !a/b/A.ayaz, line 2: One step to the right is 3 spaces; here are 2.\n\n     lamp  limit 2.5\n     ^
 =measure Time result from where short short
-!a/b/A.ayaz, line 2: 'where' is a keyword; here stands a const or a measure.\n\n   measure Time result from where short short\n                            ^
+!a/b/A.ayaz, line 2: 'where' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from where short short\n                            ^
 =measure Bool result\n  (two + four) select x\n   from gate.lamps()\n   where gate.is_open()\nend measure
 !a/b/A.ayaz, line 3: One step to the right is 3 spaces; here are 2.\n\n     (two + four) select x\n     ^
 =measure exist from gate.age() + gate.age() + four
@@ -4195,7 +4195,7 @@
 =measure Number result from min gate.steps_to(door, lamp) * two
 !a/b/A.ayaz, line 2: I do not know 'min'.\n\n   measure Number result from min gate.steps_to(door, lamp) * two\n                              ^
 =measure Number result from + two
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from + two\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from + two\n                              ^
 =   measure Time result short + short
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Time result short + short\n      ^
 =secret measure Bool result\n   select x\n   from gate.lamps()\n   do exist(x)\nend measure
@@ -4221,7 +4221,7 @@
 =measure lamp result\n   select x\n   from two to nine\n   where gate.is_open() or x = 1\n  order x\n   limit 1\n   do sum(x)\nend measure
 !a/b/A.ayaz, line 6: One step to the right is 3 spaces; here are 2.\n\n     order x\n     ^
 =measure Number result from four /
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from four /\n                                    ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from four /\n                                    ^
 =measure Number result from two * gate.steps_to(door, lamp) * two
 .Number (* two gate.steps_to(door, lamp) two)
 =secret measure Number result\n   select x\n   from gate.lamps()\n   where gate.is_open()\n   limit 10\n   do count(x)\nend measure
@@ -4401,13 +4401,13 @@
 =secret measure Number result\n   select x\n   from gate.lamps()\n   limit 10\n   do count(x)\nend measure
 .Number secret count of gate.lamps() limit 10
 =measure Time result from order
-!a/b/A.ayaz, line 2: 'order' is a keyword; here stands a const or a measure.\n\n   measure Time result from order\n                            ^
+!a/b/A.ayaz, line 2: 'order' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from order\n                            ^
 =measure Number result from gate.age()
 .Number gate.age()
 =measure Number result from two * two
 .Number (* two two)
 =measure Number result from short + + short
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from short + + short\n                                      ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from short + + short\n                                      ^
 =measure Number result from two - four - four
 .Number (- two four four)
 =measure Number result from two + nine
@@ -4417,7 +4417,7 @@
 =measure Number result from gate.steps_to(door, lamp) two
 !a/b/A.ayaz, line 2: A measure is a query that starts with 'select', or a calculation with + - * /, such as a + b.\n\n   measure Number result from gate.steps_to(door, lamp) two\n                                                        ^
 =measure Number result from not / gate.steps_to(door, lamp) / two
-!a/b/A.ayaz, line 2: 'not' is a keyword; here stands a const or a measure.\n\n   measure Number result from not / gate.steps_to(door, lamp) / two\n                              ^
+!a/b/A.ayaz, line 2: 'not' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from not / gate.steps_to(door, lamp) / two\n                              ^
 =secret measure Bool result\n   select x\n   from gate.lamps()\n   do exist(x)\nend measure
 .Truth secret exist of gate.lamps()
 =measure Number result from short + short
@@ -4449,11 +4449,11 @@
 =   measure Bool result\n   select x\n  and from gate.lamps()\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 4: One step to the right is 3 spaces; here are 2.\n\n     and from gate.lamps()\n     ^
 =measure Number result from where nine / nine
-!a/b/A.ayaz, line 2: 'where' is a keyword; here stands a const or a measure.\n\n   measure Number result from where nine / nine\n                              ^
+!a/b/A.ayaz, line 2: 'where' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from where nine / nine\n                              ^
 =measure Number result from four + two
 .Number (+ four two)
 =measure Number result from nine / descend nine
-!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a const or a measure.\n\n   measure Number result from nine / descend nine\n                                     ^
+!a/b/A.ayaz, line 2: 'descend' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from nine / descend nine\n                                     ^
 =secret measure Number result\n   select x\n   from gate.lamps()\n   do count(x)\nend measure
 .Number secret count of gate.lamps()
 =secret measure Number result\n   select x\n   from short to 10\n   where x <> two and x < 9\n   limit 3\n   do count(x)\nend measure
@@ -4471,7 +4471,7 @@
 =secret measure Number result\n   select x\n   from two to nine step 0.5\n   order x descend\n   do count(x)\n   where x.is_lit()\n   limit 10\n   do average(x)\nend measure
 !a/b/A.ayaz, line 5: Without 'limit' the order changes nothing. Say how many with 'limit', or leave 'order' out.\n\n      order x descend\n      ^
 =measure Time result from + two
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Time result from + two\n                            ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Time result from + two\n                            ^
 =measure Number result from four + four + four
 .Number (+ four four four)
 =secret measure Number result\n   select x\n   from 0 to nine\n   do max(x)\n-1 end measure
@@ -4683,7 +4683,7 @@
 =measure Number result from (short + short) * two * four
 !a/b/A.ayaz, line 2: A number and a time do not go together.\n\n   measure Number result from (short + short) * two * four\n                                                ^
 =measure Number result from + four
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from + four\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from + four\n                              ^
 =   from 1 to 3\nmeasure Time result from max(four, . two, two)
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      from 1 to 3\n      ^
 =end gate measure\n   select x\n   from two to four\n   order x descend\n   limit 3\n   do average(x)\nsecret measure Number result
@@ -4759,7 +4759,7 @@
 =secret measure Bool result\n   select x\n   from gate.lamps()\n   do exist(x)\nend measure
 .Truth secret exist of gate.lamps()
 =measure Number result from 5 + short
-!a/b/A.ayaz, line 2: No bare number here. Give it a name with 'const'.\n\n   measure Number result from 5 + short\n                              ^
+!a/b/A.ayaz, line 2: No bare number here. Give it a name with a constant (const).\n\n   measure Number result from 5 + short\n                              ^
 =secret measure Number result\n   select x\n   from two to nine\n   do max(x)\nend measure
 .Number secret max of two to nine step 1
 =from measure Number result from mod(two, four, two)
@@ -4891,7 +4891,7 @@
 =measure Number result from gate.steps_to(door, lamp) + nine + (gate.steps_to(door, lamp) - gate.steps_to(door, lamp) - gate.steps_to(door, lamp))
 .Number (+ gate.steps_to(door, lamp) nine (- gate.steps_to(door, lamp) gate.steps_to(door, lamp) gate.steps_to(door, lamp)))
 =measure Number result from (gate.steps_to(door, lamp) / / two) - two
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Number result from (gate.steps_to(door, lamp) / / two) - two\n                                                           ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Number result from (gate.steps_to(door, lamp) / / two) - two\n                                                           ^
 =measure Number result from nine + two
 .Number (+ nine two)
 =measure is result from gate.age()
@@ -4901,7 +4901,7 @@
 =measure Number result from two / gate.age() / gate.age()
 !a/b/A.ayaz, line 2: Give what you divide by a name with 'measure', so that one can ask whether it is zero.\n\n   measure Number result from two / gate.age() / gate.age()\n                                    ^
 =measure Time result from gate.age() - to - min gate.steps_to(door, lamp)
-!a/b/A.ayaz, line 2: 'to' is a keyword; here stands a const or a measure.\n\n   measure Time result from gate.age() - to - min gate.steps_to(door, lamp)\n                                         ^
+!a/b/A.ayaz, line 2: 'to' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from gate.age() - to - min gate.steps_to(door, lamp)\n                                         ^
 =measure Bool result\n   select x\n   from gate.lamps()\n   limit 1\n   do exist(x)\nend measure
 .Truth exist of gate.lamps() limit 1
 =   measure Time result from gate.steps_to(door, lamp) * four *
@@ -4927,7 +4927,7 @@
 =measure Number result from nine + two + (short + short)
 !a/b/A.ayaz, line 2: A number and a time do not go together.\n\n   measure Number result from nine + two + (short + short)\n                                           ^
 =measure Number result from two * nine * not
-!a/b/A.ayaz, line 2: 'not' is a keyword; here stands a const or a measure.\n\n   measure Number result from two * nine * not\n                                           ^
+!a/b/A.ayaz, line 2: 'not' is a keyword; here stands a constant (const) or a measure.\n\n   measure Number result from two * nine * not\n                                           ^
 =measure Number result from short + short
 !a/b/A.ayaz, line 2: This gives a Time, not a Number: measure Time result\n\n   measure Number result from short + short\n           ^
 =measure Bool result\n   select x\n   from gate.lamps()\n   limit 3\n   do exist(x)\nend measure
@@ -5031,7 +5031,7 @@
 =measure Number result from short + short
 !a/b/A.ayaz, line 2: This gives a Time, not a Number: measure Time result\n\n   measure Number result from short + short\n           ^
 =measure Time result from min(two,
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Time result from min(two,\n                                    ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Time result from min(two,\n                                    ^
 =measure Number result from
 !a/b/A.ayaz, line 2: Behind 'from' stands a question or a calculation: measure Number result from a + b. A query begins in the next line, without 'from' behind the name.\n\n   measure Number result from\n                             ^
 =secret measure Bool result\n   select x\n   from 1 to nine\n   where gate.is_open() or x = 1\n   do exist(x)\nend measure
@@ -5099,7 +5099,7 @@
 =measure Bool result\n   select x\n   from gate.lamps()\n  limit 10\n   do exist(x)\nend measure
 !a/b/A.ayaz, line 5: One step to the right is 3 spaces; here are 2.\n\n     limit 10\n     ^
 =measure Number result from ) two + four + four
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not ')'.\n\n   measure Number result from ) two + four + four\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not ')'.\n\n   measure Number result from ) two + four + four\n                              ^
 =secret measure do result\n   select x\n   from 1 to nine\n   limit . 1\n   do min(x)\nend measure
 !a/b/A.ayaz, line 2: Say first what it is, a Number, a Time or a Bool: measure Number do\n\n   secret measure do result\n                  ^
 =measure Time result from nine / four / two
@@ -5139,7 +5139,7 @@
 =measure Number result\nend measure\n   from gate.lamps()\n   do count(x)\n   select x
 !a/b/A.ayaz, line 4: The 'measure' above has ended, so this line is inside of nothing. Put it above the 'end', or further to the left.\n\n      from gate.lamps()\n      ^
 =measure Time result from gate.steps_to(door, lamp) - gate.age() - (nine / / four)
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Time result from gate.steps_to(door, lamp) - gate.age() - (nine / / four)\n                                                                             ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Time result from gate.steps_to(door, lamp) - gate.age() - (nine / / four)\n                                                                             ^
 =measure Number result\n   select x\n   from 1 to four step 2\n   where gate.is_open() or x = 1\n   do max(x)\nend measure
 .Number max of 1 to four step 2 where (or gate.is_open() (x = 1))
 =measure Number result from two + (short + short) + nine
@@ -5191,7 +5191,7 @@
 =measure Number result from four * gate.age() * gate.age()
 .Number (* four gate.age() gate.age())
 =measure Number result from four / gate.steps_to(door, 2.second lamp) / four
-!a/b/A.ayaz, line 2: No bare number here. Give it a name with 'const'.\n\n   measure Number result from four / gate.steps_to(door, 2.second lamp) / four\n                                                         ^
+!a/b/A.ayaz, line 2: No bare number here. Give it a name with a constant (const).\n\n   measure Number result from four / gate.steps_to(door, 2.second lamp) / four\n                                                         ^
 =measure Number result from (two * two) + gate.age()
 .Number (+ (* two two) gate.age())
 =measure Number result from (gate.steps_to(door, lamp) / gate.age()) + four
@@ -5205,7 +5205,7 @@
 =) Number result from four / two / four
 !a/b/A.ayaz, line 2: A line starts with use, type, trait, def, const, measure or script, or with 'secret' in front of them, not with ')'.\n\n   ) Number result from four / two / four\n   ^
 =measure Number result from - min(two, four)
-!a/b/A.ayaz, line 2: A name is not turned round. Take it away from a const that is zero.\n\n   measure Number result from - min(two, four)\n                              ^
+!a/b/A.ayaz, line 2: A name is not turned round. Take it away from a constant (const) that is zero.\n\n   measure Number result from - min(two, four)\n                              ^
 =measure Number result\n   select x\n   from 0 to four\n   limit 3\n  gate.lamps() do count(x)\nmeasure
 !a/b/A.ayaz, line 6: One step to the right is 3 spaces; here are 2.\n\n     gate.lamps() do count(x)\n     ^
 =measure Time result from nine - nine
@@ -5219,11 +5219,11 @@
 =measure Number result\n   select x\n   from gate.lamps()\n   where x.level() > 3 and x.is_lit()\n   limit 3\n   do count(x)\nend measure
 .Number count of gate.lamps() where (and (x.level() > 3) x.is_lit()) limit 3
 =measure Number result from nine - two - * gate.age())
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '*'.\n\n   measure Number result from nine - two - * gate.age())\n                                           ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '*'.\n\n   measure Number result from nine - two - * gate.age())\n                                           ^
 =   from gate.lamps()\n   do count(x)\nend measure
 !a/b/A.ayaz, line 4: No query is open here. A calculation is one line and has no end.\n\n   end measure\n       ^
 =measure Number result from "a" / two
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not a text.\n\n   measure Number result from "a" / two\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not a text.\n\n   measure Number result from "a" / two\n                              ^
 =measure Number result from (gate.steps_to(door, lamp) - gate.age()) / two / two
 .Number (/ (- gate.steps_to(door, lamp) gate.age()) two two)
 =measure Number result from nine - nine
@@ -5325,7 +5325,7 @@
 =measure Number result from gate.age()
 .Number gate.age()
 =measure Number result\n   select x\n   from 0 to 10 step 0.5\n   order x\n   limit 3\n   do\nend measure
-!a/b/A.ayaz, line 7: Here stands the name of a function, not the end of the line.\n\n      do\n        ^
+!a/b/A.ayaz, line 7: Here stands the name of a function (fun), not the end of the line.\n\n      do\n        ^
 =   measure Number result from mod(four, nine)
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from mod(four, nine)\n      ^
 =measure Number result * 0 max(four, two)
@@ -5365,7 +5365,7 @@
 =secret measure Number result\n   select x\n   from gate.lamps()\n   2.5 count(x)\nend measure
 !a/b/A.ayaz, line 5: The query needs a 'do' here. The order is select, from, where, order, limit, do.\n\n      2.5 count(x)\n      ^
 =measure Time result from + short
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Time result from + short\n                            ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Time result from + short\n                            ^
 =end measure\n   select x\n   from 1 to nine\n   order x\n   limit 1\n   do exist(x)\nsecret measure Bool result
 !a/b/A.ayaz, line 2: No query is open here. A calculation is one line and has no end.\n\n   end measure\n       ^
 =   where x > 2\nTime result from mod(two, four)
@@ -5397,7 +5397,7 @@
 =measure Number result\n   select x\n   from two to 10 step 0.5\n   where x <> two and x < 9\n   do average(x)\nend measure
 .Number average of two to 10 step 0.5 where (and (x <> two) (x < 9))
 =measure Number result from nine - nine -
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from nine - nine -\n                                           ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from nine - nine -\n                                           ^
 =measure Number result\n   select x\n   from gate.lamps()\n   where gate.is_open()\n   do count(x)\nend measure
 .Number count of gate.lamps() where gate.is_open()
 =measure Time result from min nine + nine
@@ -5473,7 +5473,7 @@
 =measure Number result from max(two, two)
 .Number (max two two)
 =measure Number result from two +
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not the end of the line.\n\n   measure Number result from two +\n                                   ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not the end of the line.\n\n   measure Number result from two +\n                                   ^
 =secret measure Number result\n   select x\n   from gate.lamps()\n   where x.is_lit()\n   limit 1\n   do count(x)\nend do measure
 !a/b/A.ayaz, line 8: Here ends the 'measure' from line 2, not 'do'. Write 'end measure'.\n\n   end do measure\n       ^
 =measure Number result\n   select x\n   from gate.lamps()\n   where x.is_lit()\n   do count(x)\nend measure
@@ -5497,7 +5497,7 @@
 =measure Number result from four - nine - two
 .Number (- four nine two)
 =measure Number result from * four / two
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '*'.\n\n   measure Number result from * four / two\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '*'.\n\n   measure Number result from * four / two\n                              ^
 =measure Number result\n      select x\n   from gate.lamps()\n2.second   where gate.is_open()\n   do count(x)\nend measure
 !a/b/A.ayaz, line 5: The 'measure' from line 2 is still open. When it is done, write 'end measure'.\n\n   2.second   where gate.is_open()\n   ^
 =   measure Number result from gate.steps_to(door, lamp) + nine
@@ -5695,7 +5695,7 @@
 =measure Number result\n   select x\n   from 1 to 10 step 0.5\n   do count(x)\nend measure
 .Number count of 1 to 10 step 0.5
 =measure Number result from two - gate.age() - +
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from two - gate.age() - +\n                                                 ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from two - gate.age() - +\n                                                 ^
 =   limit 2\nmeasure limit result from gate.age() * two
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      limit 2\n      ^
 =measure Time result\n   select x\n   from 1 to 10\n   where x > 3\n   order x\n   limit 3\n   do sum(x)\nend measure
@@ -5705,7 +5705,7 @@
 =measure Number result from min(four, all_dark nine)
 !a/b/A.ayaz, line 2: ')' stands here, not 'nine'.\n\n   measure Number result from min(four, all_dark nine)\n                                                 ^
 =measure Number result from 2.5 gate.steps_to(door, gate.is_open() * two
-!a/b/A.ayaz, line 2: No bare number here. Give it a name with 'const'.\n\n   measure Number result from 2.5 gate.steps_to(door, gate.is_open() * two\n                              ^
+!a/b/A.ayaz, line 2: No bare number here. Give it a name with a constant (const).\n\n   measure Number result from 2.5 gate.steps_to(door, gate.is_open() * two\n                              ^
 =measure Number result\n   select x\n   from gate.lamps()\n   limit 3\n   do count(x)\nend measure
 .Number count of gate.lamps() limit 3
 =measure Number result from (four / four / two) / (nine + gate.steps_to(door, lamp) + nine)
@@ -5819,7 +5819,7 @@
 =   measure Number result from (nine - four - two) / nine
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from (nine - four - two) / nine\n      ^
 =measure Number result from / two + two
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '/'.\n\n   measure Number result from / two + two\n                              ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '/'.\n\n   measure Number result from / two + two\n                              ^
 =   measure Number result from two + + four
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Number result from two + + four\n      ^
 =order measure Time result Bool from gate.age()
@@ -5907,7 +5907,7 @@
 =   measure Time result from two / four / nine
 !a/b/A.ayaz, line 2: This line belongs to nothing. What stands at the edge has no space in front, and here are 3.\n\n      measure Time result from two / four / nine\n      ^
 =measure Time result from four / step four / two
-!a/b/A.ayaz, line 2: 'step' is a keyword; here stands a const or a measure.\n\n   measure Time result from four / step four / two\n                                   ^
+!a/b/A.ayaz, line 2: 'step' is a keyword; here stands a constant (const) or a measure.\n\n   measure Time result from four / step four / two\n                                   ^
 =secret measure Number result\n   select x\n  from gate.lamps()\n   do count(x)\n   select x\nend measure
 !a/b/A.ayaz, line 4: One step to the right is 3 spaces; here are 2.\n\n     from gate.lamps()\n     ^
 =secret measure Number result\n   select x\n   from 1 to 10 step 0.5\n   do count(x)\nend measure
@@ -5977,7 +5977,7 @@
 =measure Number result\n   select x\n   from 1 to four\n   where gate.is_open() or x = 1\n   do max(x)\nend measure
 .Number max of 1 to four step 1 where (or gate.is_open() (x = 1))
 =measure Number result from four + (gate.age() / + nine
-!a/b/A.ayaz, line 2: Here stands a const or a measure, not '+'.\n\n   measure Number result from four + (gate.age() / + nine\n                                                   ^
+!a/b/A.ayaz, line 2: Here stands a constant (const) or a measure, not '+'.\n\n   measure Number result from four + (gate.age() / + nine\n                                                   ^
 =measure Number result\n   select x\n   from 0 to nine\n   order x descend\n   limit 10\n   do average(x)
 !a/b/A.ayaz, line 8: The 'measure' from line 2 is still open. When it is done, write 'end measure'.\n\n   type Door\n   ^
 =   measure Bool result\n   select x\n   from 1 to 10\n   order x descend\n   limit 10\n   do exist(x)\nend measure

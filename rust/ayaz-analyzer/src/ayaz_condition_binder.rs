@@ -198,8 +198,10 @@ impl AyazBinder<'_> {
             }
             Some(_) => ayaz_message!(2043; "Parentheses belong to it: {name}()."; name),
             None => ayaz_message!(2044; "A type knows only itself. Behind '{when}' stand its own \
-                questions, such as is_open(), and a '{constant}'; not '{name}'.";
-                when = self.word(AyazKeyword::When), constant = self.word(AyazKeyword::Constant),
+                questions, such as is_open(), and a constant ({constant}); not \
+                '{name}'.";
+                when = self.word(AyazKeyword::When),
+                constant = self.word(AyazKeyword::Constant),
                 name),
         }))
     }

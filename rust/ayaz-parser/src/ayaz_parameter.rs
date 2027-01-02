@@ -25,7 +25,8 @@ impl AyazParameter {
         let basic = sentence.basic();
         if basic == Some(AyazBasic::Any) {
             let any = &sentence.now().text;
-            let message = ayaz_message!(2019; "Say what it is; only a function takes {any}."; any);
+            let message =
+                ayaz_message!(2019; "Say what it is; only a [fun:function] takes {any}."; any);
             return Err(sentence.error(message));
         }
         if sentence.now().is_keyword(AyazKeyword::Many) {
@@ -44,16 +45,17 @@ impl AyazParameter {
     pub fn read(sentence: &mut AyazSentence, is_command: bool) -> Result<Self, AyazError> {
         sentence.check_small()?;
         if sentence.now().is_keyword(AyazKeyword::Many) {
-            return Err(sentence
-                .error(ayaz_message!(2021; "A function takes one thing at a time; many of them \
-                    are only given back.")));
+            return Err(sentence.error(
+                ayaz_message!(2021; "A [fun:function] takes one thing at a time; many of \
+                    them are only given back."),
+            ));
         }
         // A yes or no is not taken by anybody. The analyzer says so, as of any type it does not
         // know.
         let basic = sentence.basic().filter(|&basic| basic != AyazBasic::Bool);
         if basic.is_some() && !is_command {
             return Err(sentence.error(ayaz_message!(2022; "A question is about things; only a \
-                function that does something takes {name}."; name = sentence.now().text)));
+                [fun:function] that does something takes {name}."; name = sentence.now().text)));
         }
         let kind = sentence.name("a type")?;
         let name = sentence.small_name("the name of what it takes")?;

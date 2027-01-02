@@ -31,7 +31,7 @@ const ABOUT_NAMES: [&str; 9] = [
 
 /// Two ways to say that a word stands where the name should be. The teacher takes the first when he
 /// knows the word as a type, and we cannot know that yet.
-const NO_NAME: [&str; 2] = ["A function gives back 'Bool'", "A name is written small;"];
+const NO_NAME: [&str; 2] = ["A function (fun) gives back 'Bool'", "A name is written small;"];
 
 #[test]
 fn the_declarations_are_the_same() {

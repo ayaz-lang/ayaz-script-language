@@ -170,7 +170,8 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         let [when, constant] = [AyazKeyword::When, AyazKeyword::Constant]
             .map(|word| self.sentence.vocabulary().spelling_of(word));
         Err(self.sentence.error(ayaz_message!(2006; "A type knows only itself. Behind '{when}' \
-            stand its own questions, such as is_open(), and a '{constant}'; not {found}."; when,
+            stand its own questions, such as is_open(), and a constant ({constant}); not \
+            {found}."; when,
             constant, found => self.sentence.describe())))
     }
 

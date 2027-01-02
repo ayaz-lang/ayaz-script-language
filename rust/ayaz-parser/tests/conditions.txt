@@ -36,7 +36,7 @@
 .(or (two <= 7) (not (and x.is_near(gate) x.is_near(gate) gate.is_open())))
 =numbers
 |(n > 2 and two <=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   (n > 2 and two <=\n                    ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   (n > 2 and two <=\n                    ^
 =command
 |is_open) and is_open() and not (age() > age() and age() <> age() and left() < short)
 !a.ayaz, line 1: Parentheses belong to it: is_open().\n\n   is_open) and is_open() and not (age() > age() and age() <> age() and left() < short)\n   ^
@@ -123,7 +123,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two > two xor gate.knocked\n   ^
 =query
 |x..is_lit)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   x..is_lit)\n     ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   x..is_lit)\n     ^
 =numbers
 |two <> n
 .(two <> n)
@@ -150,7 +150,7 @@
 .(xor is_open() (0 >= age()))
 =script
 |not door.opened and not all_dark and gate..left() > short
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not door.opened and not all_dark and gate..left() > short\n                                             ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not door.opened and not all_dark and gate..left() > short\n                                             ^
 =query
 |not two = 0 or x.is_near(gate) or not all_dark
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two = 0 or x.is_near(gate) or not all_dark\n   ^
@@ -204,7 +204,7 @@
 .(or gate.is_open() (n > 2))
 =command
 |lamp <> age()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'lamp'.\n\n   lamp <> age()\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'lamp'.\n\n   lamp <> age()\n   ^
 =event
 |is_open() xor is_open()
 .(xor is_open() is_open())
@@ -234,7 +234,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '<'.\n\n   <\n   ^
 =command
 |not age() >= (). 0 xor not is_open()
-!a.ayaz, line 1: Here stands a const or a measure, not '('.\n\n   not age() >= (). 0 xor not is_open()\n                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '('.\n\n   not age() >= (). 0 xor not is_open()\n                ^
 =event
 |is_open() is_open()) and not is_open()
 !a.ayaz, line 1: The line ends here; 'is_open' is too much.\n\n   is_open() is_open()) and not is_open()\n             ^
@@ -261,7 +261,7 @@
 !a.ayaz, line 1: No calculation here. Give it a name with 'measure'.\n\n   x.level() >= 2.5 and (not x.is_lit() xor not x.level() / > 7) and all_dark\n                                                          ^
 =numbers
 |gate.is_open() xor gate.age() <= failed n
-!a.ayaz, line 1: 'failed' is a keyword; here stands a const or a measure.\n\n   gate.is_open() xor gate.age() <= failed n\n                                    ^
+!a.ayaz, line 1: 'failed' is a keyword; here stands a constant (const) or a measure.\n\n   gate.is_open() xor gate.age() <= failed n\n                                    ^
 =command
 |two <> 0 or left() < short
 .(or (two <> 0) (left() < short))
@@ -336,7 +336,7 @@
 .(not x.is_near(gate))
 =numbers
 |not (gate.age() > n and n < and n > 2) or not @ or two >= gate.age() or gate.age() <> gate.age())
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   not (gate.age() > n and n < and n > 2) or not @ or two >= gate.age() or gate.age() <> gate.age())\n                               ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   not (gate.age() > n and n < and n > 2) or not @ or two >= gate.age() or gate.age() <> gate.age())\n                               ^
 =command
 |not > 0 xor not
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '>'.\n\n   not > 0 xor not\n       ^
@@ -420,7 +420,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'n'.\n\n   is_open() or (0 = age() and 0 n 0 and age() <> age())\n                                 ^
 =script
 |gate.age() >= and not gate.is_open() and Rest flawed or flawless
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   gate.age() >= and not gate.is_open() and Rest flawed or flawless\n                 ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   gate.age() >= and not gate.is_open() and Rest flawed or flawless\n                 ^
 =query
 |(gate.is_open() or 0 = gate.age() or four >= gate.age()) or gate.is_open() or not x.level() <> two
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   (gate.is_open() or 0 = gate.age() or four >= gate.age()) or gate.is_open() or not x.level() <> two\n                                                                                 ^
@@ -477,7 +477,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'open'.\n\n   is_open() xor left() open() ().\n                        ^
 =event
 |gate.knocked flawed and is_open() or left() < short
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   gate.knocked flawed and is_open() or left() < short\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   gate.knocked flawed and is_open() or left() < short\n   ^
 =script
 |all_dark xor not (gate.is_open() xor gate.steps_to(door, lamp) >= gate.age())
 .(xor all_dark (not (xor gate.is_open() (gate.steps_to(door, lamp) >= gate.age()))))
@@ -486,7 +486,7 @@
 !a.ayaz, line 1: The line ends here; '.' is too much.\n\n   x.is_near(gate) or 2.5 = 2.second 0\n                             ^
 =numbers
 |gate.is_open() xor not n >=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   gate.is_open() xor not n >=\n                              ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   gate.is_open() xor not n >=\n                              ^
 =command
 |not is_open() and two >= two and left() < short
 .(and (not is_open()) (two >= two) (left() < short))
@@ -498,7 +498,7 @@
 !a.ayaz, line 1: 'flawless' stands here twice.\n\n   (Rest flawed or flawless or flawless or gate.is_near(door) or gate.steps_to(door, lamp) = gate.steps_to(door, lamp)) xor Rest flawed\n                               ^
 =query
 |not gate.age() >= door xor (x.is_near(gate) and 7 <> 7 and all_dark)
-!a.ayaz, line 1: 'door' is not a const or a measure.\n\n   not gate.age() >= door xor (x.is_near(gate) and 7 <> 7 and all_dark)\n                     ^
+!a.ayaz, line 1: 'door' is not a constant (const) or a measure.\n\n   not gate.age() >= door xor (x.is_near(gate) and 7 <> 7 and all_dark)\n                     ^
 =numbers
 |within gate.is_open() and gate.is_open()
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'within'.\n\n   within gate.is_open() and gate.is_open()\n   ^
@@ -564,7 +564,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not 3 > n and not (two < 3 xor gate.is_open()) and gate.is_open()\n   ^
 =command
 |age() > two and not is_open() and left() <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   age() > two and not is_open() and left() <\n                                             ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   age() > two and not is_open() and left() <\n                                             ^
 =event
 |open() = failed or flawed and is_open() xor is_open()
 !a.ayaz, line 1: Behind a command stands how it went: open() flawless, flawed or failed; not '='.\n\n   open() = failed or flawed and is_open() xor is_open()\n          ^
@@ -579,7 +579,7 @@
 .(xor (n > 2) (3 < n))
 =command
 |is_open() and n < short
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'n'.\n\n   is_open() and n < short\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'n'.\n\n   is_open() and n < short\n                 ^
 =event
 |not two <= two and is_open() and age() < two
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two <= two and is_open() and age() < two\n   ^
@@ -678,7 +678,7 @@
 .(or (not (or (Night Flawless) (not door.opened) (gate.left() > short))) (not (and all_dark gate.is_open())) (xor (gate.steps_to(door, lamp) > gate.steps_to(door, lamp)) (0 = two)))
 =query
 |not x.is_near(gate) and x.is_lit() and not x..is_near(gate)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not x.is_near(gate) and x.is_lit() and not x..is_near(gate)\n                                                ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not x.is_near(gate) and x.is_lit() and not x..is_near(gate)\n                                                ^
 =numbers
 |3 ) <> gate.age()
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands ')'.\n\n   3 ) <> gate.age()\n     ^
@@ -702,7 +702,7 @@
 .is_open()
 =event
 |age() = ) two xor is_open()
-!a.ayaz, line 1: Here stands a const or a measure, not ')'.\n\n   age() = ) two xor is_open()\n           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ')'.\n\n   age() = ) two xor is_open()\n           ^
 =script
 |two >= two
 .(two >= two)
@@ -726,7 +726,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'open'.\n\n   7 >= x.level() xor not (gate.is_open() or open()\n                                             ^
 =numbers
 |3 <=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   3 <=\n       ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   3 <=\n       ^
 =command
 |not then
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'then'.\n\n   not then\n       ^
@@ -777,7 +777,7 @@
 .(xor (and is_open() is_open()) (0 > two))
 =event
 |two = age() or age() >= two or age() >
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   two = age() or age() >= two or age() >\n                                         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   two = age() or age() >= two or age() >\n                                         ^
 =script
 |gate.steps_to(door, flawless > two and all_dark
 !a.ayaz, line 1: 'flawless' is a keyword; here stands a name.\n\n   gate.steps_to(door, flawless > two and all_dark\n                       ^
@@ -813,7 +813,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'gate'.\n\n   gate age(() <= ) xor gate.knocked\n   ^
 =query
 |7 = two and gate.is_open() and not (0 < 0 or not x.is_near(gate) or not 0 < ()
-!a.ayaz, line 1: Here stands a const or a measure, not '('.\n\n   7 = two and gate.is_open() and not (0 < 0 or not x.is_near(gate) or not 0 < ()\n                                                                               ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '('.\n\n   7 = two and gate.is_open() and not (0 < 0 or not x.is_near(gate) or not 0 < ()\n                                                                               ^
 =numbers
 |not two >= n xor 3 > two
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two >= n xor 3 > two\n   ^
@@ -846,7 +846,7 @@
 .(xor (0 <= four) (xor gate.is_open() x.is_near(gate)))
 =numbers
 |gate..is_open(() xor n > 2
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate..is_open(() xor n > 2\n        ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate..is_open(() xor n > 2\n        ^
 =command
 |two < age()
 .(two < age())
@@ -921,7 +921,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   gate.is_open() or not x.level() >= 0 or x.is_near(gate)\n                     ^
 =numbers
 |n > and -1 not gate.is_open()
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   n > and -1 not gate.is_open()\n       ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   n > and -1 not gate.is_open()\n       ^
 =command
 |not (not is_open() or is_open() or 0 >= age()) xor (left() < short or is_open())
 .(xor (not (or (not is_open()) is_open() (0 >= age()))) (or (left() < short) is_open()))
@@ -960,7 +960,7 @@
 !a.ayaz, line 1: 'and' and 'xor' stand here together. Which one goes first? Say it with parentheses.\n\n   shut() flawed and left() < short xor not (not is_open() xor not two >= age())\n                                    ^
 =script
 |two < gate.steps_to(door, lamp) and 5 Night flawless
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   two < gate.steps_to(door, lamp) and 5 Night flawless\n                                       ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   two < gate.steps_to(door, lamp) and 5 Night flawless\n                                       ^
 =query
 |7 = 7
 .(7 = 7)
@@ -975,7 +975,7 @@
 !a.ayaz, line 1: The line ends here; 'then' is too much.\n\n   open() failed or flawed and is_open() then age() > two\n                                         ^
 =script
 |gate.age() >= lamp) or four > two or gate.age() <> gate.steps_to(door, lamp)
-!a.ayaz, line 1: 'lamp' is not a const or a measure.\n\n   gate.age() >= lamp) or four > two or gate.age() <> gate.steps_to(door, lamp)\n                 ^
+!a.ayaz, line 1: 'lamp' is not a constant (const) or a measure.\n\n   gate.age() >= lamp) or four > two or gate.age() <> gate.steps_to(door, lamp)\n                 ^
 =query
 |xor and and 7 = 0 and gate.is_open())
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'xor'.\n\n   xor and and 7 = 0 and gate.is_open())\n   ^
@@ -1065,7 +1065,7 @@
 .open Flawed
 =script
 |gate.knocked and gate.knocked and not gate..left() > four
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate.knocked and gate.knocked and not gate..left() > four\n                                              ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate.knocked and gate.knocked and not gate..left() > four\n                                              ^
 =query
 |all_dark or not
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not the end of the line.\n\n   all_dark or not\n                  ^
@@ -1164,7 +1164,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   n > 2 xor not n > 2\n             ^
 =command
 |is_open() xor gate is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   is_open() xor gate is_open()\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   is_open() xor gate is_open()\n                 ^
 =event
 |0 flawless
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'flawless'.\n\n   0 flawless\n     ^
@@ -1197,7 +1197,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not left() < short or age() >= age()\n   ^
 =event
 |not 0 >= then
-!a.ayaz, line 1: 'then' is a keyword; here stands a const or a measure.\n\n   not 0 >= then\n            ^
+!a.ayaz, line 1: 'then' is a keyword; here stands a constant (const) or a measure.\n\n   not 0 >= then\n            ^
 =script
 |not (not gate.left() > short or not gate.age() = gate.age())
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not (not gate.left() > short or not gate.age() = gate.age())\n        ^
@@ -1221,7 +1221,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'gate'.\n\n   gate.age() > 7 or x.is_near(gate) or gate is_open(()\n                                        ^
 =numbers
 |(n > or not gate.age() <> 3)
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   (n > or not gate.age() <> 3)\n        ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   (n > or not gate.age() <> 3)\n        ^
 =command
 |not is_open() -1 not within < short
 !a.ayaz, line 1: The line ends here; '-1' is too much.\n\n   not is_open() -1 not within < short\n                 ^
@@ -1245,7 +1245,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not left() < short\n   ^
 =script
 |not two >= gate.steps_to(door, 5 lamp) xor four > gate.steps_to(door, gate.age()
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   not two >= gate.steps_to(door, 5 lamp) xor four > gate.steps_to(door, gate.age()\n                                  ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   not two >= gate.steps_to(door, 5 lamp) xor four > gate.steps_to(door, gate.age()\n                                  ^
 =query
 |gate.is_open()
 .gate.is_open()
@@ -1263,10 +1263,10 @@
 .(and door.opened door.opened)
 =query
 |not x..level() > 7 xor gate.is_open()
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not x..level() > 7 xor gate.is_open()\n         ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not x..level() > 7 xor gate.is_open()\n         ^
 =numbers
 |n > within xor gate.is_open()
-!a.ayaz, line 1: 'within' is a keyword; here stands a const or a measure.\n\n   n > within xor gate.is_open()\n       ^
+!a.ayaz, line 1: 'within' is a keyword; here stands a constant (const) or a measure.\n\n   n > within xor gate.is_open()\n       ^
 =command
 |is_open()
 .is_open()
@@ -1299,7 +1299,7 @@
 !a.ayaz, line 1: Nothing is joined in these parentheses, so there is no need for them.\n\n   gate.is_open() and (two > 5 n xor gate.is_open())\n                      ^
 =command
 |left() < short and 0 <= >=
-!a.ayaz, line 1: Here stands a const or a measure, not '>='.\n\n   left() < short and 0 <= >=\n                           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '>='.\n\n   left() < short and 0 <= >=\n                           ^
 =event
 |shut() flawless
 .shut Flawless
@@ -1362,7 +1362,7 @@
 .(xor is_open() (age() > 0))
 =event
 |open() flawless and x 0 <> age() xor is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'x'.\n\n   open() flawless and x 0 <> age() xor is_open()\n                       ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'x'.\n\n   open() flawless and x 0 <> age() xor is_open()\n                       ^
 =script
 |gate.steps_to(door, lamp) gate.age() xor (door.opened and not gate.left() > short and not all_dark)
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'gate'.\n\n   gate.steps_to(door, lamp) gate.age() xor (door.opened and not gate.left() > short and not all_dark)\n                             ^
@@ -1419,7 +1419,7 @@
 .(and (two <> n) (3 >= two) gate.is_open())
 =command
 |0 = and is_open)
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   0 = and is_open)\n       ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   0 = and is_open)\n       ^
 =event
 |shut() flawless and 0 <> age() or 0 <= two or not (is_open() or 0 > two)
 !a.ayaz, line 1: 'and' and 'or' stand here together. Which one goes first? Say it with parentheses.\n\n   shut() flawless and 0 <> age() or 0 <= two or not (is_open() or 0 > two)\n                                  ^
@@ -1443,7 +1443,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not gate.steps_to(door, lamp) < gate.age() and two <= four\n   ^
 =query
 |0 <= and not x.is_near(gate)
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   0 <= and not x.is_near(gate)\n        ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   0 <= and not x.is_near(gate)\n        ^
 =numbers
 |gate.is_open() xor n > 2
 .(xor gate.is_open() (n > 2))
@@ -1464,7 +1464,7 @@
 .(n > 2)
 =command
 |left() < script or 0 = 0
-!a.ayaz, line 1: 'script' is a keyword; here stands a const or a measure.\n\n   left() < script or 0 = 0\n            ^
+!a.ayaz, line 1: 'script' is a keyword; here stands a constant (const) or a measure.\n\n   left() < script or 0 = 0\n            ^
 =event
 |open() flawed and not is_open() or is_open() or (age() <> two xor not two >= two)
 !a.ayaz, line 1: 'and' and 'or' stand here together. Which one goes first? Say it with parentheses.\n\n   open() flawed and not is_open() or is_open() or (age() <> two xor not two >= two)\n                                   ^
@@ -1503,7 +1503,7 @@
 !a.ayaz, line 1: The line ends here; 'is_open' is too much.\n\n   0 <> four or Rest flawless or failed is_open() flawless or not failed or flawed or failed xor two >= four)\n                                        ^
 =query
 |not x..is_lit() or x.level() >= 2.5 or gate.is_open()
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not x..is_lit() or x.level() >= 2.5 or gate.is_open()\n         ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not x..is_lit() or x.level() >= 2.5 or gate.is_open()\n         ^
 =numbers
 |two <> gate.age() and not n > 2
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   two <> gate.age() and not n > 2\n                         ^
@@ -1554,7 +1554,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not (gate.is_open() and not n > 2) and not n > 2 and = two\n                           ^
 =command
 |(age() > 0 or x not 0 > 0) xor not left() < short
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'x'.\n\n   (age() > 0 or x not 0 > 0) xor not left() < short\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'x'.\n\n   (age() > 0 or x not 0 > 0) xor not left() < short\n                 ^
 =event
 |two <= 0 xor not 0 > 0
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   two <= 0 xor not 0 > 0\n                ^
@@ -1587,7 +1587,7 @@
 .(and (not (and is_open() is_open() (not is_open()))) (not is_open()))
 =event
 |four open() within flawed
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'four'.\n\n   four open() within flawed\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'four'.\n\n   four open() within flawed\n   ^
 =script
 |gate.age() <> two
 .(gate.age() <> two)
@@ -1635,7 +1635,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '+'.\n\n   + open() flawless\n   ^
 =script
 |-1 0 gate.is_near(door)
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   -1 0 gate.is_near(door)\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   -1 0 gate.is_near(door)\n   ^
 =query
 |(not all_dark and all_dark) and x.is_near(gate) and x.is_near(gate)
 .(and (and (not all_dark) all_dark) x.is_near(gate) x.is_near(gate))
@@ -1710,7 +1710,7 @@
 .(xor (0 = two) (left() < short))
 =script
 |gate.steps_to(door, lamp) <> four or gate.is_open() or four >= door gate.steps_to(door, lamp)
-!a.ayaz, line 1: 'door' is not a const or a measure.\n\n   gate.steps_to(door, lamp) <> four or gate.is_open() or four >= door gate.steps_to(door, lamp)\n                                                                  ^
+!a.ayaz, line 1: 'door' is not a constant (const) or a measure.\n\n   gate.steps_to(door, lamp) <> four or gate.is_open() or four >= door gate.steps_to(door, lamp)\n                                                                  ^
 =query
 |< gate.age() - xor gate.is_open()
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '<'.\n\n   < gate.age() - xor gate.is_open()\n   ^
@@ -1737,7 +1737,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'or'.\n\n   or is_open()\n   ^
 =event
 |(is_open() or door age() two >= two) xor is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'door'.\n\n   (is_open() or door age() two >= two) xor is_open()\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'door'.\n\n   (is_open() or door age() two >= two) xor is_open()\n                 ^
 =script
 |Night failed or flawed or flawless xor gate.is_open()
 .(xor (Night Failed Flawed Flawless) gate.is_open())
@@ -1797,7 +1797,7 @@
 !a.ayaz, line 1: The line ends here; 'flawless' is too much.\n\n   is_open() flawless xor age() = flawless 0\n             ^
 =event
 |-1 left() < short xor and
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   -1 left() < short xor and\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   -1 left() < short xor and\n   ^
 =script
 |not (0 >= two and not door.opened and gate.knocked)
 .(not (and (0 >= two) (not door.opened) gate.knocked))
@@ -1854,7 +1854,7 @@
 .gate.is_open()
 =command
 |gate.is_open() is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   gate.is_open() is_open()\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   gate.is_open() is_open()\n   ^
 =event
 |(0 >= 0 xor left() < short) four xor is_open()
 !a.ayaz, line 1: The line ends here; 'four' is too much.\n\n   (0 >= 0 xor left() < short) four xor is_open()\n                               ^
@@ -1896,7 +1896,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not x.level() < four\n   ^
 =numbers
 |n >=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   n >=\n       ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   n >=\n       ^
 =command
 |not is_open() xor is_open()
 .(xor (not is_open()) is_open())
@@ -1929,7 +1929,7 @@
 !a.ayaz, line 1: How a script went is no question. Write 'on failed', in 'finally' or under 'await'.\n\n   not failed xor two <= n\n       ^
 =command
 |not 5 ) is_open() xor is_open()
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   not 5 ) is_open() xor is_open()\n       ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   not 5 ) is_open() xor is_open()\n       ^
 =event
 |shut(()
 !a.ayaz, line 1: What was given makes no difference here, so nothing stands in the parentheses: shut().\n\n   shut(()\n        ^
@@ -1962,7 +1962,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '<'.\n\n   is_open() or < short\n                ^
 =event
 |four is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'four'.\n\n   four is_open()\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'four'.\n\n   four is_open()\n   ^
 =script
 |not (gate.knocked or not gate.knocked) xor (not door.opened and all_dark and all_dark)
 .(xor (not (or gate.knocked (not gate.knocked))) (and (not door.opened) all_dark all_dark))
@@ -1980,7 +1980,7 @@
 .open Flawed
 =script
 |not gate..is_near(door)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not gate..is_near(door)\n            ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not gate..is_near(door)\n            ^
 =query
 |all_dark xor gate.is_open()
 .(xor all_dark gate.is_open())
@@ -2013,7 +2013,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   gate.knocked and (gate.steps_to(door, lamp) < four and not four >= four and gate.steps_to(door, lamp) > two) and gate.age() = four\n                                                          ^
 =query
 |(all_dark xor 7 <> < xor x.is_lit()
-!a.ayaz, line 1: Here stands a const or a measure, not '<'.\n\n   (all_dark xor 7 <> < xor x.is_lit()\n                      ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<'.\n\n   (all_dark xor 7 <> < xor x.is_lit()\n                      ^
 =numbers
 |n > 2 xor gate.is_open()
 .(xor (n > 2) gate.is_open())
@@ -2121,7 +2121,7 @@
 .(xor gate.is_open() gate.is_open())
 =numbers
 |n > xor gate.is_open()
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   n > xor gate.is_open()\n       ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   n > xor gate.is_open()\n       ^
 =command
 |then is_open() xor not age() < two
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'then'.\n\n   then is_open() xor not age() < two\n   ^
@@ -2139,7 +2139,7 @@
 .(n > 2)
 =command
 |gate.knocked < is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   gate.knocked < is_open()\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   gate.knocked < is_open()\n   ^
 =event
 |open() flawless
 .open Flawless
@@ -2178,7 +2178,7 @@
 .(or (0 < four) (not gate.knocked))
 =query
 |two < script 0 xor 0 > two
-!a.ayaz, line 1: 'script' is a keyword; here stands a const or a measure.\n\n   two < script 0 xor 0 > two\n         ^
+!a.ayaz, line 1: 'script' is a keyword; here stands a constant (const) or a measure.\n\n   two < script 0 xor 0 > two\n         ^
 =numbers
 |/ > 2
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '/'.\n\n   / > 2\n   ^
@@ -2304,7 +2304,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'short'.\n\n   n short > 2 xor (two > gate.age() and gate.is_open())\n     ^
 =command
 |0 <= 0 or age() > )
-!a.ayaz, line 1: Here stands a const or a measure, not ')'.\n\n   0 <= 0 or age() > )\n                     ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ')'.\n\n   0 <= 0 or age() > )\n                     ^
 =event
 |is_open() () is_open(()
 !a.ayaz, line 1: The line ends here; '(' is too much.\n\n   is_open() () is_open(()\n             ^
@@ -2319,7 +2319,7 @@
 .(xor (n > 2) (n > 2))
 =command
 |not (is_open() or door left() < short or 0 >= two) xor (age() <> 0 or two > two)
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'door'.\n\n   not (is_open() or door left() < short or 0 >= two) xor (age() <> 0 or two > two)\n                     ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'door'.\n\n   not (is_open() or door left() < short or 0 >= two) xor (age() <> 0 or two > two)\n                     ^
 =event
 |not left() < short xor not is_open()
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not left() < short xor not is_open()\n   ^
@@ -2388,7 +2388,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two <> gate.steps_to(door, lamp) xor gate.steps_to(door, lamp) <> gate.age()\n   ^
 =query
 |four >= Night four
-!a.ayaz, line 1: 'Night' is not a const or a measure.\n\n   four >= Night four\n           ^
+!a.ayaz, line 1: 'Night' is not a constant (const) or a measure.\n\n   four >= Night four\n           ^
 =numbers
 |n > 2 and not n > 2
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   n > 2 and not n > 2\n             ^
@@ -2442,7 +2442,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   is_open() xor not left() < short\n                 ^
 =event
 |shut() failed or flawed and 0 = then and is_open() and left() < short
-!a.ayaz, line 1: 'then' is a keyword; here stands a const or a measure.\n\n   shut() failed or flawed and 0 = then and is_open() and left() < short\n                                   ^
+!a.ayaz, line 1: 'then' is a keyword; here stands a constant (const) or a measure.\n\n   shut() failed or flawed and 0 = then and is_open() and left() < short\n                                   ^
 =script
 |four <> four xor not gate.left() > short
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   four <> four xor not gate.left() > short\n                    ^
@@ -2580,7 +2580,7 @@
 !a.ayaz, line 1: Behind a command stands how it went: shut() flawless, flawed or failed; not the end of the line.\n\n   shut()\n         ^
 =script
 |gate..knocked
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate..knocked\n        ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate..knocked\n        ^
 =query
 |two = two xor (x.is_lit() and gate.is_open() and x.is_near(gate))
 .(xor (two = two) (and x.is_lit() gate.is_open() x.is_near(gate)))
@@ -2619,7 +2619,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not gate.is_open() xor not n > 2\n                          ^
 =command
 |not 0 <> two . xor not <= age()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'two'.\n\n   not 0 <> two . xor not <= age()\n            ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'two'.\n\n   not 0 <> two . xor not <= age()\n            ^
 =event
 |not (left() < short xor is_open())
 .(not (xor (left() < short) is_open()))
@@ -2673,7 +2673,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not gate.age() <> two xor gate.knocked\n   ^
 =query
 |x.is_lit() or x.is_lit() or gate.age() =
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   x.is_lit() or x.is_lit() or gate.age() =\n                                           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   x.is_lit() or x.is_lit() or gate.age() =\n                                           ^
 =numbers
 |not n > 2
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not n > 2\n   ^
@@ -2715,7 +2715,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   is_open() and is_open() and not 0 <> 0\n                               ^
 =script
 |gate.left() > -1 and gate.is_near(door) and is_open()
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   gate.left() > -1 and gate.is_near(door) and is_open()\n                 ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   gate.left() > -1 and gate.is_near(door) and is_open()\n                 ^
 =query
 |all_dark xor all_dark
 .(xor all_dark all_dark)
@@ -2745,7 +2745,7 @@
 !a.ayaz, line 1: 'and' and 'or' stand here together. Which one goes first? Say it with parentheses.\n\n   shut() failed or flawed and left() < short or age() > age()\n                                              ^
 =script
 |not two > gate steps_to((door, lamp)
-!a.ayaz, line 1: 'gate' is not a const or a measure.\n\n   not two > gate steps_to((door, lamp)\n             ^
+!a.ayaz, line 1: 'gate' is not a constant (const) or a measure.\n\n   not two > gate steps_to((door, lamp)\n             ^
 =query
 |four < four
 .(four < four)
@@ -2844,7 +2844,7 @@
 .(xor (xor (n >= two) (3 >= n)) (or (n > 2) gate.is_open()))
 =command
 |5 left() < short and is_open() and left() < short
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   5 left() < short and is_open() and left() < short\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   5 left() < short and is_open() and left() < short\n   ^
 =event
 |not two <= age() xor * < two or two = 0 or left() < short)
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two <= age() xor * < two or two = 0 or left() < short)\n   ^
@@ -2994,7 +2994,7 @@
 .(xor (n > 2) (n > 2))
 =command
 |age() < flawless 0 or is_open() is_open or two <= 0
-!a.ayaz, line 1: 'flawless' is a keyword; here stands a const or a measure.\n\n   age() < flawless 0 or is_open() is_open or two <= 0\n           ^
+!a.ayaz, line 1: 'flawless' is a keyword; here stands a constant (const) or a measure.\n\n   age() < flawless 0 or is_open() is_open or two <= 0\n           ^
 =event
 |is_open() or not (not is_open() xor 0 > two) or is_open()
 .(or is_open() (not (xor (not is_open()) (0 > two))) is_open())
@@ -3036,7 +3036,7 @@
 .(xor (not (and gate.is_open() all_dark)) (7 <> gate.age()))
 =numbers
 |not (not n > script or not gate.is_open()) then or gate.is_open() or not gate.is_open()
-!a.ayaz, line 1: 'script' is a keyword; here stands a const or a measure.\n\n   not (not n > script or not gate.is_open()) then or gate.is_open() or not gate.is_open()\n                ^
+!a.ayaz, line 1: 'script' is a keyword; here stands a constant (const) or a measure.\n\n   not (not n > script or not gate.is_open()) then or gate.is_open() or not gate.is_open()\n                ^
 =command
 |is_open() or (not is_open() and not is_open() and is_open()
 !a.ayaz, line 1: ')' stands here, not the end of the line.\n\n   is_open() or (not is_open() and not is_open() and is_open()\n                                                              ^
@@ -3084,7 +3084,7 @@
 .gate.is_open()
 =command
 |is_open() and left() < short and not age() >=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   is_open() and left() < short and not age() >=\n                                                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   is_open() and left() < short and not age() >=\n                                                ^
 =event
 |not is_open()
 .(not is_open())
@@ -3129,7 +3129,7 @@
 .(or (3 < gate.age()) (not gate.is_open()))
 =command
 |not gate is_open() xor left() @ short
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   not gate is_open() xor left() @ short\n       ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   not gate is_open() xor left() @ short\n       ^
 =event
 |open() flawless and is_open() xor not is_open()
 !a.ayaz, line 1: 'and' and 'xor' stand here together. Which one goes first? Say it with parentheses.\n\n   open() flawless and is_open() xor not is_open()\n                                 ^
@@ -3153,7 +3153,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   door.opened xor (not two < 0 and gate.steps_to(door, lamp) < gate.age())\n                    ^
 =query
 |x..is_neargate)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   x..is_neargate)\n     ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   x..is_neargate)\n     ^
 =numbers
 |gate.age() > n xor gate.age() > n
 .(xor (gate.age() > n) (gate.age() > n))
@@ -3162,7 +3162,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '>='.\n\n   >= 0\n   ^
 =event
 |5 failed or flawed
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   5 failed or flawed\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   5 failed or flawed\n   ^
 =script
 |gate.is_near(door) or not all_dark
 .(or gate.is_near(door) (not all_dark))
@@ -3228,7 +3228,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'or'.\n\n   not Night flawed or or\n                       ^
 =query
 |x..is_neargate)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   x..is_neargate)\n     ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   x..is_neargate)\n     ^
 =numbers
 |gate.is_open() xor and n > 2
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'and'.\n\n   gate.is_open() xor and n > 2\n                      ^
@@ -3342,7 +3342,7 @@
 .(or (two <> 0) (not is_open()))
 =event
 |all_dark not is_open)
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'all_dark'.\n\n   all_dark not is_open)\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'all_dark'.\n\n   all_dark not is_open)\n   ^
 =script
 |not gate.age() <= four and gate.is_near(door)
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not gate.age() <= four and gate.is_near(door)\n   ^
@@ -3372,7 +3372,7 @@
 .(xor (not (and (left() < short) is_open())) is_open())
 =event
 |open() failed or flawed and two = xor is_open()
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   open() failed or flawed and two = xor is_open()\n                                     ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   open() failed or flawed and two = xor is_open()\n                                     ^
 =script
 |all_dark xor (door.opened and gate.steps_to(door, lamp) >= two and two >= gate.steps_to(door, lamp))
 .(xor all_dark (and door.opened (gate.steps_to(door, lamp) >= two) (two >= gate.steps_to(door, lamp))))
@@ -3423,13 +3423,13 @@
 !a.ayaz, line 1: The line ends here; 'open' is too much.\n\n   all_dark open() all_dark\n            ^
 =query
 |0 < or is_open() (x.is_lit() or four <= 2.5 or not x.level() = 2.5)
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   0 < or is_open() (x.is_lit() or four <= 2.5 or not x.level() = 2.5)\n       ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   0 < or is_open() (x.is_lit() or four <= 2.5 or not x.level() = 2.5)\n       ^
 =numbers
 |not n > 2 xor not gate.age() <> n
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not n > 2 xor not gate.age() <> n\n   ^
 =command
 |four age() > 0 and two > age() and not > two
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'four'.\n\n   four age() > 0 and two > age() and not > two\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'four'.\n\n   four age() > 0 and two > age() and not > two\n   ^
 =event
 |is_open() xor (0 < 0 xor 0 > two)
 .(xor is_open() (xor (0 < 0) (0 > two)))
@@ -3441,7 +3441,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '/'.\n\n   / and < x.is_lit()\n   ^
 =numbers
 |not 3 <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   not 3 <\n          ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   not 3 <\n          ^
 =command
 |not (left() < short xor two <= two) and left() < short
 .(and (not (xor (left() < short) (two <= two))) (left() < short))
@@ -3471,7 +3471,7 @@
 .(7 >= two)
 =numbers
 |gate.age() > = xor not n > 2
-!a.ayaz, line 1: Here stands a const or a measure, not '='.\n\n   gate.age() > = xor not n > 2\n                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '='.\n\n   gate.age() > = xor not n > 2\n                ^
 =command
 |two > 0 and (age() <> 0 xor left() < short)
 .(and (two > 0) (xor (age() <> 0) (left() < short)))
@@ -3486,7 +3486,7 @@
 .(or (2.5 < 0) (7 > four))
 =numbers
 |not n > - 2 and 3 <> gate.knocked and two > gate.age()
-!a.ayaz, line 1: Here stands a const or a measure, not '-'.\n\n   not n > - 2 and 3 <> gate.knocked and two > gate.age()\n           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '-'.\n\n   not n > - 2 and 3 <> gate.knocked and two > gate.age()\n           ^
 =command
 |0 = two xor age() < age()
 .(xor (0 = two) (age() < age()))
@@ -3543,7 +3543,7 @@
 .(four <> gate.age())
 =query
 |not four <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   not four <\n             ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   not four <\n             ^
 =numbers
 |3 <> two xor n > 2
 .(xor (3 <> two) (n > 2))
@@ -3585,7 +3585,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not left() < short\n   ^
 =script
 |0 > two xor not gate.age() <=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   0 > two xor not gate.age() <=\n                                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   0 > two xor not gate.age() <=\n                                ^
 =query
 |not 0 >= 2.5
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not 0 >= 2.5\n   ^
@@ -3627,7 +3627,7 @@
 .(and (or (0 < two) is_open() is_open()) is_open())
 =event
 |age() >= < age() and is_open() and not (is_open() xor if > 0)
-!a.ayaz, line 1: Here stands a const or a measure, not '<'.\n\n   age() >= < age() and is_open() and not (is_open() xor if > 0)\n            ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<'.\n\n   age() >= < age() and is_open() and not (is_open() xor if > 0)\n            ^
 =script
 |gate.age() >= four and all_dark and Rest flawless or flawed
 .(and (gate.age() >= four) all_dark (Rest Flawless Flawed))
@@ -3663,7 +3663,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not (not gate.age() = gate.age() or gate.age() + = two) and\n        ^
 =query
 |not (x.level() <> ( and gate.is_open()) or x.is_near(gate) or all_dark
-!a.ayaz, line 1: Here stands a const or a measure, not '('.\n\n   not (x.level() <> ( and gate.is_open()) or x.is_near(gate) or all_dark\n                     ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '('.\n\n   not (x.level() <> ( and gate.is_open()) or x.is_near(gate) or all_dark\n                     ^
 =numbers
 |n > 2 or two = two
 .(or (n > 2) (two = two))
@@ -3720,7 +3720,7 @@
 .open Flawed and (and (left() < short) (not is_open()) (left() < short))
 =script
 |two >= 0 xor gate..age()
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   two >= 0 xor gate..age()\n                     ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   two >= 0 xor gate..age()\n                     ^
 =query
 |x.is_near(gate)
 .x.is_near(gate)
@@ -3738,7 +3738,7 @@
 .(and (not (xor gate.is_near(door) gate.is_near(door))) (Rest Flawed))
 =query
 |( all_dark and two < gate age(() and 7 <= gate.age()
-!a.ayaz, line 1: 'gate' is not a const or a measure.\n\n   ( all_dark and two < gate age(() and 7 <= gate.age()\n                        ^
+!a.ayaz, line 1: 'gate' is not a constant (const) or a measure.\n\n   ( all_dark and two < gate age(() and 7 <= gate.age()\n                        ^
 =numbers
 |gate.is_open() or (gate.is_open() xor n > 2) or (n < n or not n > 2 or n > 2)
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   gate.is_open() or (gate.is_open() xor n > 2) or (n < n or not n > 2 or n > 2)\n                                                             ^
@@ -3750,7 +3750,7 @@
 .open Flawless
 =script
 |gate.knocked xor two <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   gate.knocked xor two <\n                         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   gate.knocked xor two <\n                         ^
 =query
 |x.is_lit() xor all_dark not (0 < 7 xor all_dark)
 !a.ayaz, line 1: The line ends here; 'not' is too much.\n\n   x.is_lit() xor all_dark not (0 < 7 xor all_dark)\n                           ^
@@ -3816,7 +3816,7 @@
 .(not (xor all_dark x.is_lit()))
 =numbers
 |gate.is_open() and 3 >
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   gate.is_open() and 3 >\n                         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   gate.is_open() and 3 >\n                         ^
 =command
 |not (is_open() or is_open())
 .(not (or is_open() is_open()))
@@ -3918,7 +3918,7 @@
 .(and (gate.left() > short) (gate.age() = four))
 =query
 |not x..is_neargate) xor <> 7
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not x..is_neargate) xor <> 7\n         ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not x..is_neargate) xor <> 7\n         ^
 =numbers
 |(n > 2 xor gate.age() > gate.age()) xor n < gate.age()
 .(xor (xor (n > 2) (gate.age() > gate.age())) (n < gate.age()))
@@ -4011,7 +4011,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'then'.\n\n   7 then < gate.age()\n     ^
 =numbers
 |gate.age() > n or not n > ,
-!a.ayaz, line 1: Here stands a const or a measure, not ','.\n\n   gate.age() > n or not n > ,\n                             ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ','.\n\n   gate.age() > n or not n > ,\n                             ^
 =command
 |is_open() xor 0 < 0
 .(xor is_open() (0 < 0))
@@ -4032,7 +4032,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   two < two xor not left() < short\n                 ^
 =event
 |not age() <> xor not 0 <> age()
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   not age() <> xor not 0 <> age()\n                ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   not age() <> xor not 0 <> age()\n                ^
 =script
 |gate.knocked
 .gate.knocked
@@ -4044,7 +4044,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'and'.\n\n   gate.age() < n xor and n > 2 xor n > 2)\n                      ^
 =command
 |0 <= two or x < short
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'x'.\n\n   0 <= two or x < short\n               ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'x'.\n\n   0 <= two or x < short\n               ^
 =event
 |shut() flawed and not left() < short and left() < short and (age() < 0 and 0 <> age())
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   shut() flawed and not left() < short and left() < short and (age() < 0 and 0 <> age())\n                     ^
@@ -4098,7 +4098,7 @@
 !a.ayaz, line 1: 'failed' stands here twice.\n\n   Night failed or failed or flawless or not gate.left() > short or gate.knocked\n                   ^
 =query
 |0 = 2.5 xor 2.5 >=
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   0 = 2.5 xor 2.5 >=\n                     ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   0 = 2.5 xor 2.5 >=\n                     ^
 =numbers
 |gate.is_open() or not (n > 2 xor n > 2) or (gate.is_open() xor gate.is_open())
 .(or gate.is_open() (not (xor (n > 2) (n > 2))) (xor gate.is_open() gate.is_open()))
@@ -4128,7 +4128,7 @@
 .(or (gate.left() > short) gate.is_near(door))
 =query
 |not two < and x.is_lit()
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   not two < and x.is_lit()\n             ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   not two < and x.is_lit()\n             ^
 =numbers
 |two >= gate.age() xor n > 2
 .(xor (two >= gate.age()) (n > 2))
@@ -4188,7 +4188,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'within'.\n\n   within\n   ^
 =query
 |all_dark or x.is_lit() or x..is_lit()
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   all_dark or x.is_lit() or x..is_lit()\n                               ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   all_dark or x.is_lit() or x..is_lit()\n                               ^
 =numbers
 |gate.is_open() or not (gate.is_open() or not gate.age() > n or gate.is_open()) or (3 >= open() short and two >= gate.age())
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   gate.is_open() or not (gate.is_open() or not gate.age() > n or gate.is_open()) or (3 >= open() short and two >= gate.age())\n                                            ^
@@ -4197,7 +4197,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'not'.\n\n   age() >= age() or age() > two or left() not < short\n                                           ^
 =event
 |(is_open() or gate.age() < short or flawed <= two)
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   (is_open() or gate.age() < short or flawed <= two)\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   (is_open() or gate.age() < short or flawed <= two)\n                 ^
 =script
 |all_dark
 .all_dark
@@ -4209,7 +4209,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'if'.\n\n   if gate.is_open() and gate.age() < n and gate.is_open()) and not n > and gate.is_open()\n   ^
 =command
 |age() = xor is_open)
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   age() = xor is_open)\n           ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   age() = xor is_open)\n           ^
 =event
 |flawed and left() < short xor left() < short
 !a.ayaz, line 1: How a script went is no question. Write 'on flawed', in 'finally' or under 'await'.\n\n   flawed and left() < short xor left() < short\n   ^
@@ -4236,7 +4236,7 @@
 .all_dark
 =numbers
 |n > = or not two = 3
-!a.ayaz, line 1: Here stands a const or a measure, not '='.\n\n   n > = or not two = 3\n       ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '='.\n\n   n > = or not two = 3\n       ^
 =command
 |or is_open()
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'or'.\n\n   or is_open()\n   ^
@@ -4281,7 +4281,7 @@
 .(xor (not (and (two = two) all_dark (not x.is_near(gate)))) x.is_near(gate))
 =numbers
 |gate.age() > flawless
-!a.ayaz, line 1: 'flawless' is a keyword; here stands a const or a measure.\n\n   gate.age() > flawless\n                ^
+!a.ayaz, line 1: 'flawless' is a keyword; here stands a constant (const) or a measure.\n\n   gate.age() > flawless\n                ^
 =command
 |left() < short xor not left() lamp short
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'lamp'.\n\n   left() < short xor not left() lamp short\n                                 ^
@@ -4353,7 +4353,7 @@
 .(xor gate.knocked (not all_dark))
 =query
 |not gate.age() <= script 7 and all_dark
-!a.ayaz, line 1: 'script' is a keyword; here stands a const or a measure.\n\n   not gate.age() <= script 7 and all_dark\n                     ^
+!a.ayaz, line 1: 'script' is a keyword; here stands a constant (const) or a measure.\n\n   not gate.age() <= script 7 and all_dark\n                     ^
 =numbers
 |gate.is_open()
 .gate.is_open()
@@ -4422,7 +4422,7 @@
 .(xor (left() = short) (left() < short))
 =event
 |not (left() < if xor age() < 0)
-!a.ayaz, line 1: 'if' is a keyword; here stands a const or a measure.\n\n   not (left() < if xor age() < 0)\n                 ^
+!a.ayaz, line 1: 'if' is a keyword; here stands a constant (const) or a measure.\n\n   not (left() < if xor age() < 0)\n                 ^
 =script
 |gate.knocked or not four >= four or gate.steps_to(door, lamp) <= 0
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   gate.knocked or not four >= four or gate.steps_to(door, lamp) <= 0\n                   ^
@@ -4476,7 +4476,7 @@
 !a.ayaz, line 1: Behind a script stands how it went: flawless, flawed or failed, not 'or'.\n\n   Rest or two\n        ^
 =numbers
 |not two < or gate.is_open()
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   not two < or gate.is_open()\n             ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   not two < or gate.is_open()\n             ^
 =command
 |not > two
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '>'.\n\n   not > two\n       ^
@@ -4494,7 +4494,7 @@
 .(xor (n <= 3) (n > 2))
 =command
 |left() < and 0 <> two and is_open()
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   left() < and 0 <> two and is_open()\n            ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   left() < and 0 <> two and is_open()\n            ^
 =event
 |is_open() xor is_open()
 .(xor is_open() is_open())
@@ -4536,7 +4536,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '<>'.\n\n   (x.is_near(gate) or <> gate.age() or ( all_dark) xor not (gate.is_open() xor x.is_lit())\n                       ^
 =numbers
 |n > 2 or n > or n > 2
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   n > 2 or n > or n > 2\n                ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   n > 2 or n > or n > 2\n                ^
 =command
 |not is_open)
 !a.ayaz, line 1: Parentheses belong to it: is_open().\n\n   not is_open)\n       ^
@@ -4548,7 +4548,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not the end of the line.\n\n   Rest failed or\n                 ^
 =query
 |not gate..is_open() xor
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not gate..is_open() xor\n            ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not gate..is_open() xor\n            ^
 =numbers
 |n > two xor 3 >= gate.age()
 .(xor (n > two) (3 >= gate.age()))
@@ -4629,7 +4629,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not gate.is_open() or not n > 2\n                         ^
 =command
 |two <= 0 and (0 > age() xor door not left() < short) and two <= age()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'door'.\n\n   two <= 0 and (0 > age() xor door not left() < short) and two <= age()\n                               ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'door'.\n\n   two <= 0 and (0 > age() xor door not left() < short) and two <= age()\n                               ^
 =event
 |is_open() xor not age() > 0
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   is_open() xor not age() > 0\n                 ^
@@ -4644,7 +4644,7 @@
 .(and (3 < n) gate.is_open() (not gate.is_open()))
 =command
 |left() < short and not lamp two = two
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'lamp'.\n\n   left() < short and not lamp two = two\n                          ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'lamp'.\n\n   left() < short and not lamp two = two\n                          ^
 =event
 |is_open() xor (two >= age() xor is_open())
 .(xor is_open() (xor (two >= age()) is_open()))
@@ -4698,7 +4698,7 @@
 !a.ayaz, line 1: 'flawed' stands here twice.\n\n   not (Rest flawless or flawed or flawed and not gate.left() > short)\n                                   ^
 =query
 |gate.age() <> <= flawless and not x.is_lit()
-!a.ayaz, line 1: Here stands a const or a measure, not '<='.\n\n   gate.age() <> <= flawless and not x.is_lit()\n                 ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<='.\n\n   gate.age() <> <= flawless and not x.is_lit()\n                 ^
 =numbers
 |(gate.age() >= two xor n >= n) and >= two and four not 3 < gate.age())
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '>='.\n\n   (gate.age() >= two xor n >= n) and >= two and four not 3 < gate.age())\n                                      ^
@@ -4716,13 +4716,13 @@
 .(7 = four)
 =numbers
 |n < = gate age()
-!a.ayaz, line 1: Here stands a const or a measure, not '='.\n\n   n < = gate age()\n       ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '='.\n\n   n < = gate age()\n       ^
 =command
 |not (is_open() or not is_open()) or not is_open() or is_open()
 .(or (not (or is_open() (not is_open()))) (not is_open()) is_open())
 =event
 |is_open() or age() <> - or not (is_open() and left() < short and is_open())
-!a.ayaz, line 1: Here stands a const or a measure, not '-'.\n\n   is_open() or age() <> - or not (is_open() and left() < short and is_open())\n                         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '-'.\n\n   is_open() or age() <> - or not (is_open() and left() < short and is_open())\n                         ^
 =script
 |not 0 > gate.steps_to(door, flawed
 !a.ayaz, line 1: 'flawed' is a keyword; here stands a name.\n\n   not 0 > gate.steps_to(door, flawed\n                               ^
@@ -4731,7 +4731,7 @@
 .gate.is_open()
 =numbers
 |gate.is_open() xor two <>
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   gate.is_open() xor two <>\n                            ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   gate.is_open() xor two <>\n                            ^
 =command
 |is_open() and (not two > two and is_open() and not two > 0) and not (not is_open() or is_open() or is_open())
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   is_open() and (not two > two and is_open() and not two > 0) and not (not is_open() or is_open() or is_open())\n                  ^
@@ -4905,7 +4905,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not left() < short or age() = age() or (is_open() and is_open() and not left() , < short)\n   ^
 =script
 |door.opened xor not gate.age() < Night two
-!a.ayaz, line 1: 'Night' is not a const or a measure.\n\n   door.opened xor not gate.age() < Night two\n                                    ^
+!a.ayaz, line 1: 'Night' is not a constant (const) or a measure.\n\n   door.opened xor not gate.age() < Night two\n                                    ^
 =query
 |x.is_lit()
 .x.is_lit()
@@ -4971,7 +4971,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'is_open'.\n\n   is_open gateis_open(()\n   ^
 =numbers
 |gate.is_open() and not (n = and not n > 2)
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   gate.is_open() and not (n = and not n > 2)\n                               ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   gate.is_open() and not (n = and not n > 2)\n                               ^
 =command
 |is_open() xor not (not Rest is_open() and is_open())
 !a.ayaz, line 1: Behind a script stands how it went: flawless, flawed or failed, not 'is_open'.\n\n   is_open() xor not (not Rest is_open() and is_open())\n                               ^
@@ -5025,16 +5025,16 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   is_open() xor not left() < short\n                 ^
 =script
 |gate..steps_to(door, lamp) <> gate.age() or not gate.age() < 0 or not gate.knocked
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate..steps_to(door, lamp) <> gate.age() or not gate.age() < 0 or not gate.knocked\n        ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate..steps_to(door, lamp) <> gate.age() or not gate.age() < 0 or not gate.knocked\n        ^
 =query
 |gate.age() = 0 and (gate.is_open() and all_dark and gate.is_open()) and gate.is_open()
 .(and (gate.age() = 0) (and gate.is_open() all_dark gate.is_open()) gate.is_open())
 =numbers
 |not gate....is_open)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not gate....is_open)\n            ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not gate....is_open)\n            ^
 =command
 |not left() < or not left() < short or (two > age() or / 0 = 0 or left() < short)
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   not left() < or not left() < short or (two > age() or / 0 = 0 or left() < short)\n                ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   not left() < or not left() < short or (two > age() or / 0 = 0 or left() < short)\n                ^
 =event
 |open() failed or flawed and is_open() and is_open()
 .open Failed Flawed and (and is_open() is_open())
@@ -5136,7 +5136,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   x.is_near(gate) xor not 0 < 0\n                       ^
 =numbers
 |gate..is_open() and not gate.is_open()
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate..is_open() and not gate.is_open()\n        ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate..is_open() and not gate.is_open()\n        ^
 =command
 |left() < short xor is_open()
 .(xor (left() < short) is_open())
@@ -5241,7 +5241,7 @@
 .(xor (two < 7) x.is_lit())
 =numbers
 |not (3 < 3 or gate.is_open() or n >
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   not (3 < 3 or gate.is_open() or n >\n                                      ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   not (3 < 3 or gate.is_open() or n >\n                                      ^
 =command
 |is_open not (not left() < short and age() = age()) or is_open()
 !a.ayaz, line 1: Parentheses belong to it: is_open().\n\n   is_open not (not left() < short and age() = age()) or is_open()\n   ^
@@ -5331,7 +5331,7 @@
 .(xor (not (or all_dark gate.is_open())) (not x.is_near(gate)))
 =numbers
 |n > 2 xor gate.age() > door < 3
-!a.ayaz, line 1: 'door' is not a const or a measure.\n\n   n > 2 xor gate.age() > door < 3\n                          ^
+!a.ayaz, line 1: 'door' is not a constant (const) or a measure.\n\n   n > 2 xor gate.age() > door < 3\n                          ^
 =command
 |left() short is_open()
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'short'.\n\n   left() short is_open()\n          ^
@@ -5394,7 +5394,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not n < 3 xor gate.is_open()\n   ^
 =command
 |not (is_open() or two = 0 or left() < then short) xor left() < short
-!a.ayaz, line 1: 'then' is a keyword; here stands a const or a measure.\n\n   not (is_open() or two = 0 or left() < then short) xor left() < short\n                                         ^
+!a.ayaz, line 1: 'then' is a keyword; here stands a constant (const) or a measure.\n\n   not (is_open() or two = 0 or left() < then short) xor left() < short\n                                         ^
 =event
 |not (left() < short xor two >= age()) and two = two
 .(and (not (xor (left() < short) (two >= age()))) (two = two))
@@ -5466,7 +5466,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'and'.\n\n   (x.level() <= gate.age() xor and two = 2.5)\n                                ^
 =numbers
 |gate.age() <> xor gate..is_open) or gate.is_open())
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   gate.age() <> xor gate..is_open) or gate.is_open())\n                 ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   gate.age() <> xor gate..is_open) or gate.is_open())\n                 ^
 =command
 |is_open() or is_open()
 .(or is_open() is_open())
@@ -5475,7 +5475,7 @@
 !a.ayaz, line 1: 'and' and 'or' stand here together. Which one goes first? Say it with parentheses.\n\n   open() flawless and is_open() or not two <= two\n                                 ^
 =script
 |(gate.knocked or gate.age() <= xor four <> two
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   (gate.knocked or gate.age() <= xor four <> two\n                                  ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   (gate.knocked or gate.age() <= xor four <> two\n                                  ^
 =query
 |flawless x.is_lit() xor x.is_lit()
 !a.ayaz, line 1: How a script went is no question. Write 'on flawless', in 'finally' or under 'await'.\n\n   flawless x.is_lit() xor x.is_lit()\n   ^
@@ -5487,7 +5487,7 @@
 .(or is_open() (age() >= age()) (left() < short))
 =event
 |not is_open() and -1 <> age()
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   not is_open() and -1 <> age()\n                     ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   not is_open() and -1 <> age()\n                     ^
 =script
 |0 < two
 .(0 < two)
@@ -5517,7 +5517,7 @@
 .(xor (left() < short) is_open())
 =event
 |open() flawless and not left() <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   open() flawless and not left() <\n                                   ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   open() flawless and not left() <\n                                   ^
 =script
 |not (door.opened all_dark or Night flawless or flawless or flawless)
 !a.ayaz, line 1: Nothing is joined in these parentheses, so there is no need for them.\n\n   not (door.opened all_dark or Night flawless or flawless or flawless)\n       ^
@@ -5619,10 +5619,10 @@
 .gate.is_open()
 =command
 |left() < lamp
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'lamp'.\n\n   left() < lamp\n            ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'lamp'.\n\n   left() < lamp\n            ^
 =event
 |age() = and two or not four left() < short
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   age() = and two or not four left() < short\n           ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   age() = and two or not four left() < short\n           ^
 =script
 |four = two and (gate.is_near(door) xor two < gate.age()) and gate.age() >= four
 .(and (four = two) (xor gate.is_near(door) (two < gate.age())) (gate.age() >= four))
@@ -5760,7 +5760,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'within'.\n\n   not within left() < short and is_open() and 0 >= 0\n       ^
 =script
 |2.second <> gate.age() xor gate.steps_to(door, lamp) >= or 0
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   2.second <> gate.age() xor gate.steps_to(door, lamp) >= or 0\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   2.second <> gate.age() xor gate.steps_to(door, lamp) >= or 0\n   ^
 =query
 |not x.is_lit() and two <> x.level() and four <> x.level()
 .(and (not x.is_lit()) (two <> x.level()) (four <> x.level()))
@@ -5850,7 +5850,7 @@
 !a.ayaz, line 1: 'and' and 'xor' stand here together. Which one goes first? Say it with parentheses.\n\n   open() failed or flawed and left() < short xor left() , short\n                                              ^
 =script
 |all_dark or (all_dark or gate.age() < or gate knocked)
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   all_dark or (all_dark or gate.age() < or gate knocked)\n                                         ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   all_dark or (all_dark or gate.age() < or gate knocked)\n                                         ^
 =query
 |or x.is_lit()
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'or'.\n\n   or x.is_lit()\n   ^
@@ -5952,7 +5952,7 @@
 .(and (0 >= two) (not (xor is_open() (left() < short))))
 =event
 |age() > age() xor left() = < short
-!a.ayaz, line 1: Here stands a const or a measure, not '<'.\n\n   age() > age() xor left() = < short\n                              ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<'.\n\n   age() > age() xor left() = < short\n                              ^
 =script
 |Rest failed is_open or flawed
 !a.ayaz, line 1: The line ends here; 'is_open' is too much.\n\n   Rest failed is_open or flawed\n               ^
@@ -5967,7 +5967,7 @@
 !a.ayaz, line 1: How a script went is no question. Write 'on failed', in 'finally' or under 'await'.\n\n   failed is_open() xor (is_open() and not is_open() and is_open())\n   ^
 =event
 |gate open() flawed
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   gate open() flawed\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   gate open() flawed\n   ^
 =script
 |0 >= is_open four or not gate.left() > short) xor gate.is_near(door)
 !a.ayaz, line 1: I do not know 'is_open'.\n\n   0 >= is_open four or not gate.left() > short) xor gate.is_near(door)\n        ^
@@ -5985,7 +5985,7 @@
 !a.ayaz, line 1: The line ends here; 'age' is too much.\n\n   is_open() age() <> age()\n             ^
 =script
 |(gate.is_open() xor 0 = flawed or -1 flawed
-!a.ayaz, line 1: 'flawed' is a keyword; here stands a const or a measure.\n\n   (gate.is_open() xor 0 = flawed or -1 flawed\n                           ^
+!a.ayaz, line 1: 'flawed' is a keyword; here stands a constant (const) or a measure.\n\n   (gate.is_open() xor 0 = flawed or -1 flawed\n                           ^
 =query
 |gate.is_open() or 0 < 7 or 0 >= four
 .(or gate.is_open() (0 < 7) (0 >= four))
@@ -6012,7 +6012,7 @@
 .(and is_open() is_open() (left() < short))
 =event
 |left() < then
-!a.ayaz, line 1: 'then' is a keyword; here stands a const or a measure.\n\n   left() < then\n            ^
+!a.ayaz, line 1: 'then' is a keyword; here stands a constant (const) or a measure.\n\n   left() < then\n            ^
 =script
 |not gate.is_near(door) or four < four or gate.is_near(door)
 .(or (not gate.is_near(door)) (four < four) gate.is_near(door))
@@ -6171,10 +6171,10 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'xor'.\n\n   xor x.is_near(gate)\n   ^
 =numbers
 |n > flawless gate.age() <> gate.age()
-!a.ayaz, line 1: 'flawless' is a keyword; here stands a const or a measure.\n\n   n > flawless gate.age() <> gate.age()\n       ^
+!a.ayaz, line 1: 'flawless' is a keyword; here stands a constant (const) or a measure.\n\n   n > flawless gate.age() <> gate.age()\n       ^
 =command
 |0 >= = two
-!a.ayaz, line 1: Here stands a const or a measure, not '='.\n\n   0 >= = two\n        ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '='.\n\n   0 >= = two\n        ^
 =event
 |is_open() or is_open() or ((is_open(() xor is_open())
 !a.ayaz, line 1: No parentheses inside parentheses. Say it in two scripts, or give a part a name with 'measure'.\n\n   is_open() or is_open() or ((is_open(() xor is_open())\n                              ^
@@ -6234,7 +6234,7 @@
 .(and (not (xor (two <= 3) gate.is_open())) gate.is_open() gate.is_open())
 =command
 |not left() < 5 short
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   not left() < 5 short\n                ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   not left() < 5 short\n                ^
 =event
 |open() failed or flawed
 .open Failed Flawed
@@ -6246,7 +6246,7 @@
 .(xor x.is_lit() all_dark)
 =numbers
 |(3 >= gate age() and n >= open() 3 and gate.age() > n) xor not n = 3
-!a.ayaz, line 1: 'gate' is not a const or a measure.\n\n   (3 >= gate age() and n >= open() 3 and gate.age() > n) xor not n = 3\n         ^
+!a.ayaz, line 1: 'gate' is not a constant (const) or a measure.\n\n   (3 >= gate age() and n >= open() 3 and gate.age() > n) xor not n = 3\n         ^
 =command
 |age() > age() and age() <= age(() and not left() < short
 !a.ayaz, line 1: Here stands a name, not '('.\n\n   age() > age() and age() <= age(() and not left() < short\n                                  ^
@@ -6408,10 +6408,10 @@
 !a.ayaz, line 1: Nothing is joined in these parentheses, so there is no need for them.\n\n   not (gate.is_open() 5 and not gate.is_near(door)) or gate.is_open() or (door.opened xor gate.is_open())\n       ^
 =query
 |gate.is_open() xor not (gate.is_open() or 0 = <> or not x.is_near(gate))
-!a.ayaz, line 1: Here stands a const or a measure, not '<>'.\n\n   gate.is_open() xor not (gate.is_open() or 0 = <> or not x.is_near(gate))\n                                                 ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<>'.\n\n   gate.is_open() xor not (gate.is_open() or 0 = <> or not x.is_near(gate))\n                                                 ^
 =numbers
 |gate.is_open() and gate.age() <> gate.age() and not (gate.is_open() xor gate..age(() > gate.age())
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate.is_open() and gate.age() <> gate.age() and not (gate.is_open() xor gate..age(() > gate.age())\n                                                                                ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate.is_open() and gate.age() <> gate.age() and not (gate.is_open() xor gate..age(() > gate.age())\n                                                                                ^
 =command
 |0 < age() and left() < short
 .(and (0 < age()) (left() < short))
@@ -6420,7 +6420,7 @@
 !a.ayaz, line 1: 'and' and 'or' stand here together. Which one goes first? Say it with parentheses.\n\n   shut() flawless and age() >= 0 or age() > age() or left() < short\n                                  ^
 =script
 |0 = two xor four = gate age)
-!a.ayaz, line 1: 'gate' is not a const or a measure.\n\n   0 = two xor four = gate age)\n                      ^
+!a.ayaz, line 1: 'gate' is not a constant (const) or a measure.\n\n   0 = two xor four = gate age)\n                      ^
 =query
 |(x.is_lit() xor 2.5 > four) xor ((not x.level() >= 0 and 7 > gate.age() and (). x.is_lit())
 !a.ayaz, line 1: No parentheses inside parentheses. Say it in two scripts, or give a part a name with 'measure'.\n\n   (x.is_lit() xor 2.5 > four) xor ((not x.level() >= 0 and 7 > gate.age() and (). x.is_lit())\n                                    ^
@@ -6708,7 +6708,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not 0 >= gate.age() or (door.opened and not gate.is_open()) or (not all_dark xor Night flawless)\n   ^
 =query
 |x..is_lit) and / (x.is_lit() and x.is_lit()) and all_dark
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   x..is_lit) and / (x.is_lit() and x.is_lit()) and all_dark\n     ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   x..is_lit) and / (x.is_lit() and x.is_lit()) and all_dark\n     ^
 =numbers
 |(gate.is_open() xor not gate is_open())
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'gate'.\n\n   (gate.is_open() xor not gate is_open())\n                           ^
@@ -6750,7 +6750,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '>'.\n\n   > two xor 0 <= two\n   ^
 =script
 |gate.left() > ( short or not gate.knocked or not gate.knocked
-!a.ayaz, line 1: Here stands a const or a measure, not '('.\n\n   gate.left() > ( short or not gate.knocked or not gate.knocked\n                 ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '('.\n\n   gate.left() > ( short or not gate.knocked or not gate.knocked\n                 ^
 =query
 |all_dark xor not (not gate.is_open() and not x.is_near(gate) and two <> 7)
 .(xor all_dark (not (and (not gate.is_open()) (not x.is_near(gate)) (two <> 7))))
@@ -6909,7 +6909,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'gate'.\n\n   gate is_open()\n   ^
 =command
 |0 > 2.second or (is_open() and not failed is_open() and not is_open()) or left() < short
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   0 > 2.second or (is_open() and not failed is_open() and not is_open()) or left() < short\n       ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   0 > 2.second or (is_open() and not failed is_open() and not is_open()) or left() < short\n       ^
 =event
 |shut() failed or flawed and is_open() xor is_open()
 !a.ayaz, line 1: 'and' and 'xor' stand here together. Which one goes first? Say it with parentheses.\n\n   shut() failed or flawed and is_open() xor is_open()\n                                         ^
@@ -6957,7 +6957,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not the end of the line.\n\n   not (is_open() or two <> age() or left() < short) xor\n                                                        ^
 =event
 |(0 < 0 or is_open()) or left() <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   (0 < 0 or is_open()) or left() <\n                                   ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   (0 < 0 or is_open()) or left() <\n                                   ^
 =script
 |not gate.left() > short and * gate.age() > gate.steps_to(door, lamp)
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not gate.left() > short and * gate.age() > gate.steps_to(door, lamp)\n   ^
@@ -7014,7 +7014,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'lamp'.\n\n   lamp not gate.age() > gate.age() xor not n = gate.age()\n   ^
 =command
 |left() <
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   left() <\n           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   left() <\n           ^
 =event
 |not two = 0 or left() < short) xor age() >= 0
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not two = 0 or left() < short) xor age() >= 0\n   ^
@@ -7029,7 +7029,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not 3 < n xor n >= two\n   ^
 =command
 |gate.knocked is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   gate.knocked is_open()\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   gate.knocked is_open()\n   ^
 =event
 |shut() flawless
 .shut Flawless
@@ -7062,7 +7062,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   two <> 0 or age() = two or (is_open() or not left() < short)\n                                            ^
 =event
 |door flawless
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'door'.\n\n   door flawless\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'door'.\n\n   door flawless\n   ^
 =script
 |two < 0 gate.is_near(door)
 !a.ayaz, line 1: The line ends here; 'gate' is too much.\n\n   two < 0 gate.is_near(door)\n           ^
@@ -7146,7 +7146,7 @@
 .(xor (not x.is_near(gate)) (gate.age() < x.level()))
 =numbers
 |n > 2 or n > +
-!a.ayaz, line 1: Here stands a const or a measure, not '+'.\n\n   n > 2 or n > +\n                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '+'.\n\n   n > 2 or n > +\n                ^
 =command
 |(is_open() and is_open() and not is_open()) or < short or two < age()
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '<'.\n\n   (is_open() and is_open() and not is_open()) or < short or two < age()\n                                                  ^
@@ -7179,7 +7179,7 @@
 .(xor gate.is_open() (not (or (n > 2) (n > 2) (n > 2))))
 =command
 |two >= and two / 0
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   two >= and two / 0\n          ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   two >= and two / 0\n          ^
 =event
 |not left() < short xor not (0 >= age() xor is_open())
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not left() < short xor not (0 >= age() xor is_open())\n   ^
@@ -7254,7 +7254,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands '2'.\n\n   n 2..second n\n     ^
 =command
 |is_open() xor gate < short
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   is_open() xor gate < short\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   is_open() xor gate < short\n                 ^
 =event
 |open() = failed flawed
 !a.ayaz, line 1: Behind a command stands how it went: open() flawless, flawed or failed; not '='.\n\n   open() = failed flawed\n          ^
@@ -7287,7 +7287,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '>'.\n\n   > age()\n   ^
 =event
 |is_open() and age() >= and age() = two
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   is_open() and age() >= and age() = two\n                          ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   is_open() and age() >= and age() = two\n                          ^
 =script
 |gate.knocked failed xor not (gate.age() >= failed gate.steps_to(door, lamp) and door.opened and gate.is_near(door))
 !a.ayaz, line 1: The line ends here; 'failed' is too much.\n\n   gate.knocked failed xor not (gate.age() >= failed gate.steps_to(door, lamp) and door.opened and gate.is_near(door))\n                ^
@@ -7329,7 +7329,7 @@
 !a.ayaz, line 1: No text here; a text cannot be compared.\n\n   "a" n > 2 xor gate.is_open()\n   ^
 =command
 |two >= gate.is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   two >= gate.is_open()\n          ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   two >= gate.is_open()\n          ^
 =event
 |not (is_open() or left() < short or is_open()) or (left() < short or age() gate.is_open() 0)
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'gate'.\n\n   not (is_open() or left() < short or is_open()) or (left() < short or age() gate.is_open() 0)\n                                                                              ^
@@ -7341,7 +7341,7 @@
 !a.ayaz, line 1: 'x' is a Lamp, not a number; ask a question about it, such as x.sleeps().\n\n   x.is_lit() xor not x level) <= 0\n                      ^
 =numbers
 |not 3 >= Night 3 and (gate.is_open() or n two > 3) and (gate.is_open() and gate.age() <> two)
-!a.ayaz, line 1: 'Night' is not a const or a measure.\n\n   not 3 >= Night 3 and (gate.is_open() or n two > 3) and (gate.is_open() and gate.age() <> two)\n            ^
+!a.ayaz, line 1: 'Night' is not a constant (const) or a measure.\n\n   not 3 >= Night 3 and (gate.is_open() or n two > 3) and (gate.is_open() and gate.age() <> two)\n            ^
 =command
 |is_open() or two < short
 !a.ayaz, line 1: A number and a time cannot be compared: on the left stands a number, on the right a time.\n\n   is_open() or two < short\n                      ^
@@ -7395,7 +7395,7 @@
 !a.ayaz, line 1: Behind a command stands how it went: open() flawless, flawed or failed; not the end of the line.\n\n   open()\n         ^
 =script
 |not (all_dark or gate.is_near(door)) and not (Rest flawless or 5 or flawless or gate.left() > short or all_dark) and door.opened
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   not (all_dark or gate.is_near(door)) and not (Rest flawless or 5 or flawless or gate.left() > short or all_dark) and door.opened\n                                                                  ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   not (all_dark or gate.is_near(door)) and not (Rest flawless or 5 or flawless or gate.left() > short or all_dark) and door.opened\n                                                                  ^
 =query
 |2.5 = x.level() and (gate.age() <> 7 and x.is_lit() and 7 <= gate.age()) and (x.is_lit() or 0 = gate.age())
 .(and (2.5 = x.level()) (and (gate.age() <> 7) x.is_lit() (7 <= gate.age())) (or x.is_lit() (0 = gate.age())))
@@ -7404,7 +7404,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not n > 2 or not gate.is_open()\n   ^
 =command
 |(is_open() and 0 < 0 and left() < gate.is_open()
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   (is_open() and 0 < 0 and left() < gate.is_open()\n                                     ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   (is_open() and 0 < 0 and left() < gate.is_open()\n                                     ^
 =event
 |open() flawed
 .open Flawed
@@ -7422,7 +7422,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not ')'.\n\n   ) not is_open() and not left() < is_open short\n   ^
 =event
 |not two <= failed or = 0
-!a.ayaz, line 1: 'failed' is a keyword; here stands a const or a measure.\n\n   not two <= failed or = 0\n              ^
+!a.ayaz, line 1: 'failed' is a keyword; here stands a constant (const) or a measure.\n\n   not two <= failed or = 0\n              ^
 =script
 |gate.left() > short
 .(gate.left() > short)
@@ -7641,10 +7641,10 @@
 .(and all_dark all_dark)
 =numbers
 |gate..age() and 3
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   gate..age() and 3\n        ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   gate..age() and 3\n        ^
 =command
 |not (is_open() and 0 < age() and is_open()) xor four age() <= age() and not is_open() and not left() < short)
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'four'.\n\n   not (is_open() and 0 < age() and is_open()) xor four age() <= age() and not is_open() and not left() < short)\n                                                   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'four'.\n\n   not (is_open() and 0 < age() and is_open()) xor four age() <= age() and not is_open() and not left() < short)\n                                                   ^
 =event
 |(is_open() or left() < short) if door
 !a.ayaz, line 1: The line ends here; 'if' is too much.\n\n   (is_open() or left() < short) if door\n                                 ^
@@ -7704,7 +7704,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'four'.\n\n   gate.is_open() xor two four two\n                          ^
 =command
 |left() < short or left() < or then < short
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   left() < short or left() < or then < short\n                              ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   left() < short or left() < or then < short\n                              ^
 =event
 |open() flawless
 .open Flawless
@@ -7815,7 +7815,7 @@
 !a.ayaz, line 1: 'and' and 'or' stand here together. Which one goes first? Say it with parentheses.\n\n   open() flawed and left() < short or open() > 0 or not left() < short\n                                    ^
 =script
 |all_dark and 0 = lamp)
-!a.ayaz, line 1: 'lamp' is not a const or a measure.\n\n   all_dark and 0 = lamp)\n                    ^
+!a.ayaz, line 1: 'lamp' is not a constant (const) or a measure.\n\n   all_dark and 0 = lamp)\n                    ^
 =query
 |gate.age() < 5 7 xor x.is_lit()
 !a.ayaz, line 1: The line ends here; '7' is too much.\n\n   gate.age() < 5 7 xor x.is_lit()\n                  ^
@@ -7908,7 +7908,7 @@
 .all_dark
 =query
 |two <= xor gate.is_open()
-!a.ayaz, line 1: 'xor' is a keyword; here stands a const or a measure.\n\n   two <= xor gate.is_open()\n          ^
+!a.ayaz, line 1: 'xor' is a keyword; here stands a constant (const) or a measure.\n\n   two <= xor gate.is_open()\n          ^
 =numbers
 |3 < two and 3 >= gate.age() ) and n > 2
 !a.ayaz, line 1: The line ends here; ')' is too much.\n\n   3 < two and 3 >= gate.age() ) and n > 2\n                               ^
@@ -8016,7 +8016,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands '0'.\n\n   gate.is_open() xor 0 0 <> then 7\n                        ^
 =numbers
 |n = <> 3 and not gate.is_open()
-!a.ayaz, line 1: Here stands a const or a measure, not '<>'.\n\n   n = <> 3 and not gate.is_open()\n       ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<>'.\n\n   n = <> 3 and not gate.is_open()\n       ^
 =command
 |is_open() or 0 < 0
 .(or is_open() (0 < 0))
@@ -8070,7 +8070,7 @@
 !a.ayaz, line 1: Behind a command stands how it went: shut() flawless, flawed or failed; not 'if'.\n\n   shut() if flawed\n          ^
 =script
 |5 all_dark
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   5 all_dark\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   5 all_dark\n   ^
 =query
 |not x.is_near(gate) xor 0 > 0
 .(xor (not x.is_near(gate)) (0 > 0))
@@ -8124,13 +8124,13 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   gate.is_open() or not n < n or (two = two or 3 > n)\n                     ^
 =command
 |-1 not (age() < age() or left() < short) xor is_open()
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   -1 not (age() < age() or left() < short) xor is_open()\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   -1 not (age() < age() or left() < short) xor is_open()\n   ^
 =event
 |0 > age() and two age() and is_open()
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'age'.\n\n   0 > age() and two age() and is_open()\n                     ^
 =script
 |not (not gate.knocked or gate.knocked) and (door.opened and gate.left() > short) and gate..is_near((door)
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   not (not gate.knocked or gate.knocked) and (door.opened and gate.left() > short) and gate..is_near((door)\n                                                                                             ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   not (not gate.knocked or gate.knocked) and (door.opened and gate.left() > short) and gate..is_near((door)\n                                                                                             ^
 =query
 |gate.knocked gate.knocked gate.is_open()
 !a.ayaz, line 1: 'Door.knocked' is an event; a query asks a question.\n\n   gate.knocked gate.knocked gate.is_open()\n   ^
@@ -8181,7 +8181,7 @@
 .(or (two <= 0) x.is_near(gate) gate.is_open())
 =numbers
 |gate.is_open() xor 3 <>
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   gate.is_open() xor 3 <>\n                          ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   gate.is_open() xor 3 <>\n                          ^
 =command
 |left() < short xor left() < short
 .(xor (left() < short) (left() < short))
@@ -8238,7 +8238,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   (all_dark or not gate.steps_to(door, lamp) = two or door.opened)\n                ^
 =query
 |not x.is_lit() xor 7 <= )
-!a.ayaz, line 1: Here stands a const or a measure, not ')'.\n\n   not x.is_lit() xor 7 <= )\n                           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ')'.\n\n   not x.is_lit() xor 7 <= )\n                           ^
 =numbers
 |n >= gate.age() xor 3 = gate.age()
 .(xor (n >= gate.age()) (3 = gate.age()))
@@ -8268,7 +8268,7 @@
 .(xor (gate.steps_to(door, lamp) = four) (gate.age() < 0))
 =query
 |all_dark or gate.age() < <> two
-!a.ayaz, line 1: Here stands a const or a measure, not '<>'.\n\n   all_dark or gate.age() < <> two\n                            ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<>'.\n\n   all_dark or gate.age() < <> two\n                            ^
 =numbers
 |not n > 2 xor not n > 2
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not n > 2 xor not n > 2\n   ^
@@ -8277,13 +8277,13 @@
 .(xor (or (two <> two) is_open() is_open()) (not (or (left() < short) is_open())))
 =event
 |shut() flawed and two < , -1
-!a.ayaz, line 1: Here stands a const or a measure, not ','.\n\n   shut() flawed and two < , -1\n                           ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ','.\n\n   shut() flawed and two < , -1\n                           ^
 =script
 |gate.is_near(door) and (four >= 0 four < gate.age())
 !a.ayaz, line 1: Nothing is joined in these parentheses, so there is no need for them.\n\n   gate.is_near(door) and (four >= 0 four < gate.age())\n                          ^
 =query
 |not all_dark and gate.age() =
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   not all_dark and gate.age() =\n                                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   not all_dark and gate.age() =\n                                ^
 =numbers
 |not (n > 2 xor two >= gate.age()) xor n > 2
 .(xor (not (xor (n > 2) (two >= gate.age()))) (n > 2))
@@ -8334,7 +8334,7 @@
 .(gate.age() > 3)
 =command
 |2.second
-!a.ayaz, line 1: No bare number here. Give it a name with 'const'.\n\n   2.second\n   ^
+!a.ayaz, line 1: No bare number here. Give it a name with a constant (const).\n\n   2.second\n   ^
 =event
 |age() < 0 xor two >= age()
 .(xor (age() < 0) (two >= age()))
@@ -8430,13 +8430,13 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   not (left() < short xor not age() = two) and not (0 <= 0 or is_open()) and is_open()\n                           ^
 =script
 |gate.is_open() xor not (gate.left() > "a" xor gate.is_open())
-!a.ayaz, line 1: Here stands a const or a measure, not a text.\n\n   gate.is_open() xor not (gate.left() > "a" xor gate.is_open())\n                                         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not a text.\n\n   gate.is_open() xor not (gate.left() > "a" xor gate.is_open())\n                                         ^
 =query
 |x.is_lit() or gate.is_open() or 0 = 2.5
 .(or x.is_lit() gate.is_open() (0 = 2.5))
 =numbers
 |n > 2 xor not (gate.age() > <> gate.age() and gate.is_open() and n < two)
-!a.ayaz, line 1: Here stands a const or a measure, not '<>'.\n\n   n > 2 xor not (gate.age() > <> gate.age() and gate.is_open() and n < two)\n                               ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '<>'.\n\n   n > 2 xor not (gate.age() > <> gate.age() and gate.is_open() and n < two)\n                               ^
 =command
 |is_open()
 .is_open()
@@ -8451,7 +8451,7 @@
 .all_dark
 =numbers
 |n > and > 2
-!a.ayaz, line 1: 'and' is a keyword; here stands a const or a measure.\n\n   n > and > 2\n       ^
+!a.ayaz, line 1: 'and' is a keyword; here stands a constant (const) or a measure.\n\n   n > and > 2\n       ^
 =command
 |not "a" @ < short xor left() < short) and not age() <= age() and 0 > 0
 !a.ayaz, line 1: No text here; a text cannot be compared.\n\n   not "a" @ < short xor left() < short) and not age() <= age() and 0 > 0\n       ^
@@ -8466,7 +8466,7 @@
 .(and (not x.is_near(gate)) x.is_near(gate) x.is_near(gate))
 =numbers
 |n > >= 2 or n > (). 2
-!a.ayaz, line 1: Here stands a const or a measure, not '>='.\n\n   n > >= 2 or n > (). 2\n       ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '>='.\n\n   n > >= 2 or n > (). 2\n       ^
 =command
 |< short xor age() < two
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '<'.\n\n   < short xor age() < two\n   ^
@@ -8532,7 +8532,7 @@
 .(age() = 0)
 =event
 |is_open() xor four age() =
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'four'.\n\n   is_open() xor four age() =\n                 ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'four'.\n\n   is_open() xor four age() =\n                 ^
 =script
 |not (gate.knocked and door.opened) xor not * <> gate.age()
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '*'.\n\n   not (gate.knocked and door.opened) xor not * <> gate.age()\n                                              ^
@@ -8550,7 +8550,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'xor'.\n\n   xor two < age()\n   ^
 =script
 |gate.left() > short or gate.left() > failed short or door.opened
-!a.ayaz, line 1: 'failed' is a keyword; here stands a const or a measure.\n\n   gate.left() > short or gate.left() > failed short or door.opened\n                                        ^
+!a.ayaz, line 1: 'failed' is a keyword; here stands a constant (const) or a measure.\n\n   gate.left() > short or gate.left() > failed short or door.opened\n                                        ^
 =query
 |x is_near(gate) or 0 <= x level)
 !a.ayaz, line 1: 'x' is a Lamp, not a number; ask a question about it, such as x.sleeps().\n\n   x is_near(gate) or 0 <= x level)\n   ^
@@ -8574,7 +8574,7 @@
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   (gate.is_open() or not 3 < gate.age() or n > 2) and n > 2 and n > 2\n                      ^
 =command
 |left() < short or two <= 0 or not (0 < , xor is_open())
-!a.ayaz, line 1: Here stands a const or a measure, not ','.\n\n   left() < short or two <= 0 or not (0 < , xor is_open())\n                                          ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ','.\n\n   left() < short or two <= 0 or not (0 < , xor is_open())\n                                          ^
 =event
 |not age() and not is_open())
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'and'.\n\n   not age() and not is_open())\n             ^
@@ -8661,7 +8661,7 @@
 .(or (0 = four) all_dark)
 =numbers
 |gate.is_open() or not (n > 2 or n > or n > two) or gate.is_open()
-!a.ayaz, line 1: 'or' is a keyword; here stands a const or a measure.\n\n   gate.is_open() or not (n > 2 or n > or n > two) or gate.is_open()\n                                       ^
+!a.ayaz, line 1: 'or' is a keyword; here stands a constant (const) or a measure.\n\n   gate.is_open() or not (n > 2 or n > or n > two) or gate.is_open()\n                                       ^
 =command
 |is_open() xor (0 age() xor not left() < short)
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'age'.\n\n   is_open() xor (0 age() xor not left() < short)\n                    ^
@@ -8712,7 +8712,7 @@
 !a.ayaz, line 1: Compare it with = <> > < >= <=; here stands 'x'.\n\n   left() < short and not two x two and is_open()\n                              ^
 =event
 |gate +
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   gate +\n   ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   gate +\n   ^
 =script
 |not gate left(() > short
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'gate'.\n\n   not gate left(() > short\n       ^
@@ -8727,7 +8727,7 @@
 .(xor is_open() (not is_open()))
 =event
 |not (two > two and left() < short and left() < short) or not is_open() or gate.knocked 0 >= n 0
-!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'gate'.\n\n   not (two > two and left() < short and left() < short) or not is_open() or gate.knocked 0 >= n 0\n                                                                             ^
+!a.ayaz, line 1: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'gate'.\n\n   not (two > two and left() < short and left() < short) or not is_open() or gate.knocked 0 >= n 0\n                                                                             ^
 =script
 |gate.knocked xor (gateis_near(door) or gate.age() > two or not gate.age() > gate.age())
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not 'gateis_near'.\n\n   gate.knocked xor (gateis_near(door) or gate.age() > two or not gate.age() > gate.age())\n                     ^
@@ -8736,7 +8736,7 @@
 .x.is_near(gate)
 =numbers
 |n > 2 or n > - or
-!a.ayaz, line 1: Here stands a const or a measure, not '-'.\n\n   n > 2 or n > - or\n                ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '-'.\n\n   n > 2 or n > - or\n                ^
 =command
 |(not left() < short xor is_open()) and (not is_open() and is_open() and left() < short)
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   (not left() < short xor is_open()) and (not is_open() and is_open() and left() < short)\n    ^
@@ -8772,7 +8772,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not '+'.\n\n   + or is_open()\n   ^
 =event
 |two = @
-!a.ayaz, line 1: Here stands a const or a measure, not '@'.\n\n   two = @\n         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '@'.\n\n   two = @\n         ^
 =script
 |gate.is_near(door) and two < gate.steps_to(door, lamp)
 .(and gate.is_near(door) (two < gate.steps_to(door, lamp)))
@@ -8838,7 +8838,7 @@
 !a.ayaz, line 1: A condition stands here, such as first_guard.sleeps(), not ')'.\n\n   gate.left() > short xor (). gate.is_open()\n                            ^
 =query
 |0 =
-!a.ayaz, line 1: Here stands a const or a measure, not the end of the line.\n\n   0 =\n      ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not the end of the line.\n\n   0 =\n      ^
 =numbers
 |3 = n or n > 2 or gate.is_open()
 .(or (3 = n) (n > 2) gate.is_open())
@@ -8853,7 +8853,7 @@
 .(gate.age() = four)
 =query
 |x..is_lit(() xor all_dark
-!a.ayaz, line 1: Here stands the name of a function, not '.'.\n\n   x..is_lit(() xor all_dark\n     ^
+!a.ayaz, line 1: Here stands the name of a function (fun), not '.'.\n\n   x..is_lit(() xor all_dark\n     ^
 =numbers
 |(two = gate.age() xor not n > 2)
 !a.ayaz, line 1: Turn the sign round instead: <> for =, <= for >, >= for <.\n\n   (two = gate.age() xor not n > 2)\n                         ^
@@ -8874,7 +8874,7 @@
 .(and (n > 2) (n > 2))
 =command
 |two = , xor left() < short
-!a.ayaz, line 1: Here stands a const or a measure, not ','.\n\n   two = , xor left() < short\n         ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not ','.\n\n   two = , xor left() < short\n         ^
 =event
 |is_open() xor left() < short
 .(xor is_open() (left() < short))
@@ -8889,7 +8889,7 @@
 .gate.is_open()
 =command
 |is_open() xor not (not left() < * short and not is_open() and is_open())
-!a.ayaz, line 1: Here stands a const or a measure, not '*'.\n\n   is_open() xor not (not left() < * short and not is_open() and is_open())\n                                   ^
+!a.ayaz, line 1: Here stands a constant (const) or a measure, not '*'.\n\n   is_open() xor not (not left() < * short and not is_open() and is_open())\n                                   ^
 =event
 |shut() flawed
 .shut Flawed

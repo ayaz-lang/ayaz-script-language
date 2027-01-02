@@ -30,11 +30,11 @@ impl AyazCall {
         let owner = sentence.name(&ayaz_phrase!("a name written with '{word}'"; word))?;
         sentence.expect_sign(".")?;
         let mut owner = AyazReference { name: owner, output: None };
-        let mut name = sentence.name("the name of a function")?;
+        let mut name = sentence.name(ayaz_phrase!("the name of a [fun:function]"))?;
         // One more dot, so the first two belong together.
         if sentence.now().is_sign(".") && sentence.next().is_word() {
             sentence.accept_sign(".");
-            let function = sentence.name("the name of a function")?;
+            let function = sentence.name(ayaz_phrase!("the name of a [fun:function]"))?;
             owner.output = Some(std::mem::replace(&mut name, function));
         }
         let arguments =
@@ -45,8 +45,8 @@ impl AyazCall {
     /// Reads a line that tells somebody to do something, `door.open()`.
     pub fn read_order(sentence: &mut AyazSentence) -> Result<Self, AyazError> {
         if !sentence.now().is_word() || !sentence.next().is_sign(".") {
-            let message =
-                ayaz_message!(4018; "Here a function is called, such as first_guard.spawn().");
+            let message = ayaz_message!(4018; "Here a [fun:function] is called, such as \
+                first_guard.spawn().");
             return Err(sentence.error(message));
         }
         Self::read(sentence)
@@ -54,7 +54,7 @@ impl AyazCall {
 
     /// Reads `is_near(gate)`, as a type says it of itself.
     pub fn read_own(sentence: &mut AyazSentence) -> Result<Self, AyazError> {
-        let name = sentence.name("the name of a function")?;
+        let name = sentence.name(ayaz_phrase!("the name of a [fun:function]"))?;
         Ok(Self { owner: None, name, arguments: Some(Self::read_arguments(sentence)?) })
     }
 

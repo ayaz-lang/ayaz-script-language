@@ -216,7 +216,7 @@ end repeat
 ```
 
 ```
-error: No bare number here. Give it a name with 'const', and write: repeat push_count.turn
+error: No bare number here. Give it a name with a constant (const), and write: repeat push_count.turn
 ```
 
 ```ayaz

@@ -160,7 +160,7 @@ await LetThemIn front(way_in: door, how_long: 5)
 ```
 
 ```
-error: No bare number here. Give it a name with 'const', and write that name behind 'how_long:'.
+error: No bare number here. Give it a name with a constant (const), and write that name behind 'how_long:'.
 ```
 
 ```ayaz
@@ -168,7 +168,7 @@ await LetThemIn front(way_in: door, how_long: door.patience())
 ```
 
 ```
-error: No function here. Give it a name with 'measure'.
+error: No function (fun) here. Give it a name with 'measure'.
 ```
 
 ## What the script sees

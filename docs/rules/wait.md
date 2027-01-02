@@ -68,7 +68,7 @@ wait 5
 ```
 
 ```
-error: No bare number here. Give it a name with 'const'.
+error: No bare number here. Give it a name with a constant (const).
 ```
 
 ```ayaz

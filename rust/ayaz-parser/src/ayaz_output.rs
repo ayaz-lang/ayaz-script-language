@@ -19,7 +19,8 @@ impl AyazOutput {
         let (kind, name, token) = (&what.kind, &what.name, sentence.now());
         if token.kind == AyazTokenKind::End {
             return Err(sentence.error(ayaz_message!(3013; "Where '{name}' comes from stands \
-                behind it: {kind} {name} {from} and the name of a const, a measure or a thing.";
+                behind it: {kind} {name} {from} and the name of a [const:constant], a measure or \
+                a [def:thing].";
                 name, kind, from)));
         }
         if !sentence.accept_keyword(AyazKeyword::From) {
@@ -35,7 +36,7 @@ impl AyazOutput {
         if sentence.now().kind == AyazTokenKind::End {
             return Err(sentence
                 .error(ayaz_message!(3016; "Behind '{from}' stands the name of a \
-                const, a measure or a thing."; from)));
+                    [const:constant], a measure or a [def:thing]."; from)));
         }
         let origin = AyazReference::read_given(&mut sentence, from)?;
         sentence.close()?;

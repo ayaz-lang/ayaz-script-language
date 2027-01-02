@@ -44,7 +44,7 @@ guard.say("Welcome.")
 ```
 
 ```
-error: No text here. Give it a name with 'const Text'.
+error: No text here. Give it a name with a constant (const Text).
 ```
 
 ```ayaz
@@ -62,7 +62,7 @@ end if
 ```
 
 ```
-error: No bare number here. Give it a name with 'const'.
+error: No bare number here. Give it a name with a constant (const).
 ```
 
 ```ayaz
@@ -146,7 +146,7 @@ measure Number best from max(min(seats, tables), broken_seats)
 ```
 
 ```
-error: No function inside a function. Give it a name with 'measure'.
+error: No function (fun) inside a function. Give it a name with 'measure'.
 ```
 
 ### L12 No library

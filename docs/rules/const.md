@@ -81,7 +81,7 @@ end script
 ```
 
 ```
-error: No bare number here. Give it a name with 'const'.
+error: No bare number here. Give it a name with a constant (const).
 ```
 
 
@@ -169,7 +169,7 @@ const Time baking 1.hour 30.minute
 ```
 
 ```
-error: One time has one unit. Give each its own const, and add them: measure Time all_of_it from one + other
+error: One time has one unit. Give each its own constant (const), and add them: measure Time all_of_it from one + other
 ```
 
 ```ayaz

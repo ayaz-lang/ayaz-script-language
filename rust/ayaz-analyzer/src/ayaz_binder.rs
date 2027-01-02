@@ -1,6 +1,8 @@
 use crate::ayaz_script_scope::AyazScriptScope;
 use crate::{AyazBoundName, AyazDeclaration, AyazModel, AyazSymbolId, AyazValueType};
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazMessage, AyazVocabulary, ayaz_message};
+use ayaz_lexer::{
+    AyazBasic, AyazError, AyazKeyword, AyazMessage, AyazVocabulary, ayaz_message, ayaz_phrase,
+};
 use ayaz_parser::{AyazName, AyazReference};
 
 /// Finds out whom the names in a sentence mean, and whether what is said fits to them. The
@@ -76,7 +78,7 @@ impl<'a> AyazBinder<'a> {
         name: &AyazName,
         output: Option<&AyazName>,
     ) -> Result<(AyazBoundName, AyazBasic), AyazError> {
-        let what = "a const or a measure";
+        let what = ayaz_phrase!("a [const:constant] or a measure");
         if let Some((bound, kind)) = self.bind_local(name, output)? {
             return match (kind, output) {
                 (AyazValueType::Basic(basic), _) => Ok((bound, basic)),
@@ -123,8 +125,8 @@ impl<'a> AyazBinder<'a> {
         }
         if given.output.is_some() {
             let measure = self.word(AyazKeyword::Measure);
-            let why =
-                ayaz_message!(4065; "No function here. Give it a name with '{measure}'."; measure);
+            let why = ayaz_message!(4065; "No [fun:function] here. Give it a name with \
+                '{measure}'."; measure);
             return Err(self.no_output(name, why));
         }
         self.check_one(name)?;

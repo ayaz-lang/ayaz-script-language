@@ -23,7 +23,7 @@ pub fn says_it_better(said: &str, ours: &str) -> bool {
         "A type knows only itself.",
         "' has no '",
         "I do not know '",
-        "' is not a const or a measure.",
+        "' is not a constant (const) or a measure.",
         "' is not a script.",
         "' is not a name written with 'def'.",
         "Behind a script stands how it went:",

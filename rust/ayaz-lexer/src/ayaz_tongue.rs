@@ -41,31 +41,15 @@ impl AyazTongue {
         for line in list.lines() {
             let piece = line.strip_prefix('"').and_then(|own| own.strip_suffix('"'));
             if let Some((english, other)) = piece.and_then(|own| own.split_once("\" = \"")) {
-                own.pieces.insert(english, Self::with_words(other, words));
+                own.pieces.insert(english, AyazMessage::with_words(other, Some(words)));
             } else if let Some((code, text)) =
                 line.strip_prefix("AYAZ").and_then(|own| own.split_once(' '))
             {
-                let text = Self::with_words(text, words);
+                let text = AyazMessage::with_words(text, Some(words));
                 own.sentences.extend(code.parse().ok().map(|code: u16| (code, text)));
             }
         }
         own
-    }
-
-    /// `[const:sabit]` becomes `sabit (const)`. The list knows the word as the standard writes it,
-    /// and it is shown as it is written here.
-    fn with_words(text: &str, words: &AyazVocabulary) -> String {
-        let (mut all, mut rest) = (String::new(), text);
-        while let Some((before, (word, (name, behind)))) = rest.split_once('[').and_then(|own| {
-            let (word, after) = own.1.split_once(':')?;
-            Some((own.0, (word, after.split_once(']')?)))
-        }) {
-            let known = AyazVocabulary::STANDARD.iter().find(|(_, text)| *text == word);
-            let written = known.map_or(word, |(keyword, _)| words.spelling_of(*keyword));
-            all.push_str(&format!("{before}{name} ({written})"));
-            rest = behind;
-        }
-        all + rest
     }
 
     /// The sentence in this language, with all that stands in it.
@@ -74,10 +58,10 @@ impl AyazTongue {
             0 => self.pieces.get(message.english.as_str()),
             code => self.sentences.get(&code),
         };
-        let sentence = own.unwrap_or(&message.english);
+        let sentence = own.cloned().unwrap_or_else(|| message.in_english(None));
         let mut all = String::new();
         // Writing into a text never fails.
-        let _ = message.fill(sentence, &mut all, &|part| self.say(part));
+        let _ = message.fill(&sentence, &mut all, &|part| self.say(part));
         all
     }
 }

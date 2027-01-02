@@ -1,6 +1,10 @@
 # Every mistake that the engine finds, and its number. The sentences of another language stand in
 # another file beside this one, with the same numbers. What stands in { } is put in by the engine.
 #
+# Where a word of the language has another name among people, it stands as [const:constant], and is
+# read as "constant (const)". What stands in the parentheses comes from the Ayaz Standard Keyword
+# Schema. A `type` is called a type, so there it needs no parentheses.
+#
 # A number is for good: it never gets another meaning, also when nobody needs it any more. The
 # sentence may become better. The first digit says what one has to mend:
 #
@@ -54,11 +58,11 @@ AYAZ2002 '{solution}' cannot be a solution. It has small letters, and dots betwe
 AYAZ2003 '{bad}' cannot be a package. A folder is one word of small letters; for two words there are two folders.
 AYAZ2004 '{solution}' is a solution, and in it stand only modules. Put the file into a folder of its own.
 AYAZ2005 Only main.ayaz stands here. Every other file stands in a solution, a module and its folders, such as castle.server/town/Gate.ayaz.
-AYAZ2006 A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), and a '{constant}'; not {found}.
+AYAZ2006 A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), and a constant ({constant}); not {found}.
 AYAZ2007 An event has no parentheses. It takes nothing, it only says that it happened: {name}
 AYAZ2008 An event takes nothing, it only says that it happened: {name}. Let the one tell of it whom it is about, such as 'sand_gate.entered'.
 AYAZ2009 One may ask at any time. '{word}' stands behind a command, which can be given only then, or behind an event, which happens then.
-AYAZ2010 '{name}' only answers; only a function that does something tells of something on its way.
+AYAZ2010 '{name}' only answers; only a [fun:function] that does something tells of something on its way.
 AYAZ2011 In a '{function}' stands what it tells of while it goes, such as '{event} opened', not {found}.
 AYAZ2012 The one who does '{name}' tells of it, so it follows from nothing else. With '{when}' it stands beside the '{function}', not in it.
 AYAZ2013 One file belongs to one package.
@@ -67,11 +71,11 @@ AYAZ2015 main.ayaz is outside of all packages, so it names none.
 AYAZ2016 The file is empty; it starts with '{word} {address}'.
 AYAZ2017 A file starts with its package: {word} {address}.
 AYAZ2018 This file stands in the folder {folder}, so its package is {address}.
-AYAZ2019 Say what it is; only a function takes {any}.
+AYAZ2019 Say what it is; only a [fun:function] takes {any}.
 AYAZ2020 One thing in one line; many of them go only into a query.
-AYAZ2021 A function takes one thing at a time; many of them are only given back.
-AYAZ2022 A question is about things; only a function that does something takes {name}.
-AYAZ2023 A function gives back '{yes_or_no}', '{number}', '{time}', '{many}' and a type, or nothing.
+AYAZ2021 A [fun:function] takes one thing at a time; many of them are only given back.
+AYAZ2022 A question is about things; only a [fun:function] that does something takes {name}.
+AYAZ2023 A [fun:function] gives back '{yes_or_no}', '{number}', '{time}', '{many}' and a type, or nothing.
 AYAZ2024 '{name}' comes with the language.
 AYAZ2025 Only a type extends another; a trait stands alone.
 AYAZ2026 Under a type stands what it can do and what happens to it: '{function}', '{event}' or '{more}', not {found}.
@@ -89,10 +93,10 @@ AYAZ2037 A type knows only itself, and '{name}' wants to know about whom.
 AYAZ2038 Say who.
 AYAZ2039 '{name}' has no type.
 AYAZ2040 A type does nothing by itself. Say which {name}, such as first_{own}.{command}().
-AYAZ2041 '{name}' is a package. Say whose function it is, such as first_guard.spawn().
+AYAZ2041 '{name}' is a package. Say whose [fun:function] it is, such as first_guard.spawn().
 AYAZ2042 '{name}' is an event and over in a moment. Say what it follows from.
 AYAZ2043 Parentheses belong to it: {name}().
-AYAZ2044 A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), and a '{constant}'; not '{name}'.
+AYAZ2044 A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), and a constant ({constant}); not '{name}'.
 AYAZ2045 '{name}' is a name already. One name is one thing.
 AYAZ2046 '{name}' is not {what}.{near}
 AYAZ2047 I do not know '{name}'.{near}
@@ -129,13 +133,13 @@ AYAZ3006 What each of them is stands in its '{many}' already. Here stands only i
 AYAZ3007 Behind the name stands '{from}', and then whose they are: {each} {name} {from} forest.wolf(). Here stands {found}.
 AYAZ3008 '{each}' goes through things, and not through numbers. How often something is done says '{repeat}': {repeat} push_count.{turn}
 AYAZ3009 Behind '{name}' the line ends, or '{otherwise}' says what it is when nothing is given: {kind} {name} {otherwise} {value}
-AYAZ3010 Behind '{otherwise}' stands the name of a {constant}, a measure or a thing: what it is when nothing is given.
+AYAZ3010 Behind '{otherwise}' stands the name of a constant ({constant}), a measure or a [def:thing]: what it is when nothing is given.
 AYAZ3011 Behind this '{on}' stands what '{name}' tells of on its way, not {there}.
 AYAZ3012 Behind '{on}' stands {flawless}, {flawed} or {failed}, not {there}.
-AYAZ3013 Where '{name}' comes from stands behind it: {kind} {name} {from} and the name of a const, a measure or a thing.
+AYAZ3013 Where '{name}' comes from stands behind it: {kind} {name} {from} and the name of a [const:constant], a measure or a [def:thing].
 AYAZ3014 Between the name and its value stands '{from}': {kind} {name} {from} {rest}
 AYAZ3015 Behind '{name}' stands '{from}', and where it comes from.
-AYAZ3016 Behind '{from}' stands the name of a const, a measure or a thing.
+AYAZ3016 Behind '{from}' stands the name of a [const:constant], a measure or a [def:thing].
 AYAZ3017 A '{repeat}' alone goes on for ever, so it cannot be over in time. How long the script may take stands in '{ensure}'.
 AYAZ3018 Either how often, or until something is so; not both in one '{repeat}'.
 AYAZ3019 This '{repeat}' asks above already. The question stands above, and is asked before the first round, or below, and is asked after it; not in both places.
@@ -145,7 +149,7 @@ AYAZ3022 How long stands here twice.
 AYAZ3023 How often stands in front already. Behind '{within}' stands a time here.
 AYAZ3024 How many turns stands here twice.
 AYAZ3025 How often is said with its unit: {turns}.{turn}
-AYAZ3026 No bare number here. Give it a name with '{constant}', and write: {repeat} push_count.{turn}
+AYAZ3026 No bare number here. Give it a name with a constant ({constant}), and write: {repeat} push_count.{turn}
 AYAZ3027 A script that wakes up by itself has no '{name}'; nobody is there to give it.
 AYAZ3028 '{name}' needs a '{work}' here. {order}
 AYAZ3029 '{name}' stands one step to the right of '{script}'.
@@ -228,11 +232,11 @@ AYAZ4010 Only {min}, {max} and {rest} are written like this, not '{name}'.{near}
 AYAZ4011 '{name}' takes two: what there is, and by how many it is shared.
 AYAZ4012 '{name}' takes two or more.
 AYAZ4013 Give '{name}' a measure of its own.
-AYAZ4014 No function inside a function. Give it a name with '{measure}'.
-AYAZ4015 A name is not turned round. Take it away from a const that is zero.
+AYAZ4014 No [fun:function] inside a function. Give it a name with '{measure}'.
+AYAZ4015 A name is not turned round. Take it away from a [const:constant] that is zero.
 AYAZ4016 Too many parentheses inside each other. Give a part a name with '{measure}'.
 AYAZ4017 Give what you divide by a name with '{measure}', so that one can ask whether it is zero.
-AYAZ4018 Here a function is called, such as first_guard.spawn().
+AYAZ4018 Here a [fun:function] is called, such as first_guard.spawn().
 AYAZ4019 Many things stand here, such as many Wolf; one alone is a {one}.
 AYAZ4020 '{join}' and '{next}' stand here together. Which one goes first? Say it with parentheses: a {join} (b {next} c).
 AYAZ4021 '{xor}' stands between two: one of them, and not both. For more of them count with '{measure}', and compare it with one.
@@ -244,7 +248,7 @@ AYAZ4026 No parentheses inside parentheses. Say it in two scripts, or give a par
 AYAZ4027 Nothing is joined in these parentheses, so there is no need for them.
 AYAZ4028 No calculation here. Give it a name with '{measure}'.
 AYAZ4029 Compare it with = <> > < >= <=; here stands {found}.
-AYAZ4030 A const is a Number, a Time or a Text.
+AYAZ4030 A [const:constant] is a Number, a Time or a Text.
 AYAZ4031 Nothing stands in between: {word} {kind} {name} and then the value.
 AYAZ4032 A text in quotes stands here, not {found}.
 AYAZ4033 This text is empty.
@@ -252,7 +256,7 @@ AYAZ4034 A number stands here, not {found}.
 AYAZ4035 The number stands alone, and '{text}' stands where it is used: {constant} {number} {name} {written}, and then: {repeat} {name}.{text}
 AYAZ4036 {written}.{text} is a time: {constant} {time} {name} {written}.{text}
 AYAZ4037 A time is written with its unit, such as 5.{second}.
-AYAZ4038 One time has one unit. Give each its own {constant}, and add them: {measure} {time} all_of_it {from} one + other
+AYAZ4038 One time has one unit. Give each its own constant ({constant}), and add them: {measure} {time} all_of_it {from} one + other
 AYAZ4039 A time is not below zero.
 AYAZ4040 A turn is no time, it says how often: {constant} {number} {name} {written}, and where it is used: {repeat} {name}.{turn}
 AYAZ4041 A time says {units}.{near}
@@ -273,13 +277,13 @@ AYAZ4055 Without '{limit}' the order changes nothing. Say how many with '{limit}
 AYAZ4056 How many at most: a whole number from 1 on.
 AYAZ4057 A query ends with {ways}, not with '{name}'.{near}
 AYAZ4058 A query starts with '{select}'. A calculation stands in one line: {front} {from} a + b.
-AYAZ4059 No bare number here. Give it a name with '{constant}'.
-AYAZ4060 No text here. Give it a name with '{constant} {text}'.
-AYAZ4061 No bare {what} here. Give it a name with '{constant}', and write that name behind '{behind}'.
+AYAZ4059 No bare number here. Give it a name with a constant ({constant}).
+AYAZ4060 No text here. Give it a name with a constant ({constant} {text}).
+AYAZ4061 No bare {what} here. Give it a name with a constant ({constant}), and write that name behind '{behind}'.
 AYAZ4062 {why} Give it a name with '{measure}'.
 AYAZ4063 '{name}.{output}' is not {what}.
 AYAZ4064 '{name}' is not {what}.
-AYAZ4065 No function here. Give it a name with '{measure}'.
+AYAZ4065 No [fun:function] here. Give it a name with '{measure}'.
 AYAZ4066 '{name}' cannot be handed over.
 AYAZ4067 Parentheses belong to it, because it {does}: {call}(). Only an event has none.
 AYAZ4068 '{name}' is a number; compare it, such as {name} > 5.
@@ -311,7 +315,7 @@ AYAZ4093 A {kind} is not a number; only {count} and {exist} work here.
 AYAZ4094 '{name}' is a type and does not say which ones. Ask who has them, such as sand_gate.guard().
 AYAZ4095 The smaller one stands first. To count down, use '{order}' with '{descend}'.
 AYAZ4096 A query looks at {many} numbers at most.
-AYAZ4097 A step does not change; a number or a {constant} stands here.
+AYAZ4097 A step does not change; a number or a constant ({constant}) stands here.
 AYAZ4098 A step goes up; zero and less never come to the end.
 AYAZ4099 '{name}' is not a number.
 AYAZ4100 '{first}' reads itself, by way of {way}.

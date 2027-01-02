@@ -196,7 +196,7 @@ impl<'a> AyazQueryReader<'a> {
     /// The last line: `do count(x)`.
     fn read_do(&mut self, subject: &AyazName) -> Result<(AyazMath, AyazPlace), AyazError> {
         let mut line = self.expect(AyazKeyword::Do)?;
-        let name = line.name("the name of a function")?;
+        let name = line.name(ayaz_phrase!("the name of a [fun:function]"))?;
         let math = self.vocabulary.math_of(&name.text);
         let Some(what) = math.filter(|math| AyazMath::OF_MANY.contains(math)) else {
             let known = AyazMath::OF_MANY.map(|math| self.vocabulary.spelling_of(math));

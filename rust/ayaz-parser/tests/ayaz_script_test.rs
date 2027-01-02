@@ -19,7 +19,7 @@ const ABOUT_SENSE: [&str; 23] = [
     "' joins events with events",
     "' does not go with an event;",
     "No script with the name '",
-    "No function here.",
+    "No function (fun) here.",
     "Behind 'await' stands a command,",
     "' is not a type.",
     "' is a name already.",

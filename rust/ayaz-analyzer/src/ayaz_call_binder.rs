@@ -125,7 +125,7 @@ impl AyazBinder<'_> {
         }
         if self.look(&name.text).is_none() && self.is_package(&name.text) {
             return Err(name.place.error(ayaz_message!(2041; "'{name}' is a package. Say whose \
-                function it is, such as first_guard.spawn()."; name)));
+                [fun:function] it is, such as first_guard.spawn()."; name)));
         }
         Ok(())
     }

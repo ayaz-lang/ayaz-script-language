@@ -108,7 +108,8 @@ fn turkish_knows_every_piece_of_a_sentence() {
 #[test]
 fn a_word_of_the_language_is_one_of_the_standard() {
     let words = AyazVocabulary::standard();
-    for (at, line) in TURKISH.lines().enumerate().filter(|(_, line)| !line.starts_with('#')) {
+    let all = ENGLISH.lines().chain(TURKISH.lines()).enumerate();
+    for (at, line) in all.filter(|(_, line)| !line.starts_with('#')) {
         for part in line.split('[').skip(1) {
             let word = part.split_once(':').map(|own| own.0).unwrap_or_default();
             assert!(words.keyword_of(word).is_some(), "line {}: [{part}", at + 1);

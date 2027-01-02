@@ -33,8 +33,9 @@ impl AyazInput {
         }
         if sentence.now().kind == AyazTokenKind::End {
             return Err(sentence.error(
-                ayaz_message!(3010; "Behind '{otherwise}' stands the name \
-                of a {constant}, a measure or a thing: what it is when nothing is given.";
+                ayaz_message!(3010; "Behind '{otherwise}' stands the name of a constant \
+                    ({constant}), a measure or a [def:thing]: what it is when nothing is \
+                    given.";
                 otherwise, constant),
             ));
         }

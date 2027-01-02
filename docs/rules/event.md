@@ -180,7 +180,7 @@ def Bell bell
 ```
 
 ```
-error: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a 'const'; not 'bell'.
+error: A type knows only itself. Behind 'when' stand its own questions, such as is_open(), and a constant (const); not 'bell'.
 ```
 
 ## When a command may be given

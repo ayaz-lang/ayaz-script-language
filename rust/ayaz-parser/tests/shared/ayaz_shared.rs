@@ -10,7 +10,7 @@ pub const ABOUT_NAMES: [&str; 26] = [
     "' is a type; say which one.",
     "I do not know '",
     "' is not a script.",
-    "' is not a const or a measure.",
+    "' is not a constant (const) or a measure.",
     "' is not a name written with 'def'.",
     "' stands here twice.",
     "' has no '",
@@ -46,7 +46,7 @@ pub fn knows_more(said: &str) -> bool {
     said.contains("Compare it with = <>")
         || said.contains("What was given makes no difference here,")
         || said.contains("Nothing is joined in these parentheses,")
-        || said.contains("No function inside a function.")
+        || said.contains("No function (fun) inside a function.")
         || said.contains("Behind the question stands 'then',") && (is_sign || is_result)
         || said.contains("The line ends here;") && (is_sign || is_result)
         || said.contains("')' stands here, not '") && (is_sign || is_result)

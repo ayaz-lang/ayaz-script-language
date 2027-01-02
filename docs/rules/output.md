@@ -130,7 +130,7 @@ end script
 ```
 
 ```
-error: No bare number here. Give it a name with 'const', and write that name behind 'from'.
+error: No bare number here. Give it a name with a constant (const), and write that name behind 'from'.
 ```
 
 ```ayaz
@@ -158,7 +158,7 @@ end script
 ```
 
 ```
-error: No function here. Give it a name with 'measure'.
+error: No function (fun) here. Give it a name with 'measure'.
 ```
 
 ### output.4

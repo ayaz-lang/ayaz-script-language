@@ -3,7 +3,7 @@ use crate::ayaz_suggestion::AyazSuggestion;
 use crate::{AyazName, AyazValue};
 use ayaz_lexer::{
     AyazBasic, AyazError, AyazKeyword, AyazLine, AyazNumber, AyazTokenKind, AyazUnit,
-    AyazVocabulary, ayaz_message,
+    AyazVocabulary, ayaz_message, ayaz_phrase,
 };
 
 /// A value that never changes, with its name: `const Time short_rest 2.second`.
@@ -37,12 +37,11 @@ impl AyazConstant {
         sentence.check_small()?;
         let basic = sentence.basic();
         if !matches!(basic, Some(AyazBasic::Number | AyazBasic::Time | AyazBasic::Text)) {
-            return Err(
-                sentence.error(ayaz_message!(4030; "A const is a Number, a Time or a Text."))
-            );
+            return Err(sentence
+                .error(ayaz_message!(4030; "A [const:constant] is a Number, a Time or a Text.")));
         }
         sentence.step();
-        let name = sentence.small_name("the name of the const")?;
+        let name = sentence.small_name(ayaz_phrase!("the name of the [const:constant]"))?;
         Self::check_between(&sentence, line, &name)?;
         let value = match basic {
             Some(AyazBasic::Text) => {
@@ -147,8 +146,9 @@ impl AyazConstant {
                     .map(|keyword| words.spelling_of(keyword));
             let time = words.spelling_of(AyazBasic::Time);
             return Err(sentence.error(
-                ayaz_message!(4038; "One time has one unit. Give each its \
-                own {constant}, and add them: {measure} {time} all_of_it {from} one + other";
+                ayaz_message!(4038; "One time has one unit. Give each its own constant \
+                    ({constant}), and add them: {measure} {time} all_of_it {from} one + \
+                    other";
                 constant, measure, time, from),
             ));
         }

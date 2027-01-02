@@ -2,6 +2,7 @@ use crate::AyazName;
 use crate::ayaz_sentence::AyazSentence;
 use ayaz_lexer::{
     AyazBasic, AyazError, AyazKeyword, AyazMessage, AyazTokenKind, AyazUnit, ayaz_message,
+    ayaz_phrase,
 };
 use std::fmt::{Display, Formatter, Result as Written};
 
@@ -23,19 +24,19 @@ impl AyazReference {
         let constant = words.spelling_of(AyazKeyword::Constant);
         match sentence.now().kind {
             AyazTokenKind::Number(_) => {
-                let message = ayaz_message!(4059; "No bare number here. Give it a name with \
-                    '{constant}'."; constant);
+                let message = ayaz_message!(4059; "No bare number here. Give it a name with a \
+                    constant ({constant})."; constant);
                 return Err(sentence.error(message));
             }
             AyazTokenKind::Text => {
                 let text = words.spelling_of(AyazBasic::Text);
-                let message = ayaz_message!(4060; "No text here. Give it a name with '{constant} \
-                    {text}'."; constant, text);
+                let message = ayaz_message!(4060; "No text here. Give it a name with a constant \
+                    ({constant} {text})."; constant, text);
                 return Err(sentence.error(message));
             }
             _ => {}
         }
-        Self::read_name(sentence, "No function inside a function.")
+        Self::read_name(sentence, ayaz_phrase!("No [fun:function] inside a function."))
     }
 
     /// Reads what a script is given, or what it hands on. `behind` is the word in front of it, for
@@ -44,11 +45,12 @@ impl AyazReference {
         let what = match sentence.now().kind {
             AyazTokenKind::Number(_) => "number",
             AyazTokenKind::Text => "text",
-            _ => return Self::read_name(sentence, "No function here."),
+            _ => return Self::read_name(sentence, ayaz_phrase!("No [fun:function] here.")),
         };
         let constant = sentence.vocabulary().spelling_of(AyazKeyword::Constant);
-        Err(sentence.error(ayaz_message!(4061; "No bare {what} here. Give it a name with \
-            '{constant}', and write that name behind '{behind}'."; what => what, constant,
+        Err(sentence.error(ayaz_message!(4061; "No bare {what} here. Give it a name with a \
+            constant ({constant}), and write that name behind '{behind}'."; what => what,
+            constant,
             behind)))
     }
 
