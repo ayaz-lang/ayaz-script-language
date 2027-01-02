@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazParameter, AyazReference};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazTokenKind};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazTokenKind, ayaz_message};
 
 /// Something that a script hands on when it is over: `Number awake from guard_awake`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -18,26 +18,24 @@ impl AyazOutput {
         let from = sentence.vocabulary().spelling_of(AyazKeyword::From);
         let (kind, name, token) = (&what.kind, &what.name, sentence.now());
         if token.kind == AyazTokenKind::End {
-            return Err(sentence.error(format!(
-                "Where '{name}' comes from stands behind it: {kind} {name} {from} and the name of \
-                 a const, a measure or a thing."
-            )));
+            return Err(sentence.error(ayaz_message!(3013; "Where '{name}' comes from stands \
+                behind it: {kind} {name} {from} and the name of a const, a measure or a thing.";
+                name, kind, from)));
         }
         if !sentence.accept_keyword(AyazKeyword::From) {
             let is_last = sentence.next().kind == AyazTokenKind::End;
             return Err(sentence.error(if token.is_word() && is_last {
-                format!(
-                    "Between the name and its value stands '{from}': {kind} {name} {from} {}",
-                    token.text
-                )
+                ayaz_message!(3014; "Between the name and its value stands '{from}': {kind} \
+                    {name} {from} {rest}"; from, kind, name, rest = token.text)
             } else {
-                format!("Behind '{name}' stands '{from}', and where it comes from.")
+                ayaz_message!(3015; "Behind '{name}' stands '{from}', and where it comes from.";
+                    name, from)
             }));
         }
         if sentence.now().kind == AyazTokenKind::End {
-            return Err(sentence.error(format!(
-                "Behind '{from}' stands the name of a const, a measure or a thing."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(3016; "Behind '{from}' stands the name of a \
+                const, a measure or a thing."; from)));
         }
         let origin = AyazReference::read_given(&mut sentence, from)?;
         sentence.close()?;

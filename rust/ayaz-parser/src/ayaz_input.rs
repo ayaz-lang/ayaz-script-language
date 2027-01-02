@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazParameter, AyazReference};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazTokenKind};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazTokenKind, ayaz_message};
 
 /// Something that a script is given when it starts: `Time rest else short_rest`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -27,18 +27,16 @@ impl AyazInput {
                 word if word.is_word() && is_last => word.text.as_str(),
                 _ => "and a name",
             };
-            return Err(sentence.error(format!(
-                "Behind '{name}' the line ends, or '{otherwise}' says what it is when nothing is \
-                 given: {} {name} {otherwise} {value}",
-                what.kind,
-                name = what.name
-            )));
+            return Err(sentence.error(ayaz_message!(3009; "Behind '{name}' the line ends, or \
+                '{otherwise}' says what it is when nothing is given: {kind} {name} {otherwise} \
+                {value}"; name = what.name, otherwise, kind = what.kind, value)));
         }
         if sentence.now().kind == AyazTokenKind::End {
-            return Err(sentence.error(format!(
-                "Behind '{otherwise}' stands the name of a {constant}, a measure or a thing: what \
-                 it is when nothing is given."
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3010; "Behind '{otherwise}' stands the name \
+                of a {constant}, a measure or a thing: what it is when nothing is given.";
+                otherwise, constant),
+            ));
         }
         let otherwise = Some(AyazReference::read_given(&mut sentence, otherwise)?);
         sentence.close()?;

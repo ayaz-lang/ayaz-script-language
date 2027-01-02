@@ -1,7 +1,7 @@
 use crate::{
     AyazModel, AyazOffer, AyazOfferId, AyazOfferKind, AyazSymbol, AyazSymbolId, AyazValueType,
 };
-use ayaz_lexer::{AyazError, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazVocabulary, ayaz_message};
 use ayaz_parser::{
     AyazDefinition, AyazEvent, AyazFunction, AyazName, AyazProject, AyazReturn, AyazType,
 };
@@ -73,7 +73,9 @@ impl<'a> AyazOfferStep<'a> {
         let name = offer.name.clone();
         let has = |own: &AyazSymbol| own.own.offers.contains_key(&name.text);
         if self.model.symbol(id).is_some_and(has) {
-            return Err(name.place.error(format!("'{}' has '{name}' already.", declared.name)));
+            return Err(name.place.error(
+                ayaz_message!(2056; "'{kind}' has '{name}' already."; kind = declared.name, name),
+            ));
         }
         let offer = self.model.add_offer(offer);
         if let Some(symbol) = self.model.symbol_mut(id) {
@@ -115,14 +117,18 @@ impl<'a> AyazOfferStep<'a> {
                 None => AyazValueType::Thing(self.find_type(page, &one.kind)?),
             });
             if names.contains(&&one.name.text) {
-                return Err(one.name.place.error(format!("'{}' stands here twice.", one.name)));
+                return Err(one
+                    .name
+                    .place
+                    .error(ayaz_message!(3005; "'{word}' stands here twice."; word = one.name)));
             }
             names.push(&one.name.text);
         }
         let mut tells: Vec<AyazName> = Vec::new();
         for tell in &function.tells {
             if tells.iter().any(|own| own.text == tell.text) {
-                let message = format!("'{}' tells of '{tell}' already.", function.name);
+                let message = ayaz_message!(2057; "'{function}' tells of '{tell}' already.";
+                    function = function.name, tell);
                 self.mistakes.push(tell.place.error(message));
             } else {
                 tells.push(tell.clone());
@@ -147,10 +153,8 @@ impl<'a> AyazOfferStep<'a> {
         let name = &declared.kind;
         let kind = self.find_type(page, name)?;
         if self.model.is_trait(kind) {
-            return Err(name.place.error(format!(
-                "'{name}' is a trait; it says what something can do, not what it is. A type \
-                 stands here."
-            )));
+            return Err(name.place.error(ayaz_message!(2058; "'{name}' is a trait; it says what \
+                something can do, not what it is. A type stands here."; name)));
         }
         if let Some(symbol) = self.model.symbol_mut(id) {
             symbol.own.kind = Some(kind);
@@ -214,15 +218,14 @@ impl<'a> AyazOfferStep<'a> {
         let name = second;
         let (kind, from) = (self.model.name_of(id), self.model.name_of(owner));
         if part == id {
-            return name.place.error(format!("'{kind}' has '{name}' already, from '{from}'."));
+            return name.place.error(ayaz_message!(2059; "'{kind}' has '{name}' already, from \
+                '{from}'."; kind, name, from));
         }
         let are_traits = self.model.is_trait(part) && self.model.is_trait(owner);
         let place = self.model.symbol(id).map(|own| &own.name().place).unwrap_or(&name.place);
-        place.error(format!(
-            "'{kind}' has '{name}' twice, from '{from}' and from '{}'{}.",
-            self.model.name_of(part),
-            if are_traits { ", and they are not the same" } else { "" }
-        ))
+        place.error(ayaz_message!(2060; "'{kind}' has '{name}' twice, from '{from}' and from \
+            '{other}'{twice}."; kind, name, from, other = self.model.name_of(part), twice => if
+            are_traits { ", and they are not the same" } else { "" }))
     }
 }
 

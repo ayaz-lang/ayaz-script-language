@@ -5,7 +5,9 @@ use crate::{
     AyazBinder, AyazBoundAction, AyazBoundBlock, AyazBoundCall, AyazBoundCase, AyazBoundName,
     AyazBoundStatement, AyazBoundTold, AyazOfferKind,
 };
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{
+    AyazBasic, AyazError, AyazKeyword, AyazMessage, AyazPlace, ayaz_message, ayaz_phrase,
+};
 use ayaz_parser::{
     AyazAction, AyazBranch, AyazCall, AyazCase, AyazCondition, AyazName, AyazOn, AyazReference,
     AyazResult, AyazStatement, AyazSuggestion,
@@ -31,15 +33,13 @@ impl AyazBinder<'_> {
     }
 
     /// Above stands a `repeat` that has no end.
-    fn nobody_comes_here(&self) -> String {
+    fn nobody_comes_here(&self) -> AyazMessage {
         use AyazKeyword::{Finally, Repeat, Until};
         let [last, repeat, until] = [Finally, Repeat, Until].map(|word| self.word(word));
-        format!(
-            "Nobody ever comes here: the '{repeat}' above goes on for ever. Say behind it how \
-             long, '{repeat} {until}' and a question, or how often, {repeat} push_count.{}. What \
-             is done at the end stands in '{last}'.",
-            self.vocabulary.spelling_of(ayaz_lexer::AyazUnit::Turn)
-        )
+        ayaz_message!(3089; "Nobody ever comes here: the '{repeat}' above goes on for ever. Say \
+            behind it how long, '{repeat} {until}' and a question, or how often, {repeat} \
+            push_count.{turn}. What is done at the end stands in '{last}'."; repeat, until,
+            turn = self.vocabulary.spelling_of(ayaz_lexer::AyazUnit::Turn), last)
     }
 
     /// One line, with all that stands inside of it.
@@ -128,17 +128,17 @@ impl AyazBinder<'_> {
         let [test, trigger, until, wait] = [If, Trigger, Until, Wait].map(|word| self.word(word));
         let what = match self.kind_of(&bound) {
             AyazOfferKind::Order => return Ok(bound),
-            AyazOfferKind::Event => format!(
-                "is an event, it only happens. It stands in a '{trigger}' or behind '{wait} \
-                 {until}'"
-            ),
-            _ => format!(
-                "only answers, it does nothing. A question stands in a '{trigger}', behind \
-                 '{test}' or behind '{until}'"
-            ),
+            AyazOfferKind::Event => {
+                ayaz_phrase!("is an event, it only happens. It stands in a '{trigger}' or behind \
+                    '{wait} {until}'"; trigger, wait, until)
+            }
+            _ => {
+                ayaz_phrase!("only answers, it does nothing. A question stands in a '{trigger}', \
+                    behind '{test}' or behind '{until}'"; trigger, test, until)
+            }
         };
         let name = self.name_of_offer(&bound);
-        Err(call.place().error(format!("'{name}' {what}.")))
+        Err(call.place().error(ayaz_message!(3090; "'{name}' {what}."; name, what => what)))
     }
 
     /// A value that says how long.
@@ -152,10 +152,9 @@ impl AyazBinder<'_> {
         };
         let [constant, kind] =
             [self.word(AyazKeyword::Constant), self.vocabulary.spelling_of(AyazBasic::Time)];
-        Err(time.name.place.error(format!(
-            "'{time}' is {what}. Here stands how long, and that is a time, such as: {constant} \
-             {kind} short_rest 3.second"
-        )))
+        Err(time.name.place.error(ayaz_message!(4103; "'{time}' is {what}. Here stands how long, \
+            and that is a time, such as: {constant} {kind} short_rest 3.second"; time,
+            what => what, constant, kind)))
     }
 
     /// The question of an `if`.
@@ -167,7 +166,8 @@ impl AyazBinder<'_> {
         let bound = self.bind_condition(condition)?;
         if bound.has_moment() {
             let word = self.word(AyazKeyword::If);
-            let message = format!("An event is over in a moment; '{word}' asks a question.");
+            let message = ayaz_message!(4104; "An event is over in a moment; '{word}' asks a \
+                question."; word);
             return Err(place.error(message));
         }
         self.check_zero(&bound, place)?;
@@ -227,10 +227,9 @@ impl AyazBinder<'_> {
         if tells.is_empty() {
             use AyazKeyword::{End, Event, Function};
             let [end, event, function] = [End, Event, Function].map(|word| self.word(word));
-            return Err(first.place.error(format!(
-                "'{name}' tells of nothing on its way. What it may tell of stands in its \
-                 '{function}', such as '{event} opened', and below it '{end} {function}'."
-            )));
+            return Err(first.place.error(ayaz_message!(3091; "'{name}' tells of nothing on its \
+                way. What it may tell of stands in its '{function}', such as '{event} opened', \
+                and below it '{end} {function}'."; name, function, event, end)));
         }
         let (sure, mut all) = (self.sure(), Vec::new());
         for case in on {
@@ -257,12 +256,10 @@ impl AyazBinder<'_> {
         if known.contains(&event.text.as_str()) {
             return Ok(());
         }
-        Err(event.place.error(format!(
-            "Behind this '{}' stands what '{name}' tells of: {}; not '{event}'.{}",
-            self.word(AyazKeyword::On),
-            known.join(", "),
-            AyazSuggestion::near(&event.text, known.iter().copied())
-        )))
+        Err(event.place.error(ayaz_message!(3092; "Behind this '{on}' stands what '{name}' tells \
+            of: {known}; not '{event}'.{near}"; on = self.word(AyazKeyword::On), name,
+            known = known.join(", "), event, near => AyazSuggestion::near(&event.text,
+            known.iter().copied()))))
     }
 
     /// Lines that may be done more than once.

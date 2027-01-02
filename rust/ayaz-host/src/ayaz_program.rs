@@ -1,6 +1,6 @@
 use crate::ayaz_folder::AyazFolder;
 use ayaz_analyzer::{AyazModel, AyazReading};
-use ayaz_lexer::AyazVocabulary;
+use ayaz_lexer::{AyazError, AyazVocabulary};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -34,7 +34,7 @@ impl AyazProgram {
         if reading.mistakes.is_empty() {
             return Ok(Self { root, pages, model: reading.model, words: Arc::new(words) });
         }
-        Err(AyazNoProgram::Wrong(reading.mistakes.iter().map(ToString::to_string).collect()))
+        Err(AyazNoProgram::Wrong(reading.mistakes.iter().map(AyazError::numbered).collect()))
     }
 }
 

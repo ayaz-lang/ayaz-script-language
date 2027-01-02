@@ -1,4 +1,5 @@
 use crate::{AyazDeclaration, AyazTypeSymbol};
+use ayaz_lexer::{AyazMessage, ayaz_message};
 use ayaz_parser::{AyazAddress, AyazName};
 
 /// Says which symbol is meant, as a number on a coat in the cloakroom. Whoever has it finds the
@@ -45,11 +46,9 @@ impl AyazSymbol {
     }
 
     /// What to say to somebody who wants a secret of another page.
-    pub fn is_secret(&self) -> String {
+    pub fn is_secret(&self) -> AyazMessage {
         let package = self.package.as_ref().map(ToString::to_string).unwrap_or_default();
-        format!(
-            "'{}' is a secret of its page in {package}. Only that page may use it.",
-            self.name()
-        )
+        ayaz_message!(2062; "'{name}' is a secret of its page in {package}. Only that page may \
+            use it."; name = self.name(), package)
     }
 }

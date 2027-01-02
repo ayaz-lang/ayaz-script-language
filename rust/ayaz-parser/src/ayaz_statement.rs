@@ -4,7 +4,7 @@ use crate::{
     AyazBranch, AyazCall, AyazCondition, AyazConditionPlace, AyazEach, AyazName, AyazOn,
     AyazReference, AyazRepeat, AyazStart,
 };
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, ayaz_message};
 
 /// One thing that a script does. Most of them are one line, and some have others inside.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -94,9 +94,9 @@ impl AyazAction {
         let call = AyazCall::read_order(&mut sentence)?;
         if sentence.now().is_keyword(AyazKeyword::Within) {
             let wait = sentence.vocabulary().spelling_of(AyazKeyword::Await);
-            return Err(sentence.error(format!(
-                "Without '{wait}' nobody looks whether it is done in time. Write '{wait}' in front."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(3043; "Without '{wait}' nobody looks whether \
+                it is done in time. Write '{wait}' in front."; wait)));
         }
         sentence.close()?;
         Ok(Self::Call(call))
@@ -107,10 +107,13 @@ impl AyazAction {
         use AyazKeyword::*;
         let last = sentence.vocabulary().spelling_of(Finally);
         let message = match sentence.now().keyword() {
-            Some(Wait | Await) => format!("'{last}' does not wait; it is done at once."),
-            Some(Task) => format!("'{last}' clears away, and starts nothing."),
+            Some(Wait | Await) => {
+                ayaz_message!(3044; "'{last}' does not wait; it is done at once."; last)
+            }
+            Some(Task) => ayaz_message!(3045; "'{last}' clears away, and starts nothing."; last),
             Some(Repeat) => {
-                format!("'{last}' does not wait, so nothing is repeated in it; it is done at once.")
+                ayaz_message!(3046; "'{last}' does not wait, so nothing is repeated in it; it is \
+                    done at once."; last)
             }
             _ => return Ok(()),
         };
@@ -123,10 +126,9 @@ impl AyazAction {
         if sentence.now().is_keyword(AyazKeyword::Within) {
             let [within, ensure] = [AyazKeyword::Within, AyazKeyword::Ensure]
                 .map(|word| sentence.vocabulary().spelling_of(word));
-            return Err(sentence.error(format!(
-                "A script has no '{within}' behind it. How long it may take stands in the \
-                 '{ensure}' of its own."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(3047; "A script has no '{within}' behind it. \
+                How long it may take stands in the '{ensure}' of its own."; within, ensure)));
         }
         sentence.close()?;
         Ok(task)

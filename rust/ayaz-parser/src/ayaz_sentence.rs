@@ -1,7 +1,7 @@
 use crate::AyazName;
 use ayaz_lexer::{
-    AyazAlphabet, AyazBasic, AyazError, AyazKeyword, AyazLexer, AyazLine, AyazToken, AyazTokenKind,
-    AyazVocabulary,
+    AyazAlphabet, AyazBasic, AyazError, AyazKeyword, AyazLexer, AyazLine, AyazMessage, AyazToken,
+    AyazTokenKind, AyazVocabulary, ayaz_message, ayaz_phrase,
 };
 
 /// Goes along the words of one line, as `AyazCursor` goes along its signs.
@@ -38,7 +38,7 @@ impl<'a> AyazSentence<'a> {
     }
 
     /// A mistake about the word where it stands.
-    pub fn error(&self, message: impl Into<String>) -> AyazError {
+    pub fn error(&self, message: impl Into<AyazMessage>) -> AyazError {
         self.now().place.error(message)
     }
 
@@ -48,22 +48,19 @@ impl<'a> AyazSentence<'a> {
         if self.line.depth <= depth {
             return Ok(());
         }
-        Err(self.error(format!(
-            "This line stands too far to the right: here are {} spaces in front, and it needs {}.",
-            self.line.depth * AyazLexer::INDENT,
-            depth * AyazLexer::INDENT
-        )))
+        Err(self.error(ayaz_message!(1028; "This line stands too far to the right: here are \
+            {many} spaces in front, and it needs {needed}."; many = self.line.depth *
+            AyazLexer::INDENT, needed = depth * AyazLexer::INDENT)))
     }
 
     /// Nothing stands below this line, and something has to. `word` is what the line begins.
     pub fn nothing_below(&self, word: &str) -> AyazError {
         // A script without its work does nothing, so there nobody is told to leave it out.
         let is_work = word == self.vocabulary.spelling_of(AyazKeyword::Work);
-        let advice = format!(" If there is nothing, leave out '{word}'.");
-        self.line.end.place.error(format!(
-            "'{word}' is empty. Below it stands what is done or said, one step to the right.{}",
-            if is_work { "" } else { &advice }
-        ))
+        let advice = ayaz_phrase!(" If there is nothing, leave out '{word}'."; word);
+        self.line.end.place.error(ayaz_message!(1029; "'{word}' is empty. Below it stands what is \
+            done or said, one step to the right.{advice}"; word, advice => if is_work {
+            AyazMessage::default() } else { advice }))
     }
 
     /// One word further.
@@ -86,7 +83,8 @@ impl<'a> AyazSentence<'a> {
         if self.accept_sign(sign) {
             return Ok(());
         }
-        Err(self.error(format!("'{sign}' stands here, not {}.", self.describe())))
+        Err(self.error(ayaz_message!(4054; "'{subject}' stands here, not {found}.";
+            subject = sign, found => self.describe())))
     }
 
     /// Goes over this word of the language, and says so when something else stands here.
@@ -95,7 +93,8 @@ impl<'a> AyazSentence<'a> {
             return Ok(());
         }
         let word = self.vocabulary.spelling_of(keyword);
-        Err(self.error(format!("'{word}' stands here, not {}.", self.describe())))
+        Err(self.error(ayaz_message!(4054; "'{subject}' stands here, not {found}.";
+            subject = word, found => self.describe())))
     }
 
     /// The type of the language that stands here, if it is one.
@@ -113,19 +112,23 @@ impl<'a> AyazSentence<'a> {
     pub fn check_small(&self) -> Result<(), AyazError> {
         let big = self.vocabulary.basic_like(&self.now().text).filter(|_| self.next().is_word());
         match big {
-            Some(big) => Err(self.error(format!("A type starts with a big letter: {big}."))),
+            Some(big) => {
+                Err(self.error(ayaz_message!(1030; "A type starts with a big letter: {big}."; big)))
+            }
             None => Ok(()),
         }
     }
 
     /// Takes a name that somebody has chosen. `what` says to people what it should be.
-    pub fn name(&mut self, what: &str) -> Result<AyazName, AyazError> {
-        let token = self.now();
+    pub fn name(&mut self, what: impl Into<AyazMessage>) -> Result<AyazName, AyazError> {
+        let (token, what) = (self.now(), what.into());
         if !token.is_word() {
-            return Err(self.error(format!("Here stands {what}, not {}.", self.describe())));
+            return Err(self.error(ayaz_message!(1031; "Here stands {what}, not {found}.";
+                what => what, found => self.describe())));
         }
         if token.keyword().is_some() {
-            return Err(self.error(format!("'{}' is a keyword; here stands {what}.", token.text)));
+            return Err(self.error(ayaz_message!(1032; "'{name}' is a keyword; here stands \
+                {what}."; name = token.text, what => what)));
         }
         self.step();
         Ok(AyazName::from(token))
@@ -135,28 +138,32 @@ impl<'a> AyazSentence<'a> {
     pub fn value_name(&mut self) -> Result<AyazName, AyazError> {
         if let AyazTokenKind::Number(_) = self.now().kind {
             let constant = self.vocabulary.spelling_of(AyazKeyword::Constant);
-            let message = format!("No bare number here. Give it a name with '{constant}'.");
+            let message = ayaz_message!(4059; "No bare number here. Give it a name with \
+                '{constant}'."; constant);
             return Err(self.error(message));
         }
         self.name("a const or a measure")
     }
 
     /// Takes a new name for something that is no type and no script.
-    pub fn small_name(&mut self, what: &str) -> Result<AyazName, AyazError> {
+    pub fn small_name(&mut self, what: impl Into<AyazMessage>) -> Result<AyazName, AyazError> {
         let name = self.name(what)?;
         if name.text.starts_with(AyazAlphabet::is_big) {
             return Err(name.place.error(
-                "A name is written small; only a type or a script starts with a big letter.",
+                ayaz_message!(1033; "A name is written small; only a type or a script starts with \
+                    a big letter."),
             ));
         }
         Ok(name)
     }
 
     /// Takes a new name for a type or a script.
-    pub fn big_name(&mut self, what: &str) -> Result<AyazName, AyazError> {
+    pub fn big_name(&mut self, what: impl Into<AyazMessage>) -> Result<AyazName, AyazError> {
         let name = self.name(what)?;
         if self.vocabulary.basic_of(&name.text).is_some() {
-            return Err(name.place.error(format!("'{name}' comes with the language.")));
+            return Err(name
+                .place
+                .error(ayaz_message!(2024; "'{name}' comes with the language."; name)));
         }
         if name.text.starts_with(AyazAlphabet::begins_type) {
             return Ok(name);
@@ -164,7 +171,7 @@ impl<'a> AyazSentence<'a> {
         let mut letters = name.text.chars();
         let first: String = letters.by_ref().take(1).flat_map(char::to_uppercase).collect();
         let big = format!("{first}{}", letters.as_str());
-        Err(name.place.error(format!("It starts with a big letter: {big}.")))
+        Err(name.place.error(ayaz_phrase!("It starts with a big letter: {big}."; big)))
     }
 
     /// Goes one word further only if it is the right one.
@@ -178,17 +185,18 @@ impl<'a> AyazSentence<'a> {
         if self.now().kind == AyazTokenKind::End {
             return Ok(());
         }
-        let message = format!("The line ends here; {} is too much.", self.describe());
+        let message = ayaz_message!(1034; "The line ends here; {found} is too much.";
+            found => self.describe());
         Err(self.now().place.error(message))
     }
 
     /// The word where it stands, as one names it in a mistake.
-    pub fn describe(&self) -> String {
+    pub fn describe(&self) -> AyazMessage {
         let token = self.now();
         match token.kind {
-            AyazTokenKind::End => token.text.clone(),
-            AyazTokenKind::Text => "a text".to_string(),
-            _ => format!("'{}'", token.text),
+            AyazTokenKind::End => token.text.as_str().into(),
+            AyazTokenKind::Text => "a text".into(),
+            _ => format!("'{}'", token.text).into(),
         }
     }
 }

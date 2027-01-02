@@ -1,4 +1,4 @@
-use ayaz_lexer::{AyazAlphabet, AyazNormalForm};
+use ayaz_lexer::{AyazAlphabet, AyazMessage, AyazNormalForm, ayaz_message};
 use std::fmt::{Display, Formatter, Result as Written};
 
 /// Where a package lies: in which solution, in which module, and in which folders of it.
@@ -30,7 +30,7 @@ impl AyazAddress {
 
     /// Reads it from the folders of a file. For `main.ayaz` there is none, and that is no mistake.
     /// If a folder has a name that cannot be, a message for people comes back.
-    pub fn of_file(file: &str) -> Result<Option<Self>, String> {
+    pub fn of_file(file: &str) -> Result<Option<Self>, AyazMessage> {
         let path = AyazNormalForm::of(file).replace('\\', "/");
         let mut folders: Vec<_> = path.split('/').map(str::to_string).collect();
         folders.pop();
@@ -39,31 +39,30 @@ impl AyazAddress {
             return if file == Self::MAIN { Ok(None) } else { Err(Self::stands_outside()) };
         };
         if !solution.split('.').all(Self::is_name) {
-            return Err(format!(
-                "'{solution}' cannot be a solution. It has small letters, and dots between the \
-                 words, such as castle.server."
-            ));
+            return Err(
+                ayaz_message!(2002; "'{solution}' cannot be a solution. It has small letters, and \
+                    dots between the words, such as castle.server."; solution),
+            );
         }
         if let Some(bad) = folders.as_slice().iter().find(|folder| !Self::is_name(folder)) {
-            return Err(format!(
-                "'{bad}' cannot be a package. A folder is one word of small letters; for two words \
-                 there are two folders."
-            ));
+            return Err(
+                ayaz_message!(2003; "'{bad}' cannot be a package. A folder is one word of small \
+                    letters; for two words there are two folders."; bad),
+            );
         }
         let Some(module) = folders.next() else {
-            return Err(format!(
-                "'{solution}' is a solution, and in it stand only modules. Put the file into a \
-                 folder of its own."
-            ));
+            return Err(
+                ayaz_message!(2004; "'{solution}' is a solution, and in it stand only modules. \
+                    Put the file into a folder of its own."; solution),
+            );
         };
         Ok(Some(Self { solution, module, folders: folders.collect() }))
     }
 
     /// What to say about a file that lies where only `main.ayaz` may.
-    fn stands_outside() -> String {
-        "Only main.ayaz stands here. Every other file stands in a solution, a module and its \
-         folders, such as castle.server/town/Gate.ayaz."
-            .to_string()
+    fn stands_outside() -> AyazMessage {
+        ayaz_message!(2005; "Only main.ayaz stands here. Every other file stands in a solution, a \
+            module and its folders, such as castle.server/town/Gate.ayaz.")
     }
 
     /// Whether a folder may have this name: one word of small letters, in whatever alphabet.

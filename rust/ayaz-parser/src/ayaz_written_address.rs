@@ -1,5 +1,5 @@
 use crate::ayaz_sentence::AyazSentence;
-use ayaz_lexer::AyazError;
+use ayaz_lexer::{AyazError, ayaz_message};
 use std::fmt::{Display, Formatter, Result as Written};
 
 /// An address just as somebody has written it, so it may be wrong.
@@ -21,10 +21,11 @@ impl AyazWrittenAddress {
     /// Reads it from the sentence, and stops behind its last word.
     pub fn read(sentence: &mut AyazSentence) -> Result<Self, AyazError> {
         if !sentence.accept_sign("@") {
-            return Err(sentence.now().place.error(format!(
-                "An address starts with @, such as @castle.server.@town; here stands {}.",
-                sentence.describe()
-            )));
+            return Err(sentence.now().place.error(
+                ayaz_message!(2033; "An address starts with @, \
+                such as @castle.server.@town; here stands {found}.";
+                found => sentence.describe()),
+            ));
         }
         let words = Self::read_words(sentence)?;
         if !sentence.accept_sign("@") {
@@ -43,10 +44,8 @@ impl AyazWrittenAddress {
                 return Ok(words);
             }
             if !token.is_word() {
-                return Err(token.place.error(format!(
-                    "Here stands the name of a package, not {}.",
-                    sentence.describe()
-                )));
+                return Err(token.place.error(ayaz_message!(2034; "Here stands the name of a \
+                    package, not {found}."; found => sentence.describe())));
             }
             words.push(token.text.clone());
             sentence.step();

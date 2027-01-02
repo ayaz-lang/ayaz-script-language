@@ -2,7 +2,7 @@ use crate::ayaz_sentence::AyazSentence;
 use crate::{
     AyazCall, AyazComparison, AyazCondition, AyazConditionPlace, AyazName, AyazOperand, AyazResult,
 };
-use ayaz_lexer::{AyazError, AyazKeyword, AyazTokenKind};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazMessage, AyazTokenKind, ayaz_message};
 
 /// Reads a condition out of a sentence, and stops where it ends: at `then`, at `within`, or at the
 /// end of the line.
@@ -56,22 +56,18 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
     }
 
     /// Two different words join, and no parentheses say which goes first.
-    fn which_first(&self, join: AyazKeyword, next: AyazKeyword) -> String {
+    fn which_first(&self, join: AyazKeyword, next: AyazKeyword) -> AyazMessage {
         let [join, next] = [join, next].map(|word| self.sentence.vocabulary().spelling_of(word));
-        format!(
-            "'{join}' and '{next}' stand here together. Which one goes first? Say it with \
-             parentheses: a {join} (b {next} c)."
-        )
+        ayaz_message!(4020; "'{join}' and '{next}' stand here together. Which one goes first? Say \
+            it with parentheses: a {join} (b {next} c)."; join, next)
     }
 
     /// A third one behind `xor`.
-    fn only_two(&self, xor: AyazKeyword) -> String {
+    fn only_two(&self, xor: AyazKeyword) -> AyazMessage {
         let [xor, measure] =
             [xor, AyazKeyword::Measure].map(|word| self.sentence.vocabulary().spelling_of(word));
-        format!(
-            "'{xor}' stands between two: one of them, and not both. For more of them count with \
-             '{measure}', and compare it with one."
-        )
+        ayaz_message!(4021; "'{xor}' stands between two: one of them, and not both. For more of \
+            them count with '{measure}', and compare it with one."; xor, measure)
     }
 
     /// A condition that is not joined with another one.
@@ -89,7 +85,8 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         self.check_own()?;
         match token.kind {
             AyazTokenKind::Text => {
-                Err(self.sentence.error("No text here; a text cannot be compared."))
+                Err(self.sentence.error(ayaz_message!(4022; "No text here; a text cannot be \
+                    compared.")))
             }
             AyazTokenKind::Number(_) => {
                 let left = self.read_operand()?;
@@ -97,10 +94,8 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
             }
             _ if self.is_call() => self.read_call(),
             AyazTokenKind::Name => self.read_name(),
-            _ => Err(self.sentence.error(format!(
-                "A condition stands here, such as first_guard.sleeps(), not {}.",
-                self.sentence.describe()
-            ))),
+            _ => Err(self.sentence.error(ayaz_message!(4023; "A condition stands here, such as \
+                first_guard.sleeps(), not {found}."; found => self.sentence.describe()))),
         }
     }
 
@@ -109,24 +104,25 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         let not = self.sentence.now();
         self.sentence.step();
         if self.sentence.now().is_keyword(AyazKeyword::Not) {
-            return Err(self.sentence.error(format!("Once '{}' is enough.", not.text)));
+            return Err(self
+                .sentence
+                .error(ayaz_message!(4024; "Once '{name}' is enough."; name = not.text)));
         }
         let one = self.read_one()?;
         if let AyazCondition::Compare(..) = one {
-            let message = "Turn the sign round instead: <> for =, <= for >, >= for <.";
+            let message =
+                ayaz_message!(4025; "Turn the sign round instead: <> for =, <= for >, >= for <.");
             return Err(not.place.error(message));
         }
         Ok(AyazCondition::Not(Box::new(one)))
     }
 
     /// Somebody asks how something went, and does not say what.
-    fn no_question(&self, result: &str) -> String {
+    fn no_question(&self, result: &str) -> AyazMessage {
         let [on, last, wait] = [AyazKeyword::On, AyazKeyword::Finally, AyazKeyword::Await]
             .map(|word| self.sentence.vocabulary().spelling_of(word));
-        format!(
-            "How a script went is no question. Write '{on} {result}', in '{last}' or under \
-             '{wait}'."
-        )
+        ayaz_message!(3004; "How a script went is no question. Write '{on} {result}', in '{last}' \
+            or under '{wait}'."; on, result, last, wait)
     }
 
     /// Reads `(a or b)`. One pair is enough; what is deeper gets a name of its own.
@@ -134,10 +130,9 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         let start = self.sentence.now();
         if self.is_inside {
             let measure = self.sentence.vocabulary().spelling_of(AyazKeyword::Measure);
-            return Err(self.sentence.error(format!(
-                "No parentheses inside parentheses. Say it in two scripts, or give a part a name \
-                 with '{measure}'."
-            )));
+            return Err(self.sentence.error(ayaz_message!(4026; "No parentheses inside \
+                parentheses. Say it in two scripts, or give a part a name with '{measure}'.";
+                measure)));
         }
         self.sentence.step();
         self.is_inside = true;
@@ -145,9 +140,10 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         self.is_inside = false;
         use AyazCondition::{All, Any, One};
         if !matches!(inside, All(_) | Any(_) | One(_)) {
-            return Err(start
-                .place
-                .error("Nothing is joined in these parentheses, so there is no need for them."));
+            return Err(start.place.error(
+                ayaz_message!(4027; "Nothing is joined in these parentheses, so there is \
+                    no need for them."),
+            ));
         }
         self.sentence.expect_sign(")")?;
         Ok(inside)
@@ -173,11 +169,9 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         }
         let [when, constant] = [AyazKeyword::When, AyazKeyword::Constant]
             .map(|word| self.sentence.vocabulary().spelling_of(word));
-        Err(self.sentence.error(format!(
-            "A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), \
-             and a '{constant}'; not {}.",
-            self.sentence.describe()
-        )))
+        Err(self.sentence.error(ayaz_message!(2006; "A type knows only itself. Behind '{when}' \
+            stand its own questions, such as is_open(), and a '{constant}'; not {found}."; when,
+            constant, found => self.sentence.describe())))
     }
 
     /// A question or an event, and with a sign behind it a number that somebody knows.
@@ -214,7 +208,9 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         while let Some(result) = AyazResult::of(self.sentence.now().keyword()) {
             if all.contains(&result) {
                 let word = &self.sentence.now().text;
-                return Err(self.sentence.error(format!("'{word}' stands here twice.")));
+                return Err(self
+                    .sentence
+                    .error(ayaz_message!(3005; "'{word}' stands here twice."; word)));
             }
             all.push(result);
             self.sentence.step();
@@ -245,14 +241,15 @@ impl<'a, 'b> AyazConditionReader<'a, 'b> {
         let is_sign = sign.kind == AyazTokenKind::Sign;
         if is_sign && Self::calculates(&sign.text) {
             let measure = self.sentence.vocabulary().spelling_of(AyazKeyword::Measure);
-            let message = format!("No calculation here. Give it a name with '{measure}'.");
+            let message = ayaz_message!(4028; "No calculation here. Give it a name with \
+                '{measure}'."; measure);
             return Err(self.sentence.error(message));
         }
         let Some(comparison) = AyazComparison::of(&sign.text).filter(|_| is_sign) else {
-            return Err(self.sentence.error(format!(
-                "Compare it with = <> > < >= <=; here stands {}.",
-                self.sentence.describe()
-            )));
+            return Err(self
+                .sentence
+                .error(ayaz_message!(4029; "Compare it with = <> > < >= <=; \
+                here stands {found}."; found => self.sentence.describe())));
         };
         self.sentence.step();
         let right = self.read_operand()?;

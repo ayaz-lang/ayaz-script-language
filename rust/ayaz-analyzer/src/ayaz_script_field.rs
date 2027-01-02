@@ -1,5 +1,5 @@
 use crate::{AyazBoundName, AyazLocal, AyazValueType};
-use ayaz_lexer::AyazError;
+use ayaz_lexer::{AyazError, ayaz_message};
 use ayaz_parser::{AyazName, AyazParameter, AyazScript};
 
 /// What a script takes and what it hands on. That is known before anybody looks into a script,
@@ -36,7 +36,8 @@ impl crate::AyazBinder<'_> {
             let kind = self.bind_kind(&input.what)?;
             let name = &input.what.name;
             if self.look(&name.text).is_some() {
-                let message = format!("'{name}' is a name already. One name is one thing.");
+                let message =
+                    ayaz_message!(2045; "'{name}' is a name already. One name is one thing."; name);
                 return Err(name.place.error(message));
             }
             Self::check_once(name, all.inputs.iter().map(|(own, _, _)| own))?;
@@ -70,7 +71,9 @@ impl crate::AyazBinder<'_> {
         mut known: impl Iterator<Item = &'n AyazName>,
     ) -> Result<(), AyazError> {
         if known.any(|own| own.text == name.text) {
-            return Err(name.place.error(format!("'{name}' stands here twice.")));
+            return Err(name
+                .place
+                .error(ayaz_message!(3005; "'{word}' stands here twice."; word = name)));
         }
         Ok(())
     }
@@ -87,10 +90,8 @@ impl crate::AyazBinder<'_> {
         if self.fits(own, kind) {
             return Ok(name);
         }
-        Err(given.name.place.error(format!(
-            "'{wanted}' is a {}, and '{given}' is a {}.",
-            self.name_of_kind(kind),
-            self.name_of_kind(own)
-        )))
+        Err(given.name.place.error(ayaz_message!(3071; "'{wanted}' is a {wanted_kind}, and \
+            '{given}' is a {kind}."; wanted, wanted_kind = self.name_of_kind(kind), given,
+            kind = self.name_of_kind(own))))
     }
 }

@@ -6,7 +6,8 @@ use crate::{
     AyazScript, AyazType, AyazUse,
 };
 use ayaz_lexer::{
-    AyazError, AyazKeyword, AyazLexer, AyazLine, AyazPlace, AyazToken, AyazVocabulary,
+    AyazError, AyazKeyword, AyazLexer, AyazLine, AyazMessage, AyazPlace, AyazToken, AyazVocabulary,
+    ayaz_message,
 };
 
 /// Reads what is declared on a page, one block after the other, and gives each to the one who knows
@@ -73,11 +74,11 @@ impl<'a> AyazPageReader<'a> {
         let page = &mut *self.page;
         let first = block.line.first();
         if block.line.depth > 0 {
-            return Err(first.place.error(format!(
-                "This line belongs to nothing. What stands at the edge has no space in front, and \
-                 here are {}.",
-                block.line.depth * AyazLexer::INDENT
-            )));
+            return Err(first.place.error(
+                ayaz_message!(1025; "This line belongs to nothing. What \
+                stands at the edge has no space in front, and here are {many}.";
+                many = block.line.depth * AyazLexer::INDENT),
+            ));
         }
         match first.keyword() {
             Some(Use) => {
@@ -106,33 +107,26 @@ impl<'a> AyazPageReader<'a> {
     }
 
     /// What to say about a line that begins no declaration.
-    fn belongs_not_here(&self, first: &AyazToken) -> String {
+    fn belongs_not_here(&self, first: &AyazToken) -> AyazMessage {
         use AyazKeyword::*;
         let write = |keyword| self.vocabulary.spelling_of(keyword);
         match first.keyword() {
             Some(Event | Function) => {
-                return "This belongs to nobody. It stands under a type or a trait, one step to the \
-                        right."
-                    .to_string();
+                return ayaz_message!(1026; "This belongs to nobody. It stands under a type or a \
+                    trait, one step to the right.");
             }
-            Some(Package) => return "One file belongs to one package.".to_string(),
+            Some(Package) => return ayaz_message!(2013; "One file belongs to one package."),
             _ if first.is_word() && first.text == "module" => {
-                return format!(
-                    "There is no module here; the folder says it, and the first line: {} \
-                     @castle.server.@town.",
-                    write(Package)
-                );
+                return ayaz_message!(2014; "There is no module here; the folder says it, and the \
+                    first line: {name} @castle.server.@town."; name = write(Package));
             }
             _ => {}
         }
         let known = [Use, Type, Trait, Definition, Constant, Measure, Script];
-        format!(
-            "A line starts with {}, or with '{}' in front of them, not with '{}'.{}",
-            self.vocabulary.one_of(&known),
-            write(Secret),
-            first.text,
-            AyazSuggestion::near(&first.text, known.map(write))
-        )
+        ayaz_message!(1027; "A line starts with {words}, or with '{secret}' in front of them, not \
+            with '{name}'.{near}"; words => self.vocabulary.one_of(&known),
+            secret = write(Secret), name = first.text, near => AyazSuggestion::near(&first.text,
+            known.map(write)))
     }
 
     /// The first line of a page says the same as its folders. So whoever reads only the page knows
@@ -145,21 +139,22 @@ impl<'a> AyazPageReader<'a> {
         let word = self.vocabulary.spelling_of(AyazKeyword::Package);
         let Some(address) = address else {
             return match first.map(AyazLine::first) {
-                Some(token) if token.is_keyword(AyazKeyword::Package) => Err(token
-                    .place
-                    .error("main.ayaz is outside of all packages, so it names none.")),
+                Some(token) if token.is_keyword(AyazKeyword::Package) => Err(token.place.error(
+                    ayaz_message!(2015; "main.ayaz is outside of all packages, so it names none."),
+                )),
                 _ => Ok(()),
             };
         };
         let Some(line) = first else {
-            return Err(
-                self.error(format!("The file is empty; it starts with '{word} {address}'."))
-            );
+            return Err(self
+                .error(ayaz_message!(2016; "The file is empty; it starts with '{word} \
+                    {address}'."; word, address)));
         };
         let mut sentence = AyazSentence::new(line, self.vocabulary);
         if line.depth > 0 || !sentence.accept_keyword(AyazKeyword::Package) {
             let place = &line.first().place;
-            return Err(place.error(format!("A file starts with its package: {word} {address}.")));
+            return Err(place.error(ayaz_message!(2017; "A file starts with its package: {word} \
+                {address}."; word, address)));
         }
         let place = &sentence.now().place;
         let written = AyazWrittenAddress::read(&mut sentence)?;
@@ -167,14 +162,12 @@ impl<'a> AyazPageReader<'a> {
         if written.to_string() == address.to_string() {
             return Ok(());
         }
-        Err(place.error(format!(
-            "This file stands in the folder {}, so its package is {address}.",
-            address.to_folder()
-        )))
+        Err(place.error(ayaz_message!(2018; "This file stands in the folder {folder}, so its \
+            package is {address}."; folder = address.to_folder(), address)))
     }
 
     /// A mistake that is not in a line but in the file itself.
-    fn error(&self, message: String) -> AyazError {
+    fn error(&self, message: AyazMessage) -> AyazError {
         AyazPlace { file: self.page.file.as_str().into(), line: 1, column: 1, text: "".into() }
             .error(message)
     }

@@ -86,6 +86,7 @@ In VS Code, with [the extension](https://github.com/ayaz-lang/ayaz-lang-vscode),
 |---|---|
 | [docs](docs/start.md) | the language: how it works, and why |
 | [keywords](keywords/README.md) | every word, with its one job |
+| [errors](errors/en.txt) | every error with its number, such as `AYAZ2036` |
 | [samples](samples/README.md) | whole projects to look at |
 | [rust](rust/README.md) | the engine, and the command `ayaz` |
 | [art](art/README.md) | the logo, Pamuk, and the pictures of the words |

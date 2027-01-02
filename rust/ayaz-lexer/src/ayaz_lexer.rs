@@ -22,6 +22,8 @@ mod ayaz_line;
 mod ayaz_line_reader;
 /// What the language can calculate by its name.
 mod ayaz_math;
+/// What the engine says, with its number.
+mod ayaz_message;
 /// One way to write each letter.
 mod ayaz_normal_form;
 /// Numbers that lose nothing.
@@ -47,6 +49,7 @@ pub use ayaz_error::AyazError;
 pub use ayaz_keyword::AyazKeyword;
 pub use ayaz_line::AyazLine;
 pub use ayaz_math::AyazMath;
+pub use ayaz_message::AyazMessage;
 pub use ayaz_normal_form::AyazNormalForm;
 pub use ayaz_number::AyazNumber;
 pub use ayaz_place::AyazPlace;
@@ -118,16 +121,12 @@ impl<'a> AyazLexer<'a> {
         match reader.peek() {
             None | Some('#') => return Ok(None),
             Some('\t') => {
-                return Err(reader.error(format!(
-                    "A line is moved with spaces, not with a tab: {} for each step to the right.",
-                    Self::INDENT
-                )));
+                return Err(reader.error(ayaz_message!(1001; "A line is moved with spaces, not \
+                    with a tab: {many} for each step to the right."; many = Self::INDENT)));
             }
             Some(_) if !spaces.is_multiple_of(Self::INDENT) => {
-                return Err(reader.error(format!(
-                    "One step to the right is {} spaces; here are {spaces}.",
-                    Self::INDENT
-                )));
+                return Err(reader.error(ayaz_message!(1002; "One step to the right is {many} \
+                    spaces; here are {spaces}."; many = Self::INDENT, spaces)));
             }
             Some(_) => {}
         }

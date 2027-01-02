@@ -1,6 +1,6 @@
 use crate::AyazName;
 use crate::ayaz_sentence::AyazSentence;
-use ayaz_lexer::{AyazAlphabet, AyazBasic, AyazError, AyazKeyword};
+use ayaz_lexer::{AyazAlphabet, AyazBasic, AyazError, AyazKeyword, AyazMessage, ayaz_message};
 
 /// What a function gives back.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -53,13 +53,11 @@ impl AyazReturn {
     }
 
     /// Everything that a function can give, for whoever wants something else.
-    fn what_there_is(sentence: &AyazSentence) -> String {
+    fn what_there_is(sentence: &AyazSentence) -> AyazMessage {
         let [yes_or_no, number, time] = [AyazBasic::Bool, AyazBasic::Number, AyazBasic::Time]
             .map(|basic| sentence.vocabulary().spelling_of(basic));
         let many = sentence.vocabulary().spelling_of(AyazKeyword::Many);
-        format!(
-            "A function gives back '{yes_or_no}', '{number}', '{time}', '{many}' and a type, or \
-             nothing."
-        )
+        ayaz_message!(2023; "A function gives back '{yes_or_no}', '{number}', '{time}', '{many}' \
+            and a type, or nothing."; yes_or_no, number, time, many)
     }
 }

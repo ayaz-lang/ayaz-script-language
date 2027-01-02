@@ -76,7 +76,7 @@ It waits. You are the world: write `door.knocked`, press Enter, and it answers.
 Write `door.opne()` in place of `door.open()` in the script, and play it again:
 
 ```
-first/home/Home.ayaz, line 15: 'Door' has no 'opne'. Did you mean 'open'?
+first/home/Home.ayaz, line 15: AYAZ2036: 'Door' has no 'opne'. Did you mean 'open'?
 
          door.opne()
               ^

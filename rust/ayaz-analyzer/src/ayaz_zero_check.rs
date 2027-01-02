@@ -2,7 +2,7 @@ use crate::{
     AyazBinder, AyazBoundCondition, AyazBoundMeasure, AyazBoundName, AyazBoundSource,
     AyazBoundValue, AyazSymbolId,
 };
-use ayaz_lexer::{AyazError, AyazNumber, AyazPlace};
+use ayaz_lexer::{AyazError, AyazNumber, AyazPlace, ayaz_message};
 use std::collections::HashSet;
 
 /// Looks whether somebody divides by something that can be zero, and has not asked first. A
@@ -18,10 +18,9 @@ impl AyazBinder<'_> {
         let zeros = self.zeros_in(condition, &HashSet::new());
         let Some(&zero) = zeros.first() else { return Ok(()) };
         let name = self.model.name_of(zero);
-        Err(place.error(format!(
-            "Here is divided by '{name}', and it can be zero. Ask that first, in this line: \
-             {name} <> 0 and ..."
-        )))
+        Err(place
+            .error(ayaz_message!(4108; "Here is divided by '{name}', and it can be zero. Ask \
+            that first, in this line: {name} <> 0 and ..."; name)))
     }
 
     /// What a measure divides by: what those divide by that it reads, and then its own. A query may

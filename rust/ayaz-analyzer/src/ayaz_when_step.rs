@@ -1,5 +1,5 @@
 use crate::{AyazBinder, AyazBoundWhen, AyazModel, AyazOfferId, AyazOfferKind, AyazSymbolId};
-use ayaz_lexer::{AyazError, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazVocabulary, ayaz_message};
 use ayaz_parser::{AyazProject, AyazSuggestion, AyazWhen};
 
 /// The fourth step: what stands behind `when` in a type. For that everybody has to have said
@@ -58,13 +58,13 @@ impl AyazBinder<'_> {
                         line.iter().flat_map(|&up| self.model.offers_of(up)).collect();
                     let known = known.iter().map(|(own, _)| own.as_str());
                     let near = AyazSuggestion::near(&name.text, known);
-                    return Err(name.place.error(format!("'{kind}' has no '{name}'.{near}")));
+                    return Err(name.place.error(ayaz_message!(2036; "'{kind}' has no \
+                        '{name}'.{near}"; kind, name, near => near)));
                 };
                 let found = self.model.offer(offer).map(|own| own.kind);
                 if !is_event || found != Some(AyazOfferKind::Order) {
-                    return Err(name.place.error(format!(
-                        "How it went stands only behind a command, and '{kind}.{name}' is none."
-                    )));
+                    return Err(name.place.error(ayaz_message!(2068; "How it went stands only \
+                        behind a command, and '{kind}.{name}' is none."; kind, name)));
                 }
                 let mut results = results.clone();
                 results.sort();

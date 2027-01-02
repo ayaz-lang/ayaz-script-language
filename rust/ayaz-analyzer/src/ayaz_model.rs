@@ -4,7 +4,7 @@ use crate::{
     AyazBoundScript, AyazBoundWhen, AyazDeclaration, AyazOffer, AyazOfferId, AyazOfferKind,
     AyazScope, AyazSymbol, AyazSymbolId, AyazTypeSymbol,
 };
-use ayaz_lexer::{AyazBasic, AyazError};
+use ayaz_lexer::{AyazBasic, AyazError, AyazMessage, ayaz_message, ayaz_phrase};
 use ayaz_parser::{AyazAddress, AyazName, AyazSuggestion};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -199,7 +199,7 @@ impl AyazModel {
         &mut self,
         page: usize,
         name: &AyazName,
-        what: &str,
+        what: impl Into<AyazMessage>,
         is_it: impl Fn(&AyazDeclaration) -> bool,
     ) -> Result<AyazSymbolId, AyazError> {
         let found = self.scopes.get(page).and_then(|scope| scope.get(&name.text));
@@ -210,9 +210,11 @@ impl AyazModel {
             let known = known.filter(|own| is_it(&own.declaration));
             let near = AyazSuggestion::near(&name.text, known.map(|own| own.name().text.as_str()));
             return Err(name.place.error(if found.is_some() {
-                format!("'{name}' is not {what}.{near}")
+                ayaz_message!(2046; "'{name}' is not {what}.{near}"; name, what => what,
+                    near => near)
             } else {
-                format!("I do not know '{name}'.{}", self.elsewhere(&name.text).unwrap_or(near))
+                ayaz_message!(2047; "I do not know '{name}'.{near}"; name,
+                    near => self.elsewhere(&name.text).unwrap_or(near))
             }));
         };
         if let Some(symbol) = self.symbol_mut(id) {
@@ -225,7 +227,7 @@ impl AyazModel {
     }
 
     /// A name that is not seen on a page may stand in another package.
-    fn elsewhere(&self, name: &str) -> Option<String> {
+    fn elsewhere(&self, name: &str) -> Option<AyazMessage> {
         let mut there = self
             .symbols
             .iter()
@@ -233,8 +235,10 @@ impl AyazModel {
             .peekable();
         let first = there.peek().copied()?;
         Some(match there.find(|symbol| !symbol.declaration.is_secret()) {
-            Some(open) => format!(" Write 'use {}' at the top.", open.address()),
-            None => format!(" {}", first.is_secret()),
+            Some(open) => {
+                ayaz_phrase!(" Write 'use {address}' at the top."; address = open.address())
+            }
+            None => ayaz_phrase!(" {why}"; why => first.is_secret()),
         })
     }
 }

@@ -158,6 +158,7 @@ impl AyazServer {
         AyazJson::object([
             ("range", AyazAnswer::range(place.line, place.column, Self::length(own))),
             ("severity", 1.into()),
+            ("code", own.said.name().into()),
             ("source", "ayaz".into()),
             ("message", message.as_str().into()),
             ("tags", AyazJson::list(tags)),

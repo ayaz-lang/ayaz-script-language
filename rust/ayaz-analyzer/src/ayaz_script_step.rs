@@ -1,6 +1,6 @@
 use crate::ayaz_circle::AyazCircle;
 use crate::{AyazBinder, AyazModel, AyazSymbolId};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazVocabulary, ayaz_message};
 use ayaz_parser::{AyazProject, AyazScript};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -90,10 +90,9 @@ impl AyazModel {
         });
         let mistakes = starts.map(|start| {
             let name = self.name_of(start.script);
-            start.name.place.error(format!(
-                "'{name}' wakes up by itself, because it has a '{trigger}'. Take that away to \
-                 start it here, or wait until it has ended: {wait} {until} {name} {flawless}"
-            ))
+            start.name.place.error(ayaz_message!(3075; "'{name}' wakes up by itself, because it \
+                has a '{trigger}'. Take that away to start it here, or wait until it has ended: \
+                {wait} {until} {name} {flawless}"; name, trigger, wait, until, flawless))
         });
         mistakes.collect()
     }
@@ -103,10 +102,9 @@ impl AyazModel {
         let (first, last) = (*circle.first()?, circle.last()?);
         let start = self.scripts.get(last)?.starts.iter().find(|own| own.script == first)?;
         let names: Vec<_> = circle.iter().map(|&id| self.name_of(id)).collect();
-        Some(start.name.place.error(format!(
-            "'{}' comes back to itself, by way of {}.",
-            self.name_of(first),
-            names.join(", ")
-        )))
+        Some(
+            start.name.place.error(ayaz_message!(3076; "'{name}' comes back to itself, by way of \
+            {way}."; name = self.name_of(first), way = names.join(", "))),
+        )
     }
 }

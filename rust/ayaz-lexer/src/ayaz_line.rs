@@ -1,4 +1,4 @@
-use crate::{AyazError, AyazKeyword, AyazToken, AyazVocabulary};
+use crate::{AyazError, AyazKeyword, AyazToken, AyazVocabulary, ayaz_message};
 
 /// One line of a page. The end stands beside the words and not among them: a line can be without
 /// words, but never without an end, so whoever reads always finds something.
@@ -30,11 +30,10 @@ impl AyazLine {
         let kept = AyazKeyword::KEPT;
         if !tokens.first().is_some_and(|next| kept.iter().any(|&keyword| next.is_keyword(keyword)))
         {
-            return Err(secret.place.error(format!(
-                "Behind '{}' stands what is kept: {}.",
-                secret.text,
-                vocabulary.one_of(&kept)
-            )));
+            return Err(secret
+                .place
+                .error(ayaz_message!(2001; "Behind '{secret}' stands what is \
+                kept: {kept}."; secret = secret.text, kept => vocabulary.one_of(&kept))));
         }
         Ok(Self { depth, tokens, end, secret: Some(secret) })
     }

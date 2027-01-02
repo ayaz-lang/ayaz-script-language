@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazName, AyazReference};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, ayaz_message, ayaz_phrase};
 use std::fmt::{Display, Formatter, Result as Written};
 
 /// Somebody, and what is said to him: `door.open()`, `door.is_near(gate)`.
@@ -27,7 +27,7 @@ impl AyazCall {
     /// Reads `door.is_near(gate)`.
     pub fn read(sentence: &mut AyazSentence) -> Result<Self, AyazError> {
         let word = sentence.vocabulary().spelling_of(AyazKeyword::Definition);
-        let owner = sentence.name(&format!("a name written with '{word}'"))?;
+        let owner = sentence.name(&ayaz_phrase!("a name written with '{word}'"; word))?;
         sentence.expect_sign(".")?;
         let mut owner = AyazReference { name: owner, output: None };
         let mut name = sentence.name("the name of a function")?;
@@ -45,7 +45,8 @@ impl AyazCall {
     /// Reads a line that tells somebody to do something, `door.open()`.
     pub fn read_order(sentence: &mut AyazSentence) -> Result<Self, AyazError> {
         if !sentence.now().is_word() || !sentence.next().is_sign(".") {
-            let message = "Here a function is called, such as first_guard.spawn().";
+            let message =
+                ayaz_message!(4018; "Here a function is called, such as first_guard.spawn().");
             return Err(sentence.error(message));
         }
         Self::read(sentence)

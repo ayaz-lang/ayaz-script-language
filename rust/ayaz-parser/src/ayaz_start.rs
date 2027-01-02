@@ -1,7 +1,7 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::ayaz_suggestion::AyazSuggestion;
 use crate::{AyazName, AyazReference};
-use ayaz_lexer::{AyazAlphabet, AyazError, AyazKeyword, AyazTokenKind};
+use ayaz_lexer::{AyazAlphabet, AyazError, AyazKeyword, AyazTokenKind, ayaz_message};
 
 /// A script that another one starts: `GoTo way_home(who: horse, target: stable)`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -42,20 +42,22 @@ impl AyazStart {
         let script = sentence.name("a script")?;
         if sentence.now().kind == AyazTokenKind::End {
             let word = sentence.vocabulary().spelling_of(before);
-            return Err(sentence.error(format!(
-                "Behind '{script}' stands the name it has here, such as '{word} {script} {}'.",
-                AyazSuggestion::small(&script.text)
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3039; "Behind '{script}' stands the name it \
+                has here, such as '{word} {script} {own}'."; script, word,
+                own = AyazSuggestion::small(&script.text)),
+            ));
         }
         let name = sentence.small_name("the name it has here")?;
         let given = Self::read_all_given(sentence, &script)?;
         let [within, ensure] = [AyazKeyword::Within, AyazKeyword::Ensure]
             .map(|word| sentence.vocabulary().spelling_of(word));
         if sentence.now().is_keyword(AyazKeyword::Within) {
-            return Err(sentence.error(format!(
-                "A script has no '{within}' behind it. How long it may take stands in the \
-                 '{ensure}' of '{script}'."
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3040; "A script has no '{within}' behind it. \
+                How long it may take stands in the '{ensure}' of '{script}'."; within, ensure,
+                script),
+            ));
         }
         Ok(Self { script, name, given })
     }
@@ -71,7 +73,7 @@ impl AyazStart {
             return Ok(all);
         }
         if sentence.next().is_sign(")") {
-            let message = "Nothing is given, so no parentheses stand here.";
+            let message = ayaz_message!(3041; "Nothing is given, so no parentheses stand here.");
             return Err(sentence.error(message));
         }
         sentence.step();
@@ -97,10 +99,9 @@ impl AyazStart {
         }
         if token.kind != AyazTokenKind::Name {
             let input = sentence.vocabulary().spelling_of(AyazKeyword::Input);
-            return Err(sentence.error(format!(
-                "Say what it is, by the name from the '{input}' of '{script}', such as 'target: \
-                 stable'."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(3042; "Say what it is, by the name from the \
+                '{input}' of '{script}', such as 'target: stable'."; input, script)));
         }
         Ok(AyazGiven { input: None, value: AyazReference::read_given(sentence, "")? })
     }

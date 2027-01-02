@@ -1,4 +1,4 @@
-use crate::AyazError;
+use crate::{AyazError, AyazMessage};
 use std::sync::Arc;
 
 /// Where something stands in a page. Line and column start at 1, as people count.
@@ -19,7 +19,8 @@ pub struct AyazPlace {
 impl AyazPlace {
     /// Says that something is wrong here. This is how all mistakes are made, so none is without a
     /// place.
-    pub fn error(&self, message: impl Into<String>) -> AyazError {
-        AyazError { message: message.into(), place: self.clone() }
+    pub fn error(&self, message: impl Into<AyazMessage>) -> AyazError {
+        let said = message.into();
+        AyazError { message: said.to_string(), said: Box::new(said), place: self.clone() }
     }
 }

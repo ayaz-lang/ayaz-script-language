@@ -4,7 +4,7 @@ use crate::{
     AyazBoundMany, AyazBoundName, AyazDeclaration, AyazLocal, AyazOfferKind, AyazSymbolId,
     AyazValueType,
 };
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, ayaz_message, ayaz_phrase};
 use ayaz_parser::{
     AyazCall, AyazChoice, AyazEach, AyazEachSource, AyazName, AyazOrder, AyazScript,
 };
@@ -20,7 +20,8 @@ impl AyazBinder<'_> {
         let bound = self.bind_call(call)?;
         let AyazOfferKind::Many(kind) = self.kind_of(&bound) else {
             let name = self.name_of_offer(&bound);
-            let message = format!("'{name}' does not give many things to go through.");
+            let message =
+                ayaz_message!(4082; "'{name}' does not give many things to go through."; name);
             return Err(call.place().error(message));
         };
         self.may_be_any_of(kind);
@@ -53,16 +54,16 @@ impl AyazBinder<'_> {
             script.known(&name.text).is_some() || script.start(&name.text).is_some()
         });
         if is_taken || self.look(&name.text).is_some() {
-            let message = format!("'{name}' is a name already. One name is one thing.");
+            let message =
+                ayaz_message!(2045; "'{name}' is a name already. One name is one thing."; name);
             return Err(name.place.error(message));
         }
         if AyazFlow::is_endless(&own.inside) {
             let [each, repeat] =
                 [AyazKeyword::Each, AyazKeyword::Repeat].map(|word| self.word(word));
-            return Err(place.error(format!(
-                "Only the first of them would ever get his turn, because the '{repeat}' in this \
-                 '{each}' goes on for ever."
-            )));
+            return Err(place
+                .error(ayaz_message!(3058; "Only the first of them would ever get his \
+                turn, because the '{repeat}' in this '{each}' goes on for ever."; repeat, each)));
         }
         let local = script.map_or(0, |script| script.locals.len());
         if let Some(script) = &mut self.script {
@@ -103,12 +104,15 @@ impl AyazBinder<'_> {
         name: &AyazName,
     ) -> Result<(AyazSymbolId, AyazSymbolId), AyazError> {
         let [measure, many] = [AyazKeyword::Measure, AyazKeyword::Many].map(|word| self.word(word));
-        let what = format!("a '{measure} {many}'");
+        let what = ayaz_phrase!("a '{measure} {many}'"; measure, many);
         let is_choice = |own: &AyazDeclaration| own.as_choice().is_some();
         let id = self.model.find(self.page, name, &what, is_choice)?;
         // What it gives was looked at where it stands.
         let kind = self.model.symbol(id).and_then(|own| own.own.kind);
-        Ok((id, kind.ok_or_else(|| name.place.error("This is not finished."))?))
+        Ok((
+            id,
+            kind.ok_or_else(|| name.place.error(ayaz_message!(4083; "This is not finished.")))?,
+        ))
     }
 
     /// `measure many Wolf strongest_wolf`. What comes back second is the type.
@@ -120,7 +124,7 @@ impl AyazBinder<'_> {
         let wanted = self.model.find(self.page, &own.kind, "a type", is_type)?;
         // The parser has told what is wrong with it.
         let Some(chosen) = &own.origin else {
-            return Err(own.name.place.error("This is not finished."));
+            return Err(own.name.place.error(ayaz_message!(4083; "This is not finished.")));
         };
         self.check_subject(&chosen.subject)?;
         let (source, kind) = self.bind_many(&chosen.source)?;
@@ -128,10 +132,11 @@ impl AyazBinder<'_> {
             let [measure, many] =
                 [AyazKeyword::Measure, AyazKeyword::Many].map(|word| self.word(word));
             let gives = self.model.name_of(kind);
-            return Err(own.kind.place.error(format!(
-                "These are many {gives}, not many {}: {measure} {many} {gives} {}",
-                own.kind, own.name
-            )));
+            return Err(own.kind.place.error(
+                ayaz_message!(4084; "These are many {gives}, not many \
+                {own}: {measure} {many} {gives} {name}"; gives, own = own.kind, measure, many,
+                name = own.name),
+            ));
         }
         self.subject = Some((chosen.subject.text.clone(), AyazValueType::Thing(kind)));
         let filter = chosen.filter.as_ref().map(|(filter, place)| {
@@ -149,7 +154,8 @@ impl AyazBinder<'_> {
         if self.look(&subject.text).is_none() {
             return Ok(());
         }
-        let message = format!("'{subject}' is a name already. One name is one thing.");
+        let message = ayaz_message!(2045; "'{name}' is a name already. One name is one thing.";
+            name = subject);
         Err(subject.place.error(message))
     }
 
@@ -165,10 +171,8 @@ impl AyazBinder<'_> {
             return Ok((*order, bound));
         }
         let name = self.subject.as_ref().map(|(name, _)| name.as_str()).unwrap_or_default();
-        Err(call.place().error(format!(
-            "This is the same for all of them, so it puts nobody in order. Ask something about \
-             '{name}'."
-        )))
+        Err(call.place().error(ayaz_message!(4085; "This is the same for all of them, so it puts \
+            nobody in order. Ask something about '{name}'."; name)))
     }
 
     /// What to say when somebody takes many things for one value.
@@ -177,9 +181,10 @@ impl AyazBinder<'_> {
             return Ok(());
         }
         let [each, from] = [AyazKeyword::Each, AyazKeyword::From].map(|word| self.word(word));
-        Err(name.place.error(format!(
-            "'{name}' gives many things, not one. Go through them: {each} x {from} {name}"
-        )))
+        Err(name
+            .place
+            .error(ayaz_message!(4086; "'{name}' gives many things, not one. Go through \
+            them: {each} x {from} {name}"; name, each, from)))
     }
 
     /// Whom a `trigger` is about when it listens to many, and where they come from.
@@ -211,18 +216,14 @@ impl AyazBinder<'_> {
             AyazBoundCondition::Any(all) if condition.has_moment() => {
                 return all.iter().try_for_each(|one| self.check_about(one, name, place));
             }
-            AyazBoundCondition::Happens(_) | AyazBoundCondition::Ends(..) => format!(
+            AyazBoundCondition::Happens(_) | AyazBoundCondition::Ends(..) => ayaz_message!(3059;
                 "Here stands what happens to '{name}'. When something else happens, nobody knew \
-                 which one is meant. That gets a script of its own."
-            ),
-            _ => format!(
-                "Behind '{}' stands only an event, such as {name}.died. What stays so is chosen \
-                 by a '{} {}', and its name stands behind '{}'.",
-                word(AyazKeyword::When),
-                word(AyazKeyword::Measure),
-                word(AyazKeyword::Many),
-                word(AyazKeyword::From)
-            ),
+                which one is meant. That gets a script of its own."; name),
+            _ => ayaz_message!(3060; "Behind '{when}' stands only an event, such as {name}.died. \
+                What stays so is chosen by a '{measure} {many}', and its name stands behind \
+                '{from}'."; when = word(AyazKeyword::When), name,
+                measure = word(AyazKeyword::Measure), many = word(AyazKeyword::Many),
+                from = word(AyazKeyword::From)),
         }))
     }
 
@@ -233,15 +234,12 @@ impl AyazBinder<'_> {
         let Some(about) = about else { return name.place.error(Self::never_used(&name.text)) };
         let pass = self.word(AyazKeyword::Pass);
         name.place.error(match about.source {
-            AyazEachSource::Things(_) => format!(
-                "'{name}' is handed over, and nobody needs him. Use him, or take '{pass}' away."
-            ),
-            AyazEachSource::Choice(_) => format!(
-                "'{name}' is handed over, and nobody needs him. Whether there is somebody at all \
-                 is asked by a '{} {}'.",
-                self.word(AyazKeyword::Measure),
-                self.vocabulary.spelling_of(ayaz_lexer::AyazBasic::Bool)
-            ),
+            AyazEachSource::Things(_) => ayaz_message!(3061; "'{name}' is handed over, and nobody \
+                needs him. Use him, or take '{pass}' away."; name, pass),
+            AyazEachSource::Choice(_) => ayaz_message!(3062; "'{name}' is handed over, and nobody \
+                needs him. Whether there is somebody at all is asked by a '{measure} {truth}'.";
+                name, measure = self.word(AyazKeyword::Measure),
+                truth = self.vocabulary.spelling_of(ayaz_lexer::AyazBasic::Bool)),
         })
     }
 }

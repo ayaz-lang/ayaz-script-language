@@ -2,7 +2,9 @@ use crate::{
     AyazBinder, AyazBoundCalculation, AyazBoundMeasure, AyazBoundName, AyazBoundQuery,
     AyazBoundSource, AyazBoundValue, AyazDeclaration, AyazValueType,
 };
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazMath, AyazNumber, AyazPlace};
+use ayaz_lexer::{
+    AyazBasic, AyazError, AyazKeyword, AyazMath, AyazNumber, AyazPlace, ayaz_message,
+};
 use ayaz_parser::{
     AyazCalculation, AyazMeasure, AyazOperand, AyazOperation, AyazOrigin, AyazQuery, AyazRange,
     AyazSource,
@@ -22,7 +24,7 @@ impl AyazBinder<'_> {
             }
             // The parser has told what is wrong with it.
             AyazOrigin::Unfinished => {
-                return Err(measure.name.place.error("This is not finished."));
+                return Err(measure.name.place.error(ayaz_message!(4083; "This is not finished.")));
             }
             AyazOrigin::Query(query) => {
                 let bound = self.bind_query(query)?;
@@ -35,11 +37,9 @@ impl AyazBinder<'_> {
             return Ok(bound);
         }
         let [gives, says] = [basic, measure.kind].map(|kind| self.vocabulary.spelling_of(kind));
-        Err(measure.place.error(format!(
-            "This gives a {gives}, not a {says}: {} {gives} {}",
-            self.word(AyazKeyword::Measure),
-            measure.name
-        )))
+        Err(measure.place.error(ayaz_message!(4087; "This gives a {gives}, not a {says}: \
+            {measure} {gives} {name}"; gives, says, measure = self.word(AyazKeyword::Measure),
+            name = measure.name)))
     }
 
     /// A calculation, and whether a number or a time comes out.
@@ -90,13 +90,18 @@ impl AyazBinder<'_> {
             AyazBasic::Text => "a text",
             AyazBasic::Bool => "true or false",
             _ if basic == kind => return Ok(()),
-            _ => return Err(part.place().error("A number and a time do not go together.")),
+            _ => {
+                return Err(part
+                    .place()
+                    .error(ayaz_message!(4088; "A number and a time do not go together.")));
+            }
         };
         let name = match part {
             AyazCalculation::Name(name) => name.text.as_str(),
             _ => "it",
         };
-        let message = format!("'{name}' is {what}; a number or a time stands here.");
+        let message = ayaz_message!(4089; "'{name}' is {what}; a number or a time stands here.";
+            name, what => what);
         Err(part.place().error(message))
     }
 
@@ -108,7 +113,7 @@ impl AyazBinder<'_> {
             AyazOperation::Divide => "/",
             _ => return Ok(()),
         };
-        Err(place.error(format!("'{sign}' takes numbers, not times.")))
+        Err(place.error(ayaz_message!(4090; "'{sign}' takes numbers, not times."; sign)))
     }
 
     /// Nothing is divided by zero.
@@ -121,7 +126,8 @@ impl AyazBinder<'_> {
             (AyazCalculation::Name(name), AyazBoundCalculation::Value(value))
                 if self.is_zero(value) =>
             {
-                let message = format!("'{name}' is zero; nothing is divided by zero.");
+                let message =
+                    ayaz_message!(4091; "'{name}' is zero; nothing is divided by zero."; name);
                 Err(name.place.error(message))
             }
             _ => Ok(()),
@@ -155,9 +161,8 @@ impl AyazBinder<'_> {
     /// Things are no numbers. One can only count them.
     fn check_things(&self, query: &AyazQuery, kind: &str) -> Result<(), AyazError> {
         if let Some((_, place)) = &query.order {
-            return Err(place.error(format!(
-                "A {kind} has no size to go by; only numbers can be put in order."
-            )));
+            return Err(place.error(ayaz_message!(4092; "A {kind} has no size to go by; only \
+                numbers can be put in order."; kind)));
         }
         let (what, place) = &query.what;
         if matches!(what, AyazMath::Count | AyazMath::Exist) {
@@ -165,7 +170,8 @@ impl AyazBinder<'_> {
         }
         let [count, exist] =
             [AyazMath::Count, AyazMath::Exist].map(|math| self.vocabulary.spelling_of(math));
-        Err(place.error(format!("A {kind} is not a number; only {count} and {exist} work here.")))
+        Err(place.error(ayaz_message!(4093; "A {kind} is not a number; only {count} and {exist} \
+            work here."; kind, count, exist)))
     }
 
     /// `1 to 10 step 2`
@@ -173,10 +179,10 @@ impl AyazBinder<'_> {
         if let AyazOperand::Name(name) = &range.from
             && let Some(AyazDeclaration::Type(_)) = self.declaration(&name.text)
         {
-            return Err(name.place.error(format!(
-                "'{name}' is a type and does not say which ones. Ask who has them, such as \
-                 sand_gate.guard()."
-            )));
+            return Err(name
+                .place
+                .error(ayaz_message!(4094; "'{name}' is a type and does not say \
+                which ones. Ask who has them, such as sand_gate.guard()."; name)));
         }
         let from = self.bind_number(&range.from)?;
         let to = self.bind_number(&range.to)?;
@@ -190,12 +196,12 @@ impl AyazBinder<'_> {
             if first > last {
                 let [order, descend] =
                     [AyazKeyword::Order, AyazKeyword::Descend].map(|word| self.word(word));
-                return Err(place.error(format!(
-                    "The smaller one stands first. To count down, use '{order}' with '{descend}'."
-                )));
+                return Err(place.error(ayaz_message!(4095; "The smaller one stands first. To \
+                    count down, use '{order}' with '{descend}'."; order, descend)));
             }
             if last.is_as_far_as(first, step, Self::MOST) {
-                let message = format!("A query looks at {} numbers at most.", Self::MOST);
+                let message = ayaz_message!(4096; "A query looks at {many} numbers at most.";
+                    many = Self::MOST);
                 return Err(place.error(message));
             }
         }
@@ -209,10 +215,12 @@ impl AyazBinder<'_> {
         let Some(number) = self.fixed(&bound) else {
             let constant = self.word(AyazKeyword::Constant);
             return Err(place
-                .error(format!("A step does not change; a number or a {constant} stands here.")));
+                .error(ayaz_message!(4097; "A step does not change; a number or a {constant} \
+                    stands here."; constant)));
         };
         if number.is_zero() || number.is_below_zero() {
-            let message = "A step goes up; zero and less never come to the end.";
+            let message =
+                ayaz_message!(4098; "A step goes up; zero and less never come to the end.");
             return Err(place.error(message));
         }
         Ok(number)
@@ -227,7 +235,7 @@ impl AyazBinder<'_> {
         };
         match self.bind_value(name, None)? {
             (bound, AyazBasic::Number) => Ok(AyazBoundValue::Name(bound)),
-            _ => Err(name.place.error(format!("'{name}' is not a number."))),
+            _ => Err(name.place.error(ayaz_message!(4099; "'{name}' is not a number."; name))),
         }
     }
 

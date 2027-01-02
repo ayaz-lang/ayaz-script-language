@@ -1,6 +1,6 @@
 use crate::AyazName;
 use crate::ayaz_sentence::AyazSentence;
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword};
+use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, ayaz_message, ayaz_phrase};
 
 /// One thing that a function takes, or a script: in `fun serve(Guest whom)` it is a `Guest` with
 /// the name `whom`. The name is for people. It says what the thing is good for.
@@ -25,16 +25,17 @@ impl AyazParameter {
         let basic = sentence.basic();
         if basic == Some(AyazBasic::Any) {
             let any = &sentence.now().text;
-            let message = format!("Say what it is; only a function takes {any}.");
+            let message = ayaz_message!(2019; "Say what it is; only a function takes {any}."; any);
             return Err(sentence.error(message));
         }
         if sentence.now().is_keyword(AyazKeyword::Many) {
-            let message = "One thing in one line; many of them go only into a query.";
+            let message =
+                ayaz_message!(2020; "One thing in one line; many of them go only into a query.");
             return Err(sentence.error(message));
         }
         let kind = sentence.name("a type")?;
         let part = sentence.vocabulary().spelling_of(part);
-        let name = sentence.small_name(&format!("the name of the {part}"))?;
+        let name = sentence.small_name(&ayaz_phrase!("the name of the {part}"; part))?;
         Ok(Self { basic, kind, name })
     }
 
@@ -44,16 +45,15 @@ impl AyazParameter {
         sentence.check_small()?;
         if sentence.now().is_keyword(AyazKeyword::Many) {
             return Err(sentence
-                .error("A function takes one thing at a time; many of them are only given back."));
+                .error(ayaz_message!(2021; "A function takes one thing at a time; many of them \
+                    are only given back.")));
         }
         // A yes or no is not taken by anybody. The analyzer says so, as of any type it does not
         // know.
         let basic = sentence.basic().filter(|&basic| basic != AyazBasic::Bool);
         if basic.is_some() && !is_command {
-            return Err(sentence.error(format!(
-                "A question is about things; only a function that does something takes {}.",
-                sentence.now().text
-            )));
+            return Err(sentence.error(ayaz_message!(2022; "A question is about things; only a \
+                function that does something takes {name}."; name = sentence.now().text)));
         }
         let kind = sentence.name("a type")?;
         let name = sentence.small_name("the name of what it takes")?;

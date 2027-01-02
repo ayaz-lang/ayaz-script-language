@@ -3,7 +3,7 @@ use crate::ayaz_suggestion::AyazSuggestion;
 use crate::{AyazName, AyazValue};
 use ayaz_lexer::{
     AyazBasic, AyazError, AyazKeyword, AyazLine, AyazNumber, AyazTokenKind, AyazUnit,
-    AyazVocabulary,
+    AyazVocabulary, ayaz_message,
 };
 
 /// A value that never changes, with its name: `const Time short_rest 2.second`.
@@ -37,7 +37,9 @@ impl AyazConstant {
         sentence.check_small()?;
         let basic = sentence.basic();
         if !matches!(basic, Some(AyazBasic::Number | AyazBasic::Time | AyazBasic::Text)) {
-            return Err(sentence.error("A const is a Number, a Time or a Text."));
+            return Err(
+                sentence.error(ayaz_message!(4030; "A const is a Number, a Time or a Text."))
+            );
         }
         sentence.step();
         let name = sentence.small_name("the name of the const")?;
@@ -66,21 +68,20 @@ impl AyazConstant {
         if !is_between {
             return Ok(());
         }
-        Err(sentence.error(format!(
-            "Nothing stands in between: {} {} {name} and then the value.",
-            word.text, kind.text
-        )))
+        Err(sentence.error(ayaz_message!(4031; "Nothing stands in between: {word} {kind} {name} \
+            and then the value."; word = word.text, kind = kind.text, name)))
     }
 
     /// A text in quotes, with something in it.
     pub fn read_text(mut sentence: AyazSentence) -> Result<String, AyazError> {
         let token = sentence.now();
         if token.kind != AyazTokenKind::Text {
-            let message = format!("A text in quotes stands here, not {}.", sentence.describe());
+            let message = ayaz_message!(4032; "A text in quotes stands here, not {found}.";
+                found => sentence.describe());
             return Err(sentence.error(message));
         }
         if token.text.trim().is_empty() {
-            return Err(sentence.error("This text is empty."));
+            return Err(sentence.error(ayaz_message!(4033; "This text is empty.")));
         }
         sentence.step();
         sentence.close()?;
@@ -90,7 +91,8 @@ impl AyazConstant {
     /// The digits at the front of a number or a time.
     fn read_digits(sentence: &mut AyazSentence) -> Result<AyazNumber, AyazError> {
         let AyazTokenKind::Number(number) = sentence.now().kind else {
-            let message = format!("A number stands here, not {}.", sentence.describe());
+            let message = ayaz_message!(4034; "A number stands here, not {found}.";
+                found => sentence.describe());
             return Err(sentence.error(message));
         };
         sentence.step();
@@ -114,13 +116,13 @@ impl AyazConstant {
         Err(unit.place.error(if kind == AyazUnit::Turn {
             let number = words.spelling_of(AyazBasic::Number);
             let repeat = words.spelling_of(AyazKeyword::Repeat);
-            format!(
-                "The number stands alone, and '{text}' stands where it is used: {constant} \
-                 {number} {name} {written}, and then: {repeat} {name}.{text}"
-            )
+            ayaz_message!(4035; "The number stands alone, and '{text}' stands where it is used: \
+                {constant} {number} {name} {written}, and then: {repeat} {name}.{text}"; text,
+                constant, number, name, written, repeat)
         } else {
             let time = words.spelling_of(AyazBasic::Time);
-            format!("{written}.{text} is a time: {constant} {time} {name} {written}.{text}")
+            ayaz_message!(4036; "{written}.{text} is a time: {constant} {time} {name} \
+                {written}.{text}"; written, text, constant, time, name)
         }))
     }
 
@@ -130,26 +132,28 @@ impl AyazConstant {
         let number = Self::read_digits(&mut sentence)?;
         if !sentence.accept_sign(".") {
             let second = words.spelling_of(AyazUnit::Second);
-            let message = format!("A time is written with its unit, such as 5.{second}.");
+            let message =
+                ayaz_message!(4037; "A time is written with its unit, such as 5.{second}."; second);
             return Err(sentence.error(message));
         }
         let unit = Self::read_unit(&sentence, name, &first.text)?;
         sentence.step();
         let Some(seconds) = unit.in_seconds(number) else {
-            return Err(first.place.error("This number is too big."));
+            return Err(first.place.error(ayaz_message!(1007; "This number is too big.")));
         };
         if matches!(sentence.now().kind, AyazTokenKind::Number(_)) {
             let [constant, measure, from] =
                 [AyazKeyword::Constant, AyazKeyword::Measure, AyazKeyword::From]
                     .map(|keyword| words.spelling_of(keyword));
             let time = words.spelling_of(AyazBasic::Time);
-            return Err(sentence.error(format!(
-                "One time has one unit. Give each its own {constant}, and add them: {measure} \
-                 {time} all_of_it {from} one + other"
-            )));
+            return Err(sentence.error(
+                ayaz_message!(4038; "One time has one unit. Give each its \
+                own {constant}, and add them: {measure} {time} all_of_it {from} one + other";
+                constant, measure, time, from),
+            ));
         }
         if seconds.is_below_zero() {
-            return Err(first.place.error("A time is not below zero."));
+            return Err(first.place.error(ayaz_message!(4039; "A time is not below zero.")));
         }
         sentence.close()?;
         Ok(AyazValue::Time(seconds))
@@ -167,20 +171,14 @@ impl AyazConstant {
                 let [constant, repeat] = [AyazKeyword::Constant, AyazKeyword::Repeat]
                     .map(|keyword| words.spelling_of(keyword));
                 let (number, turn) = (words.spelling_of(AyazBasic::Number), &token.text);
-                Err(sentence.error(format!(
-                    "A turn is no time, it says how often: {constant} {number} {name} {written}, \
-                     and where it is used: {repeat} {name}.{turn}"
-                )))
+                Err(sentence.error(ayaz_message!(4040; "A turn is no time, it says how often: \
+                    {constant} {number} {name} {written}, and where it is used: {repeat} \
+                    {name}.{turn}"; constant, number, name, written, repeat, turn)))
             }
             Some(unit) => Ok(unit),
-            None => Err(sentence.error(format!(
-                "A time says {}.{}",
-                words.one_of(&AyazUnit::TIMES),
-                AyazSuggestion::near(
-                    &token.text,
-                    AyazUnit::TIMES.map(|unit| words.spelling_of(unit))
-                )
-            ))),
+            None => Err(sentence.error(ayaz_message!(4041; "A time says {units}.{near}";
+                units => words.one_of(&AyazUnit::TIMES), near => AyazSuggestion::near(
+                &token.text, AyazUnit::TIMES.map(|unit| words.spelling_of(unit)) )))),
         }
     }
 }

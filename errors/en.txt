@@ -1,0 +1,324 @@
+# Every mistake that the engine finds, and its number. The sentences of another language stand in
+# another file beside this one, with the same numbers. What stands in { } is put in by the engine.
+#
+# A number is for good: it never gets another meaning, also when nobody needs it any more. The
+# sentence may become better. The first digit says what one has to mend:
+#
+#   1 how it is written     2 names and addresses     3 scripts and their way
+#   4 values and questions  5 while it runs           9 the window of an editor
+#
+# 6, 7 and 8 are free. A mistake that fits twice belongs to what one has to mend.
+
+# 1: how it is written. Letters, lines, steps to the right, and what ends where.
+
+AYAZ1001 A line is moved with spaces, not with a tab: {many} for each step to the right.
+AYAZ1002 One step to the right is {many} spaces; here are {spaces}.
+AYAZ1003 A name has letters and _ only, no digit.
+AYAZ1004 A name is small all the way; only a type or a script starts with a big letter.
+AYAZ1005 A type or a script is written in one piece, such as OldGiant.
+AYAZ1006 '{word}' has letters of two alphabets, and some of them look alike. Write all of it with one.
+AYAZ1007 This number is too big.
+AYAZ1008 This text never ends; a quote is missing.
+AYAZ1009 There is =, <>, <, >, <= and >=.
+AYAZ1010 A name starts with a letter.
+AYAZ1011 A text stands in double quotes.
+AYAZ1012 There is no '!'. Not equal is '<>', and a question is turned round with '{not}'.
+AYAZ1013 There is no '%'.
+AYAZ1014 '{sign}' does not belong to the language.
+AYAZ1015 The '{kind}' above has ended, so this line is inside of nothing. Put it above the '{end}', or further to the left.
+AYAZ1016 Nothing is open here that could end.
+AYAZ1017 Say what ends here: {end} {kind}.
+AYAZ1018 '{end} {kind}' stands right under its '{kind}' from line {from}.
+AYAZ1019 Nothing stands in this {kind}, so there is nothing to end.
+AYAZ1020 Nothing stands behind '{end} {kind}'.
+AYAZ1021 Behind '{end} {kind}' stands nothing, or '{until}' and a question: {end} {kind} {until} door.is_open()
+AYAZ1022 Here ends the '{kind}' from line {line}, not '{name}'. Write '{end} {kind}'.
+AYAZ1023 The '{kind}' from line {line} is still open. When it is done, write '{end} {kind}'.
+AYAZ1024 What a script does stands in '{work}', and below it '{end} {work}'. '{calculate}' belongs to a query.
+AYAZ1025 This line belongs to nothing. What stands at the edge has no space in front, and here are {many}.
+AYAZ1026 This belongs to nobody. It stands under a type or a trait, one step to the right.
+AYAZ1027 A line starts with {words}, or with '{secret}' in front of them, not with '{name}'.{near}
+AYAZ1028 This line stands too far to the right: here are {many} spaces in front, and it needs {needed}.
+AYAZ1029 '{word}' is empty. Below it stands what is done or said, one step to the right.{advice}
+AYAZ1030 A type starts with a big letter: {big}.
+AYAZ1031 Here stands {what}, not {found}.
+AYAZ1032 '{name}' is a keyword; here stands {what}.
+AYAZ1033 A name is written small; only a type or a script starts with a big letter.
+AYAZ1034 The line ends here; {found} is too much.
+
+# 2: names and addresses. Types, things, packages, and who is who.
+
+AYAZ2001 Behind '{secret}' stands what is kept: {kept}.
+AYAZ2002 '{solution}' cannot be a solution. It has small letters, and dots between the words, such as castle.server.
+AYAZ2003 '{bad}' cannot be a package. A folder is one word of small letters; for two words there are two folders.
+AYAZ2004 '{solution}' is a solution, and in it stand only modules. Put the file into a folder of its own.
+AYAZ2005 Only main.ayaz stands here. Every other file stands in a solution, a module and its folders, such as castle.server/town/Gate.ayaz.
+AYAZ2006 A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), and a '{constant}'; not {found}.
+AYAZ2007 An event has no parentheses. It takes nothing, it only says that it happened: {name}
+AYAZ2008 An event takes nothing, it only says that it happened: {name}. Let the one tell of it whom it is about, such as 'sand_gate.entered'.
+AYAZ2009 One may ask at any time. '{word}' stands behind a command, which can be given only then, or behind an event, which happens then.
+AYAZ2010 '{name}' only answers; only a function that does something tells of something on its way.
+AYAZ2011 In a '{function}' stands what it tells of while it goes, such as '{event} opened', not {found}.
+AYAZ2012 The one who does '{name}' tells of it, so it follows from nothing else. With '{when}' it stands beside the '{function}', not in it.
+AYAZ2013 One file belongs to one package.
+AYAZ2014 There is no module here; the folder says it, and the first line: {name} @castle.server.@town.
+AYAZ2015 main.ayaz is outside of all packages, so it names none.
+AYAZ2016 The file is empty; it starts with '{word} {address}'.
+AYAZ2017 A file starts with its package: {word} {address}.
+AYAZ2018 This file stands in the folder {folder}, so its package is {address}.
+AYAZ2019 Say what it is; only a function takes {any}.
+AYAZ2020 One thing in one line; many of them go only into a query.
+AYAZ2021 A function takes one thing at a time; many of them are only given back.
+AYAZ2022 A question is about things; only a function that does something takes {name}.
+AYAZ2023 A function gives back '{yes_or_no}', '{number}', '{time}', '{many}' and a type, or nothing.
+AYAZ2024 '{name}' comes with the language.
+AYAZ2025 Only a type extends another; a trait stands alone.
+AYAZ2026 Under a type stands what it can do and what happens to it: '{function}', '{event}' or '{more}', not {found}.
+AYAZ2027 A trait has no trait of its own. The type lists all of them.
+AYAZ2028 Say what is wanted of {address}, such as {address}.Gate.
+AYAZ2029 An address is whole, and here the solution is missing{whole}.@{words}.
+AYAZ2030 What was given makes no difference here, so nothing stands in the parentheses: {name}().
+AYAZ2031 Behind '{when}' stands {what}, such as '{when} is_open()'.
+AYAZ2032 An event follows from one command alone. Give it a second event.
+AYAZ2033 An address starts with @, such as @castle.server.@town; here stands {found}.
+AYAZ2034 Here stands the name of a package, not {found}.
+AYAZ2035 '{name}' is a type; say which one.
+AYAZ2036 '{kind}' has no '{name}'.{near}
+AYAZ2037 A type knows only itself, and '{name}' wants to know about whom.
+AYAZ2038 Say who.
+AYAZ2039 '{name}' has no type.
+AYAZ2040 A type does nothing by itself. Say which {name}, such as first_{own}.{command}().
+AYAZ2041 '{name}' is a package. Say whose function it is, such as first_guard.spawn().
+AYAZ2042 '{name}' is an event and over in a moment. Say what it follows from.
+AYAZ2043 Parentheses belong to it: {name}().
+AYAZ2044 A type knows only itself. Behind '{when}' stand its own questions, such as is_open(), and a '{constant}'; not '{name}'.
+AYAZ2045 '{name}' is a name already. One name is one thing.
+AYAZ2046 '{name}' is not {what}.{near}
+AYAZ2047 I do not know '{name}'.{near}
+AYAZ2048 @{from} and @{to} need each other. One of the two has to stand without the other.
+AYAZ2049 '{name}' is declared already. {advice}
+AYAZ2050 {below} is a package. Say what is wanted of it, one name in one line.
+AYAZ2051 '{name}' stands in the same package; it is there without '{word}'.
+AYAZ2052 '{name}' is used already.
+AYAZ2053 There is a '{name}' here already, {other}. One name is one thing.
+AYAZ2054 There is no package {address}.{near}
+AYAZ2055 {address} has no '{name}'.{near}
+AYAZ2056 '{kind}' has '{name}' already.
+AYAZ2057 '{function}' tells of '{tell}' already.
+AYAZ2058 '{name}' is a trait; it says what something can do, not what it is. A type stands here.
+AYAZ2059 '{kind}' has '{name}' already, from '{from}'.
+AYAZ2060 '{kind}' has '{name}' twice, from '{from}' and from '{other}'{twice}.
+AYAZ2061 '{name}' is never used. Use it, or take this line away.
+AYAZ2062 '{name}' is a secret of its page in {package}. Only that page may use it.
+AYAZ2063 '{name}' is a trait. It stands under the type, one step to the right: {word} {name}.
+AYAZ2064 '{name}' is a type, not a trait. Behind the name of the type: {kind} {own} {extend} {name}.
+AYAZ2065 '{name}' extends itself, by way of {way}.
+AYAZ2066 '{kind}' has the trait '{name}' already, from '{other}'.
+AYAZ2067 '{name}' is not used here.
+AYAZ2068 How it went stands only behind a command, and '{kind}.{name}' is none.
+
+# 3: scripts and their way. What wakes them, what they do, and how they end.
+
+AYAZ3001 This says who, and not when. What happens to him stands here: {when} {name}.died. What stays so is chosen by a '{measure} {many}', and its name stands in the place of {call}.
+AYAZ3002 Nobody is handed over here, so it is only asked whether there is somebody. That is a '{measure} {truth}'. Or write '{pass}' in front.
+AYAZ3003 Say whose they are: {pass} {name} {from} castle.guard() {when} ... A type alone would mean every {kind} that there is, wherever he may be.
+AYAZ3004 How a script went is no question. Write '{on} {result}', in '{last}' or under '{wait}'.
+AYAZ3005 '{word}' stands here twice.
+AYAZ3006 What each of them is stands in its '{many}' already. Here stands only its name: {each} {name} {from} ...
+AYAZ3007 Behind the name stands '{from}', and then whose they are: {each} {name} {from} forest.wolf(). Here stands {found}.
+AYAZ3008 '{each}' goes through things, and not through numbers. How often something is done says '{repeat}': {repeat} push_count.{turn}
+AYAZ3009 Behind '{name}' the line ends, or '{otherwise}' says what it is when nothing is given: {kind} {name} {otherwise} {value}
+AYAZ3010 Behind '{otherwise}' stands the name of a {constant}, a measure or a thing: what it is when nothing is given.
+AYAZ3011 Behind this '{on}' stands what '{name}' tells of on its way, not {there}.
+AYAZ3012 Behind '{on}' stands {flawless}, {flawed} or {failed}, not {there}.
+AYAZ3013 Where '{name}' comes from stands behind it: {kind} {name} {from} and the name of a const, a measure or a thing.
+AYAZ3014 Between the name and its value stands '{from}': {kind} {name} {from} {rest}
+AYAZ3015 Behind '{name}' stands '{from}', and where it comes from.
+AYAZ3016 Behind '{from}' stands the name of a const, a measure or a thing.
+AYAZ3017 A '{repeat}' alone goes on for ever, so it cannot be over in time. How long the script may take stands in '{ensure}'.
+AYAZ3018 Either how often, or until something is so; not both in one '{repeat}'.
+AYAZ3019 This '{repeat}' asks above already. The question stands above, and is asked before the first round, or below, and is asked after it; not in both places.
+AYAZ3020 This '{repeat}' says above already how often. Let '{repeat}' stand alone there, and write here how often at most: {within} {turns}.{turn}
+AYAZ3021 Join them with '{and}': it has to be over within both, so whichever is over first ends it.
+AYAZ3022 How long stands here twice.
+AYAZ3023 How often stands in front already. Behind '{within}' stands a time here.
+AYAZ3024 How many turns stands here twice.
+AYAZ3025 How often is said with its unit: {turns}.{turn}
+AYAZ3026 No bare number here. Give it a name with '{constant}', and write: {repeat} push_count.{turn}
+AYAZ3027 A script that wakes up by itself has no '{name}'; nobody is there to give it.
+AYAZ3028 '{name}' needs a '{work}' here. {order}
+AYAZ3029 '{name}' stands one step to the right of '{script}'.
+AYAZ3030 What wakes the script up stands in the next line, one step to the right, and below it '{end} {word}'.
+AYAZ3031 In '{word}' stands one condition, in one line. Join them with '{and}' or '{or}'.
+AYAZ3032 How long the script may take stands here twice.
+AYAZ3033 '{within}' stands above every '{promise}'.
+AYAZ3034 A line of '{ensure}' starts with '{promise}' and says what was done, or with '{within}' and says how long the script may take.
+AYAZ3035 '{name}' belongs to a query. Whether it was done already, the host knows; ask it in '{trigger}', such as '{not} gate.is_open()'.
+AYAZ3036 What wakes a script stands in '{trigger}', also the end of another one, such as 'WolfNight {failed}'.
+AYAZ3037 '{inject}' is kept for what a script is given from outside, and means nothing yet. What a script starts itself stands in '{work}', where it begins: '{task} Camera camera' runs beside it, '{wait} Camera camera' until it is over.
+AYAZ3038 '{name}' does not stand here. {order}
+AYAZ3039 Behind '{script}' stands the name it has here, such as '{word} {script} {own}'.
+AYAZ3040 A script has no '{within}' behind it. How long it may take stands in the '{ensure}' of '{script}'.
+AYAZ3041 Nothing is given, so no parentheses stand here.
+AYAZ3042 Say what it is, by the name from the '{input}' of '{script}', such as 'target: stable'.
+AYAZ3043 Without '{wait}' nobody looks whether it is done in time. Write '{wait}' in front.
+AYAZ3044 '{last}' does not wait; it is done at once.
+AYAZ3045 '{last}' clears away, and starts nothing.
+AYAZ3046 '{last}' does not wait, so nothing is repeated in it; it is done at once.
+AYAZ3047 A script has no '{within}' behind it. How long it may take stands in the '{ensure}' of its own.
+AYAZ3048 Here are more than 20 blocks, one inside the other. Give a part of them a script of its own, and await it.
+AYAZ3049 Behind '{wait}' stands a command, a script that starts here with its name, such as '{wait} Camera camera', or the name of a task; not {found}.
+AYAZ3050 '{name}' stands under '{wait}' and the name of a script, or in '{last}'.
+AYAZ3051 All '{name}' stand together, one below the other.
+AYAZ3052 No '{on}' inside an '{on}'; that part gets a script of its own.
+AYAZ3053 This '{name}' has no '{word}'.
+AYAZ3054 No script with the name '{name}' has started up to here. What it hands on is there after '{await}'.
+AYAZ3055 A script does not wait for its own end.
+AYAZ3056 '{name}' stands here twice. Once is enough: {both}.
+AYAZ3057 Behind a script stands how it went: {flawless}, {flawed} or {failed}.
+AYAZ3058 Only the first of them would ever get his turn, because the '{repeat}' in this '{each}' goes on for ever.
+AYAZ3059 Here stands what happens to '{name}'. When something else happens, nobody knew which one is meant. That gets a script of its own.
+AYAZ3060 Behind '{when}' stands only an event, such as {name}.died. What stays so is chosen by a '{measure} {many}', and its name stands behind '{from}'.
+AYAZ3061 '{name}' is handed over, and nobody needs him. Use him, or take '{pass}' away.
+AYAZ3062 '{name}' is handed over, and nobody needs him. Whether there is somebody at all is asked by a '{measure} {truth}'.
+AYAZ3063 '{not}' does not go with an event; an event only happens.
+AYAZ3064 '{xor}' joins questions. Events come in one by one, so '{or}' is enough for them.
+AYAZ3065 '{or}' joins events with events and questions with questions, not one with the other.
+AYAZ3066 Events come in one by one, so two of them are never there together. If both have to happen, wait for the second one in a line of its own in '{work}': {front}{second}. If one of them is enough, write '{or}'.
+AYAZ3067 This would go round without a rest, and nobody else would ever get his turn. In '{repeat}' stands a '{wait}' or an '{again}', on every way through it.
+AYAZ3068 An event is over in a moment, and '{repeat}' looks only between two rounds. Ask a question here; it stays true.
+AYAZ3069 Nothing is ever handed on: the '{repeat}' above goes on for ever.
+AYAZ3070 This script never does that, so it cannot promise it. A promise names a command that stands in '{work}' or in '{last}'.
+AYAZ3071 '{wanted}' is a {wanted_kind}, and '{given}' is a {kind}.
+AYAZ3072 '{name}' has not been handed over, so nobody knows him here. In the '{trigger}' write '{pass}' in front of him.
+AYAZ3073 '{kind}' has no output '{output}'.{near}
+AYAZ3074 It is not sure that '{name}' has given anything here. Its output is there after '{await} {name}', and not when it failed.
+AYAZ3075 '{name}' wakes up by itself, because it has a '{trigger}'. Take that away to start it here, or wait until it has ended: {wait} {until} {name} {flawless}
+AYAZ3076 '{name}' comes back to itself, by way of {way}.
+AYAZ3077 A script does not start itself. What is done again and again stands in a '{repeat}'.
+AYAZ3078 Here one would start for each of them, and all of them would have the same name. What goes on beside, once for each, wakes up by itself: a script with a '{trigger}' that hands one of them over.
+AYAZ3079 Here it would start again and again, one beside the other. A task starts once: above the '{repeat}', or not under an '{on}' of an event.
+AYAZ3080 '{written}' stands in {to}, and that does not lie inside {from}. Work goes only downwards: a script starts what lies in its own package or below it. Give '{written}' a module of its own, and both can start it. Or let it wake up by itself, with a '{trigger}'.
+AYAZ3081 '{kind}' takes nothing.
+AYAZ3082 '{kind}' has no input '{input}'. It has {names}.{near}
+AYAZ3083 '{input}' is given twice.
+AYAZ3084 '{kind}' needs {missing}: {name}({example}).
+AYAZ3085 Say what it is, by the name from the '{input}' of '{kind}': {example}
+AYAZ3086 '{name}' has been awaited already. To run it once more, start another one: {wait} {script} other_{name}.
+AYAZ3087 It is not sure that '{name}' was started here. Start it where every way comes by.
+AYAZ3088 Behind '{wait}' stands a command, a script that starts here with its name, such as '{wait} Camera camera', or the name of a task; not '{name}'.{near}
+AYAZ3089 Nobody ever comes here: the '{repeat}' above goes on for ever. Say behind it how long, '{repeat} {until}' and a question, or how often, {repeat} push_count.{turn}. What is done at the end stands in '{last}'.
+AYAZ3090 '{name}' {what}.
+AYAZ3091 '{name}' tells of nothing on its way. What it may tell of stands in its '{function}', such as '{event} opened', and below it '{end} {function}'.
+AYAZ3092 Behind this '{on}' stands what '{name}' tells of: {known}; not '{event}'.{near}
+
+# 4: values and questions. Numbers, times, texts, measures and conditions.
+
+AYAZ4001 '{name}' is {number}, and there is no part of a turn. It has to be a whole number.
+AYAZ4002 '{name}' is {number}, and nobody can do something less often than never.
+AYAZ4003 No query is open here. A calculation is one line and has no end.
+AYAZ4004 Behind the question stands '{then}', not {found}.
+AYAZ4005 Behind '{otherwise}' stands no '{then}'; it asks nothing.
+AYAZ4006 Nothing is done here when it is so. {advice}, without '{otherwise}'.
+AYAZ4007 There is no 'math'. Write a + b, or {min}(a, b).
+AYAZ4008 '{first}' and '{second}' stand here together. Which one goes first? Say it with parentheses.
+AYAZ4009 A measure is a query that starts with '{select}', or a calculation with + - * /, such as a + b.
+AYAZ4010 Only {min}, {max} and {rest} are written like this, not '{name}'.{near}
+AYAZ4011 '{name}' takes two: what there is, and by how many it is shared.
+AYAZ4012 '{name}' takes two or more.
+AYAZ4013 Give '{name}' a measure of its own.
+AYAZ4014 No function inside a function. Give it a name with '{measure}'.
+AYAZ4015 A name is not turned round. Take it away from a const that is zero.
+AYAZ4016 Too many parentheses inside each other. Give a part a name with '{measure}'.
+AYAZ4017 Give what you divide by a name with '{measure}', so that one can ask whether it is zero.
+AYAZ4018 Here a function is called, such as first_guard.spawn().
+AYAZ4019 Many things stand here, such as many Wolf; one alone is a {one}.
+AYAZ4020 '{join}' and '{next}' stand here together. Which one goes first? Say it with parentheses: a {join} (b {next} c).
+AYAZ4021 '{xor}' stands between two: one of them, and not both. For more of them count with '{measure}', and compare it with one.
+AYAZ4022 No text here; a text cannot be compared.
+AYAZ4023 A condition stands here, such as first_guard.sleeps(), not {found}.
+AYAZ4024 Once '{name}' is enough.
+AYAZ4025 Turn the sign round instead: <> for =, <= for >, >= for <.
+AYAZ4026 No parentheses inside parentheses. Say it in two scripts, or give a part a name with '{measure}'.
+AYAZ4027 Nothing is joined in these parentheses, so there is no need for them.
+AYAZ4028 No calculation here. Give it a name with '{measure}'.
+AYAZ4029 Compare it with = <> > < >= <=; here stands {found}.
+AYAZ4030 A const is a Number, a Time or a Text.
+AYAZ4031 Nothing stands in between: {word} {kind} {name} and then the value.
+AYAZ4032 A text in quotes stands here, not {found}.
+AYAZ4033 This text is empty.
+AYAZ4034 A number stands here, not {found}.
+AYAZ4035 The number stands alone, and '{text}' stands where it is used: {constant} {number} {name} {written}, and then: {repeat} {name}.{text}
+AYAZ4036 {written}.{text} is a time: {constant} {time} {name} {written}.{text}
+AYAZ4037 A time is written with its unit, such as 5.{second}.
+AYAZ4038 One time has one unit. Give each its own {constant}, and add them: {measure} {time} all_of_it {from} one + other
+AYAZ4039 A time is not below zero.
+AYAZ4040 A turn is no time, it says how often: {constant} {number} {name} {written}, and where it is used: {repeat} {name}.{turn}
+AYAZ4041 A time says {units}.{near}
+AYAZ4042 Say first what it is, a {number}, a {time} or a {truth}: {measure} {number} {name}
+AYAZ4043 A measure is a {number}, a {time} or a {truth}.
+AYAZ4044 Between the name and the calculation stands '{from}': {front} {from} a + b.
+AYAZ4045 A query begins in the next line, one step to the right.
+AYAZ4046 Behind the name stands '{from}': {front} {from} {rest}
+AYAZ4047 Behind '{from}' stands a question or a calculation: {front} {from} a + b. A query begins in the next line, without '{from}' behind the name.
+AYAZ4048 A query begins in the next line, one step to the right, without '{from}' behind the name.
+AYAZ4049 This gives things, and these are numbers. What is said about them all is a number again: {measure} {number} ...
+AYAZ4050 This gives the things themselves, so there is no '{calculate}'. Leave it out, or leave out '{many}' above and say which number it is.
+AYAZ4051 Nothing more stands in this {measure}. {order}
+AYAZ4052 By which number of theirs? Ask each of them, such as {order} {subject}.health().
+AYAZ4053 The query needs a '{word}' here. {order}
+AYAZ4054 '{subject}' stands here, not {found}.
+AYAZ4055 Without '{limit}' the order changes nothing. Say how many with '{limit}', or leave '{order}' out.
+AYAZ4056 How many at most: a whole number from 1 on.
+AYAZ4057 A query ends with {ways}, not with '{name}'.{near}
+AYAZ4058 A query starts with '{select}'. A calculation stands in one line: {front} {from} a + b.
+AYAZ4059 No bare number here. Give it a name with '{constant}'.
+AYAZ4060 No text here. Give it a name with '{constant} {text}'.
+AYAZ4061 No bare {what} here. Give it a name with '{constant}', and write that name behind '{behind}'.
+AYAZ4062 {why} Give it a name with '{measure}'.
+AYAZ4063 '{name}.{output}' is not {what}.
+AYAZ4064 '{name}' is not {what}.
+AYAZ4065 No function here. Give it a name with '{measure}'.
+AYAZ4066 '{name}' cannot be handed over.
+AYAZ4067 Parentheses belong to it, because it {does}: {call}(). Only an event has none.
+AYAZ4068 '{name}' is a number; compare it, such as {name} > 5.
+AYAZ4069 '{name}' is not a name written with '{word}'.
+AYAZ4070 '{name}.{output}' is not a name written with '{word}'.
+AYAZ4071 The line ends here; '.' is too much.
+AYAZ4072 '{one}' is true or false; it cannot be given here.
+AYAZ4073 '{function}' takes a {wanted} here, and '{one}' is a {own}.
+AYAZ4074 '{function}' takes {count}, here {is} {given}.
+AYAZ4075 '{name}' is an event; a query asks a question.
+AYAZ4076 '{name}' gives many things, not yes or no. Go through them with '{measure}'.
+AYAZ4077 '{name}' is a command; here stands a question or an event.{advice}
+AYAZ4078 '{name}' {what}. Compare it with = <> > < >= <=.
+AYAZ4079 A condition stands here, such as first_guard.sleeps(), not '{name}'.
+AYAZ4080 '{name}' is a {kind}, not a number; ask a question about it, such as {name}.sleeps().
+AYAZ4081 '{name}' is a text, it cannot be compared.
+AYAZ4082 '{name}' does not give many things to go through.
+AYAZ4083 This is not finished.
+AYAZ4084 These are many {gives}, not many {own}: {measure} {many} {gives} {name}
+AYAZ4085 This is the same for all of them, so it puts nobody in order. Ask something about '{name}'.
+AYAZ4086 '{name}' gives many things, not one. Go through them: {each} x {from} {name}
+AYAZ4087 This gives a {gives}, not a {says}: {measure} {gives} {name}
+AYAZ4088 A number and a time do not go together.
+AYAZ4089 '{name}' is {what}; a number or a time stands here.
+AYAZ4090 '{sign}' takes numbers, not times.
+AYAZ4091 '{name}' is zero; nothing is divided by zero.
+AYAZ4092 A {kind} has no size to go by; only numbers can be put in order.
+AYAZ4093 A {kind} is not a number; only {count} and {exist} work here.
+AYAZ4094 '{name}' is a type and does not say which ones. Ask who has them, such as sand_gate.guard().
+AYAZ4095 The smaller one stands first. To count down, use '{order}' with '{descend}'.
+AYAZ4096 A query looks at {many} numbers at most.
+AYAZ4097 A step does not change; a number or a {constant} stands here.
+AYAZ4098 A step goes up; zero and less never come to the end.
+AYAZ4099 '{name}' is not a number.
+AYAZ4100 '{first}' reads itself, by way of {way}.
+AYAZ4101 '{turns}' is a time. How often stands here, 'push_count.{turn}'; how long it may take stands behind it, '{within} {turns}'.
+AYAZ4102 '{time}' is a number. How often is said with its unit: {time}.{turn}
+AYAZ4103 '{time}' is {what}. Here stands how long, and that is a time, such as: {constant} {kind} short_rest 3.second
+AYAZ4104 An event is over in a moment; '{word}' asks a question.
+AYAZ4105 A number and a time cannot be compared: on the left stands {left}, on the right {right}.
+AYAZ4106 '{name}' is {what}, it cannot be compared.
+AYAZ4107 '{name}' gives no number.
+AYAZ4108 Here is divided by '{name}', and it can be zero. Ask that first, in this line: {name} <> 0 and ...

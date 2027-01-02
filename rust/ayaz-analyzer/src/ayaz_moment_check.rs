@@ -1,5 +1,5 @@
 use crate::AyazBoundCondition;
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazMessage, AyazPlace, AyazVocabulary, ayaz_message};
 
 /// Whether a condition is about something that happens. An event is over in the moment in which it
 /// comes, so not everybody can wait for it.
@@ -48,17 +48,16 @@ impl AyazMomentCheck<'_> {
                     return Ok(false);
                 }
                 let not = word(AyazKeyword::Not);
-                format!("'{not}' does not go with an event; an event only happens.")
+                ayaz_message!(3063; "'{not}' does not go with an event; an event only happens.";
+                    not)
             }
             One(_) => {
                 if !condition.has_moment() {
                     return Ok(false);
                 }
                 let [xor, or] = [AyazKeyword::Xor, AyazKeyword::Or].map(word);
-                format!(
-                    "'{xor}' joins questions. Events come in one by one, so '{or}' is enough for \
-                     them."
-                )
+                ayaz_message!(3064; "'{xor}' joins questions. Events come in one by one, so \
+                    '{or}' is enough for them."; xor, or)
             }
             All(all) => match self.count(all)? {
                 0 => return Ok(false),
@@ -68,11 +67,10 @@ impl AyazMomentCheck<'_> {
             Any(all) => match self.count(all)? {
                 0 => return Ok(false),
                 count if count == all.len() => return Ok(true),
-                _ => format!(
-                    "'{}' joins events with events and questions with questions, not one with the \
-                     other.",
-                    word(AyazKeyword::Or)
-                ),
+                _ => {
+                    ayaz_message!(3065; "'{or}' joins events with events and questions with \
+                        questions, not one with the other."; or = word(AyazKeyword::Or))
+                }
             },
         };
         Err(self.place.error(message))
@@ -84,7 +82,7 @@ impl AyazMomentCheck<'_> {
     }
 
     /// Whoever writes `a and b` wants both. They come one after the other, and that can be said.
-    fn two_events(&self) -> String {
+    fn two_events(&self) -> AyazMessage {
         use AyazKeyword::*;
         let [wait, until, and, or, work] =
             [Wait, Until, And, Or, Work].map(|keyword| self.vocabulary.spelling_of(keyword));
@@ -96,10 +94,8 @@ impl AyazMomentCheck<'_> {
             [_, second] if !line.contains(&format!(" {or} ")) && !second.contains(' ') => second,
             _ => "...",
         };
-        format!(
-            "Events come in one by one, so two of them are never there together. If both have to \
-             happen, wait for the second one in a line of its own in '{work}': {front}{second}. If \
-             one of them is enough, write '{or}'."
-        )
+        ayaz_message!(3066; "Events come in one by one, so two of them are never there together. \
+            If both have to happen, wait for the second one in a line of its own in '{work}': \
+            {front}{second}. If one of them is enough, write '{or}'."; work, front, second, or)
     }
 }

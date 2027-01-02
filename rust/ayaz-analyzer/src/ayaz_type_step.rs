@@ -1,5 +1,5 @@
 use crate::{AyazDeclaration, AyazModel, AyazSymbolId};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazMessage, AyazVocabulary, ayaz_message};
 use ayaz_parser::{AyazName, AyazProject, AyazType};
 
 /// The second step: which type each type extends, and which traits it has. That has to be known
@@ -67,9 +67,8 @@ impl<'a> AyazTypeStep<'a> {
             return Ok(id);
         }
         let word = self.vocabulary.spelling_of(AyazKeyword::Trait);
-        Err(name.place.error(format!(
-            "'{name}' is a trait. It stands under the type, one step to the right: {word} {name}."
-        )))
+        Err(name.place.error(ayaz_message!(2063; "'{name}' is a trait. It stands under the type, \
+            one step to the right: {word} {name}."; name, word)))
     }
 
     /// One of the traits below a type. Each stands there once.
@@ -84,32 +83,29 @@ impl<'a> AyazTypeStep<'a> {
         if !self.model.is_trait(found) {
             let [kind, extend] = [AyazKeyword::Type, AyazKeyword::Extend]
                 .map(|word| self.vocabulary.spelling_of(word));
-            return Err(name.place.error(format!(
-                "'{name}' is a type, not a trait. Behind the name of the type: {kind} {} {extend} \
-                 {name}.",
-                declared.name
-            )));
+            return Err(name.place.error(ayaz_message!(2064; "'{name}' is a type, not a trait. \
+                Behind the name of the type: {kind} {own} {extend} {name}."; name, kind,
+                own = declared.name, extend)));
         }
         let own = self.model.symbol(id);
         if own.is_some_and(|own| own.own.traits.contains(&found)) {
-            return Err(name.place.error(format!("'{name}' stands here twice.")));
+            return Err(name
+                .place
+                .error(ayaz_message!(3005; "'{word}' stands here twice."; word = name)));
         }
         Ok(found)
     }
 
     /// Goes up from a type to all that it extends. Nobody may meet himself there, and nobody has a
     /// trait twice.
-    fn check(&mut self, id: AyazSymbolId) -> Result<(), String> {
+    fn check(&mut self, id: AyazSymbolId) -> Result<(), AyazMessage> {
         let mut way = vec![id];
         let mut next = self.model.symbol(id).and_then(|own| own.own.kind);
         while let Some(up) = next {
             if way.contains(&up) {
                 let names: Vec<_> = way.iter().map(|&id| self.model.name_of(id)).collect();
-                let message = format!(
-                    "'{}' extends itself, by way of {}.",
-                    self.model.name_of(id),
-                    names.join(", ")
-                );
+                let message = ayaz_message!(2065; "'{name}' extends itself, by way of {way}.";
+                    name = self.model.name_of(id), way = names.join(", "));
                 // It has no end when one goes up, so that way is cut.
                 if let Some(symbol) = self.model.symbol_mut(id) {
                     symbol.own.kind = None;
@@ -123,12 +119,9 @@ impl<'a> AyazTypeStep<'a> {
         for own in traits(id).unwrap_or_default() {
             let has = |up: &&AyazSymbolId| traits(**up).is_some_and(|all| all.contains(own));
             if let Some(&up) = way.iter().skip(1).find(has) {
-                return Err(format!(
-                    "'{}' has the trait '{}' already, from '{}'.",
-                    self.model.name_of(id),
-                    self.model.name_of(*own),
-                    self.model.name_of(up)
-                ));
+                return Err(ayaz_message!(2066; "'{kind}' has the trait '{name}' already, from \
+                        '{other}'."; kind = self.model.name_of(id),
+                        name = self.model.name_of(*own), other = self.model.name_of(up)));
             }
         }
         Ok(())

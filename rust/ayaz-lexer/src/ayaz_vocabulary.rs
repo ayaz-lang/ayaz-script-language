@@ -1,4 +1,4 @@
-use crate::{AyazBasic, AyazKeyword, AyazMath, AyazUnit, AyazWord};
+use crate::{AyazBasic, AyazKeyword, AyazMath, AyazMessage, AyazUnit, AyazWord, ayaz_phrase};
 use std::collections::HashMap;
 
 /// How the words of the language are written. This is the only place that knows it.
@@ -171,12 +171,12 @@ impl AyazVocabulary {
     }
 
     /// Says them one after the other, with an "or" for people in front of the last.
-    pub fn one_of(&self, words: &[impl Into<AyazWord> + Copy]) -> String {
+    pub fn one_of(&self, words: &[impl Into<AyazWord> + Copy]) -> AyazMessage {
         let words: Vec<_> = words.iter().map(|&word| self.spelling_of(word)).collect();
         match words.split_last() {
-            Some((last, [])) => last.to_string(),
-            Some((last, others)) => format!("{} or {last}", others.join(", ")),
-            None => String::new(),
+            Some((&last, [])) => last.into(),
+            Some((last, others)) => ayaz_phrase!("{all} or {last}"; all = others.join(", "), last),
+            None => AyazMessage::default(),
         }
     }
 }

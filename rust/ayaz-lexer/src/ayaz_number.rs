@@ -1,3 +1,4 @@
+use crate::{AyazMessage, ayaz_message};
 use std::cmp::Ordering;
 use std::fmt::{Display, Formatter, Result};
 
@@ -137,15 +138,17 @@ impl AyazNumber {
 
     /// Why this cannot say how often something is done. It is never rounded: nobody would know in
     /// which direction.
-    pub fn is_no_count(self, name: &str) -> Option<String> {
+    pub fn is_no_count(self, name: &str) -> Option<AyazMessage> {
         let number = self.rounded(4);
         if !self.is_whole() {
-            return Some(format!(
-                "'{name}' is {number}, and there is no part of a turn. It has to be a whole number."
-            ));
+            return Some(
+                ayaz_message!(4001; "'{name}' is {number}, and there is no part of a turn. It has \
+                    to be a whole number."; name, number),
+            );
         }
         self.is_below_zero().then(|| {
-            format!("'{name}' is {number}, and nobody can do something less often than never.")
+            ayaz_message!(4002; "'{name}' is {number}, and nobody can do something less often \
+                than never."; name, number)
         })
     }
 

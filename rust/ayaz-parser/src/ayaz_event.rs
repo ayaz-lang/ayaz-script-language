@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazName, AyazWhen};
-use ayaz_lexer::{AyazError, AyazLine, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazLine, AyazVocabulary, ayaz_message};
 
 /// Something that happens to a thing: `event knocked`. Nobody says it to the door; the door tells
 /// of it, and a script may wait for it.
@@ -39,15 +39,11 @@ impl AyazEvent {
             return Ok(name);
         }
         Err(sentence.error(if sentence.next().is_sign(")") {
-            format!(
-                "An event has no parentheses. It takes nothing, it only says that it happened: \
-                 {name}"
-            )
+            ayaz_message!(2007; "An event has no parentheses. It takes nothing, it only says that \
+                it happened: {name}"; name)
         } else {
-            format!(
-                "An event takes nothing, it only says that it happened: {name}. Let the one tell \
-                 of it whom it is about, such as 'sand_gate.entered'."
-            )
+            ayaz_message!(2008; "An event takes nothing, it only says that it happened: {name}. \
+                Let the one tell of it whom it is about, such as 'sand_gate.entered'."; name)
         }))
     }
 }

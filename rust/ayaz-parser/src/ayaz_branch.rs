@@ -1,7 +1,10 @@
 use crate::ayaz_condition_reader::AyazConditionReader;
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazBlock, AyazComparison, AyazCondition, AyazConditionPlace, AyazStatement};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazPlace, AyazTokenKind, AyazVocabulary};
+use ayaz_lexer::{
+    AyazError, AyazKeyword, AyazLine, AyazMessage, AyazPlace, AyazTokenKind, AyazVocabulary,
+    ayaz_message, ayaz_phrase,
+};
 
 /// An `if` or an `else if`: a question, and what is done when it is so.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -33,10 +36,9 @@ impl AyazBranch {
         let condition = AyazConditionReader::new(sentence, place).read()?;
         if !sentence.accept_keyword(AyazKeyword::Then) {
             let then = sentence.vocabulary().spelling_of(AyazKeyword::Then);
-            return Err(sentence.error(format!(
-                "Behind the question stands '{then}', not {}.",
-                sentence.describe()
-            )));
+            return Err(sentence
+                .error(ayaz_message!(4004; "Behind the question stands '{then}', \
+                not {found}."; then, found => sentence.describe())));
         }
         sentence.close()?;
         Ok(condition)
@@ -48,7 +50,8 @@ impl AyazBranch {
             let [otherwise, then] = [AyazKeyword::Else, AyazKeyword::Then]
                 .map(|word| sentence.vocabulary().spelling_of(word));
             return Err(sentence
-                .error(format!("Behind '{otherwise}' stands no '{then}'; it asks nothing.")));
+                .error(ayaz_message!(4005; "Behind '{otherwise}' stands no '{then}'; it asks \
+                    nothing."; otherwise, then)));
         }
         sentence.close()
     }
@@ -67,15 +70,13 @@ impl AyazBranch {
         if below.is_none() || is_else_if {
             return AyazSentence::new(line, vocabulary).nothing_below(word);
         }
-        line.end.place.error(format!(
-            "Nothing is done here when it is so. {}, without '{otherwise}'.",
-            Self::turned_round(line, vocabulary)
-        ))
+        line.end.place.error(ayaz_message!(4006; "Nothing is done here when it is so. {advice}, \
+            without '{otherwise}'."; advice => Self::turned_round(line, vocabulary), otherwise))
     }
 
     /// How to ask the opposite. One question gets a `not`, or loses it. Whoever compares, or joins
     /// several, has to think himself.
-    fn turned_round(line: &AyazLine, vocabulary: &AyazVocabulary) -> String {
+    fn turned_round(line: &AyazLine, vocabulary: &AyazVocabulary) -> AyazMessage {
         use AyazKeyword::{And, If, Not, Or, Then, Xor};
         let [word, then, not] = [If, Then, Not].map(|word| vocabulary.spelling_of(word));
         let is_joined = line.tokens.iter().any(|token| {
@@ -85,11 +86,11 @@ impl AyazBranch {
         let asked = line.end.place.text.trim();
         let question = asked.strip_prefix(&format!("{word} ")).filter(|_| !is_joined);
         let Some(question) = question.filter(|asked| asked.ends_with(&format!(" {then}"))) else {
-            return "Ask the other way round".to_string();
+            return ayaz_phrase!("Ask the other way round");
         };
         match question.strip_prefix(&format!("{not} ")) {
-            Some(question) => format!("Write: {word} {question}"),
-            None => format!("Write: {word} {not} {question}"),
+            Some(question) => ayaz_phrase!("Write: {word} {question}"; word, question),
+            None => ayaz_phrase!("Write: {word} {not} {question}"; word, not, question),
         }
     }
 }

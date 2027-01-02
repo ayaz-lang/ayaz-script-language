@@ -1,10 +1,10 @@
-use crate::AyazVocabulary;
 use crate::ayaz_cursor::AyazCursor;
 use crate::ayaz_normal_form::AyazNormalForm;
 use crate::ayaz_text::AyazText;
 use crate::{
     AyazAlphabet, AyazError, AyazKeyword, AyazNumber, AyazPlace, AyazToken, AyazTokenKind,
 };
+use crate::{AyazMessage, AyazVocabulary, ayaz_message};
 use std::sync::Arc;
 
 /// Cuts one line into words, from the left to the right:
@@ -75,7 +75,7 @@ impl<'a> AyazLineReader<'a> {
     }
 
     /// A mistake at the place where the finger is.
-    pub fn error(&self, message: impl Into<String>) -> AyazError {
+    pub fn error(&self, message: impl Into<AyazMessage>) -> AyazError {
         self.place(self.cursor.at()).error(message)
     }
 
@@ -124,11 +124,12 @@ impl<'a> AyazLineReader<'a> {
         let start = self.cursor.at();
         self.cursor.skip_while(|sign| AyazAlphabet::is_inside_small(sign) || sign == '_');
         if self.cursor.is_at(|sign| sign.is_ascii_digit()) {
-            return Err(self.error("A name has letters and _ only, no digit."));
+            return Err(self.error(ayaz_message!(1003; "A name has letters and _ only, no digit.")));
         }
         if self.cursor.is_at(AyazAlphabet::is_big) {
             return Err(self.error(
-                "A name is small all the way; only a type or a script starts with a big letter.",
+                ayaz_message!(1004; "A name is small all the way; only a type or a script starts \
+                    with a big letter."),
             ));
         }
         self.add_name(start)
@@ -139,7 +140,8 @@ impl<'a> AyazLineReader<'a> {
         let start = self.cursor.at();
         self.cursor.skip_while(AyazAlphabet::is_inside);
         if self.cursor.is_at(|sign| sign == '_' || sign.is_ascii_digit()) {
-            return Err(self.error("A type or a script is written in one piece, such as OldGiant."));
+            return Err(self.error(ayaz_message!(1005; "A type or a script is written in one \
+                piece, such as OldGiant.")));
         }
         self.add_name(start)
     }
@@ -149,10 +151,8 @@ impl<'a> AyazLineReader<'a> {
         let word = AyazNormalForm::of(&self.cursor.since(start));
         let place = self.place(start);
         if AyazAlphabet::is_mixed(&word) {
-            return Err(place.error(format!(
-                "'{word}' has letters of two alphabets, and some of them look alike. \
-                 Write all of it with one."
-            )));
+            return Err(place.error(ayaz_message!(1006; "'{word}' has letters of two alphabets, \
+                and some of them look alike. Write all of it with one."; word)));
         }
         let kind =
             self.vocabulary.keyword_of(&word).map_or(AyazTokenKind::Name, AyazTokenKind::Keyword);
@@ -173,11 +173,13 @@ impl<'a> AyazLineReader<'a> {
         }
         let place = self.place(start);
         if self.cursor.is_at(|sign| !matches!(sign, ' ' | ',' | ')' | '.')) {
-            return Err(place.error("A name has letters and _ only, no digit."));
+            return Err(
+                place.error(ayaz_message!(1003; "A name has letters and _ only, no digit."))
+            );
         }
         let text = self.cursor.since(start);
         let Some(number) = AyazNumber::parse(&text) else {
-            return Err(place.error("This number is too big."));
+            return Err(place.error(ayaz_message!(1007; "This number is too big.")));
         };
         self.add(AyazTokenKind::Number(number), text, place);
         Ok(())
@@ -188,7 +190,9 @@ impl<'a> AyazLineReader<'a> {
     fn read_text(&mut self) -> Result<(), AyazError> {
         let at = self.cursor.at();
         let Some(text) = AyazText::read(self.texts, self.index, at, self.indent) else {
-            return Err(self.error("This text never ends; a quote is missing."));
+            return Err(
+                self.error(ayaz_message!(1008; "This text never ends; a quote is missing."))
+            );
         };
         self.add(AyazTokenKind::Text, text.content, self.place(at));
         self.index = text.index;
@@ -210,7 +214,9 @@ impl<'a> AyazLineReader<'a> {
         match (sign, self.peek()) {
             ('<' | '>', Some('=')) | ('<', Some('>')) => self.cursor.step(),
             (_, Some('=' | '<' | '>')) => {
-                return Err(self.place(start).error("There is =, <>, <, >, <= and >=."));
+                return Err(self
+                    .place(start)
+                    .error(ayaz_message!(1009; "There is =, <>, <, >, <= and >=.")));
             }
             _ => {}
         }
@@ -219,16 +225,16 @@ impl<'a> AyazLineReader<'a> {
     }
 
     /// What to say about a sign that is not of the language, but that many bring with them.
-    fn stranger(&self, sign: char) -> String {
+    fn stranger(&self, sign: char) -> AyazMessage {
         match sign {
-            '_' => "A name starts with a letter.".to_string(),
-            '\'' => "A text stands in double quotes.".to_string(),
-            '!' => format!(
-                "There is no '!'. Not equal is '<>', and a question is turned round with '{}'.",
-                self.vocabulary.spelling_of(AyazKeyword::Not)
-            ),
-            '%' => "There is no '%'.".to_string(),
-            _ => format!("'{sign}' does not belong to the language."),
+            '_' => ayaz_message!(1010; "A name starts with a letter."),
+            '\'' => ayaz_message!(1011; "A text stands in double quotes."),
+            '!' => {
+                ayaz_message!(1012; "There is no '!'. Not equal is '<>', and a question is turned \
+                    round with '{not}'."; not = self.vocabulary.spelling_of(AyazKeyword::Not))
+            }
+            '%' => ayaz_message!(1013; "There is no '%'."),
+            _ => ayaz_message!(1014; "'{sign}' does not belong to the language."; sign),
         }
     }
 }

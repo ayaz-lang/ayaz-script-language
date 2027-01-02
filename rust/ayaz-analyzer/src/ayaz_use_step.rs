@@ -1,5 +1,5 @@
 use crate::{AyazBinder, AyazDeclaration, AyazModel, AyazSymbol};
-use ayaz_lexer::{AyazError, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazVocabulary, ayaz_message};
 use ayaz_parser::AyazProject;
 
 /// The last step: what nobody needs.
@@ -13,7 +13,9 @@ impl AyazUseStep {
             .scopes
             .iter()
             .flat_map(|scope| scope.uses.iter().filter(|(name, _)| !scope.used.contains(name)));
-        let uses = uses.map(|(name, place)| place.error(format!("'{name}' is not used here.")));
+        let uses = uses.map(|(name, place)| {
+            place.error(ayaz_message!(2067; "'{name}' is not used here."; name))
+        });
         let unused = model.symbols().filter(|(_, own)| !own.is_used && Self::is_for_use(own));
         let unused =
             unused.map(|(_, own)| own.name().place.error(AyazBinder::never_used(&own.name().text)));

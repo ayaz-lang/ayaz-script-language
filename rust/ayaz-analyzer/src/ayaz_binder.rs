@@ -1,6 +1,6 @@
 use crate::ayaz_script_scope::AyazScriptScope;
 use crate::{AyazBoundName, AyazDeclaration, AyazModel, AyazSymbolId, AyazValueType};
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazVocabulary};
+use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazMessage, AyazVocabulary, ayaz_message};
 use ayaz_parser::{AyazName, AyazReference};
 
 /// Finds out whom the names in a sentence mean, and whether what is said fits to them. The
@@ -81,13 +81,18 @@ impl<'a> AyazBinder<'a> {
             return match (kind, output) {
                 (AyazValueType::Basic(basic), _) => Ok((bound, basic)),
                 (_, Some(output)) => {
-                    Err(name.place.error(format!("'{name}.{output}' is not {what}.")))
+                    Err(name.place.error(ayaz_message!(4063; "'{name}.{output}' is not {what}.";
+                        name, output, what => what)))
                 }
-                (_, None) => Err(name.place.error(format!("'{name}' is not {what}."))),
+                (_, None) => Err(name.place.error(ayaz_message!(4064; "'{name}' is not {what}.";
+                    name, what => what))),
             };
         }
         if output.is_some() {
-            return Err(self.no_output(name, format!("'{name}' is not {what}.")));
+            return Err(self.no_output(
+                name,
+                ayaz_message!(4064; "'{name}' is not {what}."; name, what => what),
+            ));
         }
         self.check_one(name)?;
         let is_value = |own: &AyazDeclaration| own.basic().is_some();
@@ -118,7 +123,8 @@ impl<'a> AyazBinder<'a> {
         }
         if given.output.is_some() {
             let measure = self.word(AyazKeyword::Measure);
-            let why = format!("No function here. Give it a name with '{measure}'.");
+            let why =
+                ayaz_message!(4065; "No function here. Give it a name with '{measure}'."; measure);
             return Err(self.no_output(name, why));
         }
         self.check_one(name)?;
@@ -129,26 +135,25 @@ impl<'a> AyazBinder<'a> {
                 symbol.and_then(|own| own.own.kind).map(AyazValueType::Thing)
             }
             Some(AyazDeclaration::Type(_)) => {
-                let message = format!("'{name}' is a type; say which one.");
+                let message = ayaz_message!(2035; "'{name}' is a type; say which one."; name);
                 return Err(name.place.error(message));
             }
             other => other.and_then(AyazDeclaration::basic).map(AyazValueType::Basic),
         };
-        let cannot = || name.place.error(format!("'{name}' cannot be handed over."));
+        let cannot =
+            || name.place.error(ayaz_message!(4066; "'{name}' cannot be handed over."; name));
         Ok((AyazBoundName::Symbol(id), kind.ok_or_else(cannot)?))
     }
 
     /// `watch.dead`, and nobody with the name `watch` has started. If the name means somebody else,
     /// it is said `why` this cannot stand here.
-    pub(crate) fn no_output(&self, name: &AyazName, why: String) -> AyazError {
+    pub(crate) fn no_output(&self, name: &AyazName, why: AyazMessage) -> AyazError {
         if self.look(&name.text).is_some() {
             return name.place.error(why);
         }
-        name.place.error(format!(
-            "No script with the name '{name}' has started up to here. What it hands on is there \
-             after '{}'.",
-            self.word(AyazKeyword::Await)
-        ))
+        name.place.error(ayaz_message!(3054; "No script with the name '{name}' has started up to \
+            here. What it hands on is there after '{await}'."; name,
+            await = self.word(AyazKeyword::Await)))
     }
 
     /// Whether something of one kind may stand where another kind is wanted. A gull may stand where

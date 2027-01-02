@@ -1,6 +1,6 @@
 use crate::ayaz_module_circle::AyazModuleCircle;
 use crate::{AyazDeclaration, AyazModel, AyazScope};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazMessage, AyazVocabulary, ayaz_message};
 use ayaz_parser::{AyazAddress, AyazPage, AyazProject, AyazSuggestion, AyazUse};
 
 /// The first step: who is there, and who sees whom.
@@ -48,7 +48,8 @@ impl<'a> AyazNameStep<'a> {
         for declaration in AyazDeclaration::all_of(page) {
             let name = declaration.name().clone();
             if !self.model.declare(package, number, declaration) {
-                let message = format!("'{name}' is declared already. {}", Self::ANOTHER_NAME);
+                let message = ayaz_message!(2049; "'{name}' is declared already. {advice}"; name,
+                    advice => Self::ANOTHER_NAME);
                 self.mistakes.push(name.place.error(message));
             }
         }
@@ -74,21 +75,23 @@ impl<'a> AyazNameStep<'a> {
     }
 
     /// One `use`: brings a name into the scope, or says why it cannot.
-    fn bring(&self, wish: &AyazUse, scope: &mut AyazScope) -> Result<(), String> {
+    fn bring(&self, wish: &AyazUse, scope: &mut AyazScope) -> Result<(), AyazMessage> {
         let (address, name) = (&wish.address, &wish.name);
         let word = self.vocabulary.spelling_of(AyazKeyword::Use);
         let found = self.model.package(Some(address)).and_then(|names| names.get(name));
         let mut below = address.clone();
         below.folders.push(name.clone());
         if found.is_none() && self.model.package(Some(&below)).is_some() {
-            return Err(format!(
-                "{below} is a package. Say what is wanted of it, one name in one line."
-            ));
+            return Err(
+                ayaz_message!(2050; "{below} is a package. Say what is wanted of it, one name in \
+                    one line."; below),
+            );
         }
         if scope.package.as_ref() == Some(address) {
-            return Err(format!(
-                "'{name}' stands in the same package; it is there without '{word}'."
-            ));
+            return Err(
+                ayaz_message!(2051; "'{name}' stands in the same package; it is there without \
+                    '{word}'."; name, word),
+            );
         }
         let Some((id, symbol)) = found.and_then(|id| Some((id, self.model.symbol(id)?))) else {
             return Err(self.not_there(address, name));
@@ -97,12 +100,15 @@ impl<'a> AyazNameStep<'a> {
             return Err(symbol.is_secret());
         }
         match scope.add(name, id) {
-            Some(other) if other == id => return Err(format!("'{name}' is used already.")),
+            Some(other) if other == id => {
+                return Err(ayaz_message!(2052; "'{name}' is used already."; name));
+            }
             Some(other) => {
                 let other = self.model.symbol(other).map(|own| own.address()).unwrap_or_default();
-                return Err(format!(
-                    "There is a '{name}' here already, {other}. One name is one thing."
-                ));
+                return Err(
+                    ayaz_message!(2053; "There is a '{name}' here already, {other}. One name is \
+                        one thing."; name, other),
+                );
             }
             None => scope.uses.push((name.clone(), wish.place.clone())),
         }
@@ -110,16 +116,17 @@ impl<'a> AyazNameStep<'a> {
     }
 
     /// There is no such name in the package, or not even the package.
-    fn not_there(&self, address: &AyazAddress, name: &str) -> String {
+    fn not_there(&self, address: &AyazAddress, name: &str) -> AyazMessage {
         let Some(there) = self.model.package(Some(address)) else {
             let known: Vec<_> = self.model.packages().map(ToString::to_string).collect();
             let known = known.iter().map(String::as_str);
             let near = AyazSuggestion::near(&address.to_string(), known);
-            return format!("There is no package {address}.{near}");
+            return ayaz_message!(2054; "There is no package {address}.{near}"; address,
+                near => near);
         };
         let known = there.all().iter().filter_map(|&id| self.model.symbol(id));
         let known = known.filter(|symbol| !symbol.declaration.is_secret());
         let near = AyazSuggestion::near(name, known.map(|own| own.name().text.as_str()));
-        format!("{address} has no '{name}'.{near}")
+        ayaz_message!(2055; "{address} has no '{name}'.{near}"; address, name, near => near)
     }
 }

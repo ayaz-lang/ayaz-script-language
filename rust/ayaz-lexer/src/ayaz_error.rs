@@ -1,4 +1,4 @@
-use crate::AyazPlace;
+use crate::{AyazMessage, AyazPlace};
 use std::fmt::{Display, Formatter, Result};
 
 /// A mistake in a script: what is wrong, and where.
@@ -9,8 +9,19 @@ use std::fmt::{Display, Formatter, Result};
 pub struct AyazError {
     /// What is wrong and what to do about it, in words for somebody who is learning.
     pub message: String,
+    /// The same with its number and its parts, for whoever says it in another language.
+    pub said: Box<AyazMessage>,
     /// Where it stands, so that an editor can mark it.
     pub place: AyazPlace,
+}
+
+impl AyazError {
+    /// The same as it is shown to people, with its number in front of the message:
+    /// `ev.ayaz, line 1: AYAZ1010: A name starts with a letter.`
+    pub fn numbered(&self) -> String {
+        let message = format!("{}: {}", self.said.name(), self.message);
+        Self { message, ..self.clone() }.to_string()
+    }
 }
 
 /// Shows the message, the line of the script, and a mark under the place:

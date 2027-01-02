@@ -1,7 +1,7 @@
 use crate::ayaz_condition_reader::AyazConditionReader;
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazCondition, AyazConditionPlace, AyazReference, AyazStatement};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, AyazTokenKind, AyazUnit};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, AyazTokenKind, AyazUnit, ayaz_message};
 
 /// Does all of it again and again.
 ///
@@ -34,10 +34,11 @@ impl AyazRepeat {
         use AyazKeyword::{Ensure, Repeat, Until, Within};
         let [repeat, ensure] = [Repeat, Ensure].map(|word| sentence.vocabulary().spelling_of(word));
         if sentence.now().is_keyword(Within) {
-            return Err(sentence.error(format!(
-                "A '{repeat}' alone goes on for ever, so it cannot be over in time. How long the \
-                 script may take stands in '{ensure}'."
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3017; "A '{repeat}' alone goes on for ever, \
+                so it cannot be over in time. How long the script may take stands in \
+                '{ensure}'."; repeat, ensure),
+            ));
         }
         let mut own = Self::default();
         if sentence.accept_keyword(Until) {
@@ -46,9 +47,8 @@ impl AyazRepeat {
             own.turns = Some(Self::read_turns(sentence)?);
             own.read_limits(sentence, false)?;
             if sentence.now().is_keyword(Until) {
-                return Err(sentence.error(format!(
-                    "Either how often, or until something is so; not both in one '{repeat}'."
-                )));
+                return Err(sentence.error(ayaz_message!(3018; "Either how often, or until \
+                    something is so; not both in one '{repeat}'."; repeat)));
             }
         }
         sentence.close()?;
@@ -63,17 +63,17 @@ impl AyazRepeat {
         }
         let [repeat, within] = [Repeat, Within].map(|word| sentence.vocabulary().spelling_of(word));
         if self.until.is_some() {
-            return Err(sentence.error(format!(
-                "This '{repeat}' asks above already. The question stands above, and is asked \
-                 before the first round, or below, and is asked after it; not in both places."
-            )));
+            return Err(sentence.error(ayaz_message!(3019; "This '{repeat}' asks above already. \
+                The question stands above, and is asked before the first round, or below, and is \
+                asked after it; not in both places."; repeat)));
         }
         if let Some(turns) = &self.turns {
-            return Err(sentence.error(format!(
-                "This '{repeat}' says above already how often. Let '{repeat}' stand alone there, \
-                 and write here how often at most: {within} {turns}.{}",
-                sentence.vocabulary().spelling_of(AyazUnit::Turn)
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3020; "This '{repeat}' says above already how \
+                often. Let '{repeat}' stand alone there, and write here how often at most: \
+                {within} {turns}.{turn}"; repeat, within, turns,
+                turn = sentence.vocabulary().spelling_of(AyazUnit::Turn)),
+            ));
         }
         self.below = Some(sentence.now().place.clone());
         sentence.step();
@@ -108,10 +108,9 @@ impl AyazRepeat {
         }
         if sentence.now().is_keyword(Or) {
             let and = sentence.vocabulary().spelling_of(And);
-            return Err(sentence.error(format!(
-                "Join them with '{and}': it has to be over within both, so whichever is over \
-                 first ends it."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(3021; "Join them with '{and}': it has to be \
+                over within both, so whichever is over first ends it."; and)));
         }
         Ok(())
     }
@@ -124,7 +123,7 @@ impl AyazRepeat {
     ) -> Result<(), AyazError> {
         let start = sentence.now();
         let is_number = matches!(start.kind, AyazTokenKind::Number(_));
-        let twice = || start.place.error("How long stands here twice.");
+        let twice = || start.place.error(ayaz_message!(3022; "How long stands here twice."));
         let value = match AyazReference::read_value(sentence) {
             _ if is_number => None,
             // It is no value, and there is one already.
@@ -134,12 +133,13 @@ impl AyazRepeat {
         if is_number || Self::accept_turn(sentence) {
             if !may_count {
                 let within = sentence.vocabulary().spelling_of(AyazKeyword::Within);
-                return Err(start.place.error(format!(
-                    "How often stands in front already. Behind '{within}' stands a time here."
-                )));
+                return Err(start.place.error(ayaz_message!(3023; "How often stands in front \
+                    already. Behind '{within}' stands a time here."; within)));
             }
             if self.turns.is_some() {
-                return Err(start.place.error("How many turns stands here twice."));
+                return Err(start
+                    .place
+                    .error(ayaz_message!(3024; "How many turns stands here twice.")));
             }
             let Some(turns) = value else { return Err(Self::bare_number(sentence)) };
             self.turns = Some(turns);
@@ -162,7 +162,9 @@ impl AyazRepeat {
         }
         let turn = sentence.vocabulary().spelling_of(AyazUnit::Turn);
         sentence.accept_sign(".");
-        Err(sentence.error(format!("How often is said with its unit: {turns}.{turn}")))
+        Err(sentence.error(
+            ayaz_message!(3025; "How often is said with its unit: {turns}.{turn}"; turns, turn),
+        ))
     }
 
     /// Goes over `.turn`, if it stands here.
@@ -181,9 +183,7 @@ impl AyazRepeat {
         let [constant, repeat] =
             [AyazKeyword::Constant, AyazKeyword::Repeat].map(|word| words.spelling_of(word));
         let turn = words.spelling_of(AyazUnit::Turn);
-        sentence.error(format!(
-            "No bare number here. Give it a name with '{constant}', and write: {repeat} \
-             push_count.{turn}"
-        ))
+        sentence.error(ayaz_message!(3026; "No bare number here. Give it a name with \
+            '{constant}', and write: {repeat} push_count.{turn}"; constant, repeat, turn))
     }
 }

@@ -1,6 +1,6 @@
 use crate::ayaz_script_scope::AyazSure;
 use crate::{AyazBinder, AyazBoundName, AyazBoundStart, AyazDeclaration, AyazLocal, AyazSymbolId};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace, ayaz_message};
 use ayaz_parser::{AyazGiven, AyazName, AyazStart, AyazSuggestion};
 
 /// Binds the scripts that a script starts.
@@ -17,16 +17,18 @@ impl AyazBinder<'_> {
         let script = self.model.find(self.page, written, "a script", is_script)?;
         self.check_downwards(script, written)?;
         if self.script.as_ref().is_some_and(|own| own.id == script) {
-            return Err(written.place.error(format!(
-                "A script does not start itself. What is done again and again stands in a '{}'.",
-                self.word(AyazKeyword::Repeat)
-            )));
+            return Err(written.place.error(
+                ayaz_message!(3077; "A script does not start itself. \
+                What is done again and again stands in a '{repeat}'.";
+                repeat = self.word(AyazKeyword::Repeat)),
+            ));
         }
         let own = self.script.as_ref();
         let is_taken = own
             .is_some_and(|own| own.known(&name.text).is_some() || own.start(&name.text).is_some());
         if is_taken || self.look(&name.text).is_some() {
-            let message = format!("'{name}' is a name already. One name is one thing.");
+            let message =
+                ayaz_message!(2045; "'{name}' is a name already. One name is one thing."; name);
             return Err(name.place.error(message));
         }
         let given = self.bind_all_inputs(start, script)?;
@@ -55,17 +57,15 @@ impl AyazBinder<'_> {
         }
         if self.script.as_ref().is_some_and(|own| !own.open.is_empty()) {
             let trigger = self.word(AyazKeyword::Trigger);
-            return Err(place.error(format!(
-                "Here one would start for each of them, and all of them would have the same name. \
-                 What goes on beside, once for each, wakes up by itself: a script with a \
-                 '{trigger}' that hands one of them over."
-            )));
+            return Err(place.error(ayaz_message!(3078; "Here one would start for each of them, \
+                and all of them would have the same name. What goes on beside, once for each, \
+                wakes up by itself: a script with a '{trigger}' that hands one of them over.";
+                trigger)));
         }
         let [repeat, on] = [AyazKeyword::Repeat, AyazKeyword::On].map(|word| self.word(word));
-        Err(place.error(format!(
-            "Here it would start again and again, one beside the other. A task starts once: above \
-             the '{repeat}', or not under an '{on}' of an event."
-        )))
+        Err(place.error(ayaz_message!(3079; "Here it would start again and again, one beside the \
+            other. A task starts once: above the '{repeat}', or not under an '{on}' of an \
+            event."; repeat, on)))
     }
 
     /// Work goes only downwards: a script starts what lies in its own package or below it, and what
@@ -77,12 +77,11 @@ impl AyazBinder<'_> {
         if from.may_start(to) {
             return Ok(());
         }
-        Err(written.place.error(format!(
-            "'{written}' stands in {to}, and that does not lie inside {from}. Work goes only \
-             downwards: a script starts what lies in its own package or below it. Give '{written}' \
-             a module of its own, and both can start it. Or let it wake up by itself, with a '{}'.",
-            self.word(AyazKeyword::Trigger)
-        )))
+        Err(written.place.error(ayaz_message!(3080; "'{written}' stands in {to}, and that does \
+            not lie inside {from}. Work goes only downwards: a script starts what lies in its own \
+            package or below it. Give '{written}' a module of its own, and both can start it. Or \
+            let it wake up by itself, with a '{trigger}'."; written, to, from,
+            trigger = self.word(AyazKeyword::Trigger))))
     }
 
     /// What the script is given, one for each of its inputs. What has no `else` there has to be
@@ -96,7 +95,9 @@ impl AyazBinder<'_> {
         let inputs = inputs.map(|own| own.inputs.clone()).unwrap_or_default();
         let (name, kind) = (&start.name, &start.script);
         if inputs.is_empty() && !start.given.is_empty() {
-            return Err(Self::behind(name).error(format!("'{kind}' takes nothing.")));
+            return Err(
+                Self::behind(name).error(ayaz_message!(3081; "'{kind}' takes nothing."; kind))
+            );
         }
         let names: Vec<_> = inputs.iter().map(|(own, _, _)| own.text.as_str()).collect();
         let mut all = vec![None; inputs.len()];
@@ -104,17 +105,15 @@ impl AyazBinder<'_> {
             let input = self.input_of(given, number, kind, &names)?;
             let at = names.iter().position(|own| *own == input.text);
             let (Some(at), place) = (at, &input.place) else {
-                return Err(input.place.error(format!(
-                    "'{kind}' has no input '{input}'. It has {}.{}",
-                    names.join(", "),
-                    AyazSuggestion::near(&input.text, names.iter().copied())
-                )));
+                return Err(input.place.error(ayaz_message!(3082; "'{kind}' has no input \
+                    '{input}'. It has {names}.{near}"; kind, input, names = names.join(", "),
+                    near => AyazSuggestion::near(&input.text, names.iter().copied()))));
             };
             let (Some(slot), Some((_, wanted, _))) = (all.get_mut(at), inputs.get(at)) else {
                 continue;
             };
             if slot.is_some() {
-                return Err(place.error(format!("'{input}' is given twice.")));
+                return Err(place.error(ayaz_message!(3083; "'{input}' is given twice."; input)));
             }
             *slot = Some(self.bind_given_as(&given.value, *wanted, &input.text)?);
         }
@@ -131,11 +130,8 @@ impl AyazBinder<'_> {
         let (name, kind) = (&start.name, &start.script);
         let quoted: Vec<_> = missing.iter().map(|own| format!("'{own}'")).collect();
         let wanted: Vec<_> = missing.iter().map(|own| format!("{own}: ...")).collect();
-        name.place.error(format!(
-            "'{kind}' needs {}: {name}({}).",
-            quoted.join(" and "),
-            wanted.join(", ")
-        ))
+        name.place.error(ayaz_message!(3084; "'{kind}' needs {missing}: {name}({example}).";
+            kind, missing = quoted.join(" and "), name, example = wanted.join(", ")))
     }
 
     /// For which input something is given. It has to be said, so nobody has to know the order.
@@ -154,10 +150,9 @@ impl AyazBinder<'_> {
             Some(name) => format!("{name}: {value}"),
             None => names.iter().map(|own| format!("{own}: ...")).collect::<Vec<_>>().join(", "),
         };
-        Err(value.name.place.error(format!(
-            "Say what it is, by the name from the '{}' of '{kind}': {example}",
-            self.word(AyazKeyword::Input)
-        )))
+        Err(value.name.place.error(ayaz_message!(3085; "Say what it is, by the name from the \
+            '{input}' of '{kind}': {example}"; input = self.word(AyazKeyword::Input), kind,
+            example)))
     }
 
     /// The task behind `await`. It runs already, and it is not awaited twice.
@@ -170,16 +165,15 @@ impl AyazBinder<'_> {
         };
         let wait = self.word(AyazKeyword::Await);
         if !start.is_task {
-            return Err(name.place.error(format!(
-                "'{name}' has been awaited already. To run it once more, start another one: {wait} \
-                 {} other_{name}.",
-                self.model.name_of(start.script)
-            )));
+            return Err(name.place.error(
+                ayaz_message!(3086; "'{name}' has been awaited already. \
+                To run it once more, start another one: {wait} {script} other_{name}."; name,
+                wait, script = self.model.name_of(start.script)),
+            ));
         }
         if !script.is_some_and(|own| own.sure.contains(&AyazSure::Started(number))) {
-            return Err(name.place.error(format!(
-                "It is not sure that '{name}' was started here. Start it where every way comes by."
-            )));
+            return Err(name.place.error(ayaz_message!(3087; "It is not sure that '{name}' was \
+                started here. Start it where every way comes by."; name)));
         }
         Ok(number)
     }
@@ -191,10 +185,8 @@ impl AyazBinder<'_> {
         let tasks = starts.filter(|own| own.is_task).map(|own| own.name.text.as_str());
         let scripts = self.model.symbols().filter(|(_, own)| own.declaration.as_script().is_some());
         let known = tasks.chain(scripts.map(|(_, own)| own.name().text.as_str()));
-        name.place.error(format!(
-            "Behind '{wait}' stands a command, a script that starts here with its name, such as \
-             '{wait} Camera camera', or the name of a task; not '{name}'.{}",
-            AyazSuggestion::near(&name.text, known)
-        ))
+        name.place.error(ayaz_message!(3088; "Behind '{wait}' stands a command, a script that \
+            starts here with its name, such as '{wait} Camera camera', or the name of a task; not \
+            '{name}'.{near}"; wait, name, near => AyazSuggestion::near(&name.text, known)))
     }
 }

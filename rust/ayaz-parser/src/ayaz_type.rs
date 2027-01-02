@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazBlock, AyazEvent, AyazFunction, AyazName};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazVocabulary, ayaz_message, ayaz_phrase};
 
 /// A kind of thing: what one can say to it, and what can happen to it.
 ///
@@ -60,9 +60,10 @@ impl AyazType {
         self.is_secret = line.secret.is_some();
         let word = &sentence.now().text;
         sentence.step();
-        self.name = sentence.big_name(&format!("the name of the {word}"))?;
+        self.name = sentence.big_name(&ayaz_phrase!("the name of the {word}"; word))?;
         if self.is_trait && sentence.now().is_keyword(AyazKeyword::Extend) {
-            return Err(sentence.error("Only a type extends another; a trait stands alone."));
+            return Err(sentence
+                .error(ayaz_message!(2025; "Only a type extends another; a trait stands alone.")));
         }
         if sentence.accept_keyword(AyazKeyword::Extend) {
             self.extends = Some(sentence.name("the name of a type")?);
@@ -91,11 +92,11 @@ impl AyazType {
                 let [function, event, more] =
                     [AyazKeyword::Function, AyazKeyword::Event, AyazKeyword::Trait]
                         .map(|keyword| vocabulary.spelling_of(keyword));
-                return Err(sentence.error(format!(
-                    "Under a type stands what it can do and what happens to it: '{function}', \
-                     '{event}' or '{more}', not {}.",
-                    sentence.describe()
-                )));
+                return Err(sentence.error(
+                    ayaz_message!(2026; "Under a type stands what it can do \
+                    and what happens to it: '{function}', '{event}' or '{more}', not {found}.";
+                    function, event, more, found => sentence.describe()),
+                ));
             }
         }
         Ok(())
@@ -104,7 +105,8 @@ impl AyazType {
     /// The line `trait MouseHunter` inside of a type.
     fn read_trait(&self, mut sentence: AyazSentence) -> Result<AyazName, AyazError> {
         if self.is_trait {
-            let message = "A trait has no trait of its own. The type lists all of them.";
+            let message =
+                ayaz_message!(2027; "A trait has no trait of its own. The type lists all of them.");
             return Err(sentence.error(message));
         }
         sentence.step();

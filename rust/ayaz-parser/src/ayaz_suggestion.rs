@@ -1,4 +1,4 @@
-use ayaz_lexer::AyazAlphabet;
+use ayaz_lexer::{AyazAlphabet, AyazMessage, ayaz_phrase};
 
 /// Finds the word that somebody meant who made a slip of the pen.
 pub struct AyazSuggestion;
@@ -11,18 +11,20 @@ impl AyazSuggestion {
     /// use ayaz_parser::AyazSuggestion;
     ///
     /// let near = |word: &str| AyazSuggestion::near(word, ["open", "close"]);
-    /// assert_eq!(near("opne"), " Did you mean 'open'?");
-    /// assert_eq!(near("opeen"), " Did you mean 'open'?");
-    /// assert_eq!(near("colse"), " Did you mean 'close'?");
-    /// assert_eq!(near("nepo"), "");
-    /// assert_eq!(near(""), "");
+    /// assert_eq!(near("opne").to_string(), " Did you mean 'open'?");
+    /// assert_eq!(near("opeen").to_string(), " Did you mean 'open'?");
+    /// assert_eq!(near("colse").to_string(), " Did you mean 'close'?");
+    /// assert!(near("nepo").is_empty());
+    /// assert!(near("").is_empty());
     /// ```
-    pub fn near<'a>(word: &str, known: impl IntoIterator<Item = &'a str>) -> String {
+    pub fn near<'a>(word: &str, known: impl IntoIterator<Item = &'a str>) -> AyazMessage {
         let most = (word.chars().count() / 3).max(1);
         let far = known.into_iter().map(|other| (Self::distance(word, other), other));
         match far.min_by_key(|&(distance, _)| distance) {
-            Some((distance, best)) if distance <= most => format!(" Did you mean '{best}'?"),
-            _ => String::new(),
+            Some((distance, best)) if distance <= most => {
+                ayaz_phrase!(" Did you mean '{best}'?"; best)
+            }
+            _ => AyazMessage::default(),
         }
     }
 

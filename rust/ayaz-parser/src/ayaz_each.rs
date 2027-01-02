@@ -1,6 +1,8 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazCall, AyazName, AyazStatement};
-use ayaz_lexer::{AyazAlphabet, AyazError, AyazKeyword, AyazTokenKind, AyazUnit};
+use ayaz_lexer::{
+    AyazAlphabet, AyazError, AyazKeyword, AyazTokenKind, AyazUnit, ayaz_message, ayaz_phrase,
+};
 
 /// Does all of it once for each of many things, one after the other.
 ///
@@ -43,28 +45,27 @@ impl AyazEach {
         let [each, from] = [word, AyazKeyword::From].map(|word| words.spelling_of(word));
         let is_type = sentence.now().text.starts_with(AyazAlphabet::is_big);
         if is_type && sentence.next().kind == AyazTokenKind::Name {
-            return Err(sentence.error(format!(
-                "What each of them is stands in its '{}' already. Here stands only its name: \
-                 {each} {} {from} ...",
-                words.spelling_of(AyazKeyword::Many),
-                sentence.next().text
-            )));
+            return Err(sentence.error(ayaz_message!(3006; "What each of them is stands in its \
+                '{many}' already. Here stands only its name: {each} {name} {from} ...";
+                many = words.spelling_of(AyazKeyword::Many), each, name = sentence.next().text,
+                from)));
         }
         let name = sentence.small_name("the name for each of them, such as wolf")?;
         if !sentence.accept_keyword(AyazKeyword::From) {
-            return Err(sentence.error(format!(
-                "Behind the name stands '{from}', and then whose they are: {each} {name} {from} \
-                 forest.wolf(). Here stands {}.",
-                sentence.describe()
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3007; "Behind the name stands '{from}', and \
+                then whose they are: {each} {name} {from} forest.wolf(). Here stands {found}.";
+                from, each, name, found => sentence.describe()),
+            ));
         }
         if let AyazTokenKind::Number(_) = sentence.now().kind {
             let [repeat, turn] =
                 [words.spelling_of(AyazKeyword::Repeat), words.spelling_of(AyazUnit::Turn)];
-            return Err(sentence.error(format!(
-                "'{each}' goes through things, and not through numbers. How often something is \
-                 done says '{repeat}': {repeat} push_count.{turn}"
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3008; "'{each}' goes through things, and not \
+                through numbers. How often something is done says '{repeat}': {repeat} \
+                push_count.{turn}"; each, repeat, turn),
+            ));
         }
         let source = Self::read_source(sentence)?;
         Ok((name, source))
@@ -76,7 +77,8 @@ impl AyazEach {
             return Ok(AyazEachSource::Things(AyazCall::read(sentence)?));
         }
         let measure = sentence.vocabulary().spelling_of(AyazKeyword::Measure);
-        let what = format!("somebody who has many, such as forest.wolf(), or a '{measure}'");
+        let what =
+            ayaz_phrase!("somebody who has many, such as forest.wolf(), or a '{measure}'"; measure);
         Ok(AyazEachSource::Choice(sentence.name(&what)?))
     }
 }

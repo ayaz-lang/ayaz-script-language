@@ -1,4 +1,4 @@
-use ayaz_lexer::{AyazError, AyazPlace};
+use ayaz_lexer::{AyazError, AyazPlace, ayaz_message};
 use ayaz_parser::{AyazAddress, AyazPage};
 use std::collections::{HashMap, HashSet};
 
@@ -30,10 +30,8 @@ impl<'a> AyazModuleCircle<'a> {
         let mut open =
             own.needs.iter().filter(is_left).filter(|need| seen.insert((&need.0, &need.1)));
         let (from, to, place) = open.find(|(from, to, _)| Self::reaches(&left, to, from))?;
-        Some(place.error(format!(
-            "@{} and @{} need each other. One of the two has to stand without the other.",
-            from.module, to.module
-        )))
+        Some(place.error(ayaz_message!(2048; "@{from} and @{to} need each other. One of the two \
+            has to stand without the other."; from = from.module, to = to.module)))
     }
 
     /// Whom everybody still needs, when all are gone who need nobody.

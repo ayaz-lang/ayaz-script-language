@@ -4,7 +4,7 @@ use crate::{
     AyazBinder, AyazBoundAction, AyazBoundCall, AyazBoundCondition, AyazBoundScript,
     AyazBoundStatement, AyazLocal, AyazSymbolId,
 };
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazMessage, AyazPlace, ayaz_message};
 use ayaz_parser::{AyazCondition, AyazScript};
 use std::collections::HashSet;
 
@@ -72,8 +72,8 @@ impl AyazBinder<'_> {
     }
 
     /// What to say about something of which nobody speaks.
-    pub(crate) fn never_used(name: &str) -> String {
-        format!("'{name}' is never used. Use it, or take this line away.")
+    pub(crate) fn never_used(name: &str) -> AyazMessage {
+        ayaz_message!(2061; "'{name}' is never used. Use it, or take this line away."; name)
     }
 
     /// What the script hands on.
@@ -84,9 +84,8 @@ impl AyazBinder<'_> {
         let Some(first) = script.outputs.first() else { return Ok(Vec::new()) };
         if AyazFlow::is_endless(&script.work) {
             let repeat = self.word(AyazKeyword::Repeat);
-            return Err(first.what.kind.place.error(format!(
-                "Nothing is ever handed on: the '{repeat}' above goes on for ever."
-            )));
+            return Err(first.what.kind.place.error(ayaz_message!(3069; "Nothing is ever handed \
+                on: the '{repeat}' above goes on for ever."; repeat)));
         }
         let fields = self.script.as_ref().and_then(|own| self.model.fields.get(&own.id));
         let kinds = fields.map(|own| own.outputs.clone()).unwrap_or_default();
@@ -110,10 +109,11 @@ impl AyazBinder<'_> {
             if !calls.contains(&&bound) {
                 use AyazKeyword::{Finally, Work};
                 let [last, work] = [Finally, Work].map(|word| self.word(word));
-                return Err(call.place().error(format!(
-                    "This script never does that, so it cannot promise it. A promise names a \
-                     command that stands in '{work}' or in '{last}'."
-                )));
+                return Err(call.place().error(
+                    ayaz_message!(3070; "This script never does that, \
+                    so it cannot promise it. A promise names a command that stands in '{work}' or \
+                    in '{last}'."; work, last),
+                ));
             }
             promises.push((bound, call.place().clone()));
         }

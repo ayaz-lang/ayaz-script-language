@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazBlock, AyazEvent, AyazName, AyazParameter, AyazReturn, AyazWhen};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazVocabulary, ayaz_message};
 
 /// What one can say to a thing: a command, such as `fun open()`, or a question, such as
 /// `fun Bool is_open()`. The host does the work and knows the answer; here stands only that it can
@@ -78,10 +78,9 @@ impl AyazFunction {
         }
         let word = vocabulary.spelling_of(AyazKeyword::When);
         if returns != AyazReturn::Nothing && sentence.now().is_keyword(AyazKeyword::When) {
-            return Err(sentence.error(format!(
-                "One may ask at any time. '{word}' stands behind a command, which can be given \
-                 only then, or behind an event, which happens then."
-            )));
+            return Err(sentence.error(ayaz_message!(2009; "One may ask at any time. '{word}' \
+                stands behind a command, which can be given only then, or behind an event, which \
+                happens then."; word)));
         }
         let (when, mistake) = AyazWhen::or_none(AyazWhen::read(&mut sentence));
         Ok((Self { name, returns, takes, when, tells: Vec::new() }, mistake))
@@ -93,27 +92,27 @@ impl AyazFunction {
         sentence.stands_at(2)?;
         let name = &self.name;
         if self.returns != AyazReturn::Nothing {
-            return Err(sentence.error(format!(
-                "'{name}' only answers; only a function that does something tells of something on \
-                 its way."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(2010; "'{name}' only answers; only a function \
+                that does something tells of something on its way."; name)));
         }
         let [function, event, when] =
             [AyazKeyword::Function, AyazKeyword::Event, AyazKeyword::When]
                 .map(|keyword| words.spelling_of(keyword));
         if !sentence.accept_keyword(AyazKeyword::Event) {
-            return Err(sentence.error(format!(
-                "In a '{function}' stands what it tells of while it goes, such as '{event} \
-                 opened', not {}.",
-                sentence.describe()
-            )));
+            return Err(sentence.error(
+                ayaz_message!(2011; "In a '{function}' stands what it tells \
+                of while it goes, such as '{event} opened', not {found}."; function, event,
+                found => sentence.describe()),
+            ));
         }
         let told = AyazEvent::read_name(&mut sentence)?;
         if sentence.now().is_keyword(AyazKeyword::When) {
-            return Err(sentence.error(format!(
-                "The one who does '{name}' tells of it, so it follows from nothing else. With \
-                 '{when}' it stands beside the '{function}', not in it."
-            )));
+            return Err(sentence.error(
+                ayaz_message!(2012; "The one who does '{name}' tells of it, \
+                so it follows from nothing else. With '{when}' it stands beside the '{function}', \
+                not in it."; name, when, function),
+            ));
         }
         sentence.close()?;
         Ok(told)

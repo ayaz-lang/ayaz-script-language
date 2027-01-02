@@ -1,6 +1,6 @@
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazName, AyazResult, AyazStatement};
-use ayaz_lexer::{AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazError, AyazKeyword, AyazMessage, AyazPlace, ayaz_message};
 
 /// What is done in one case: `on flawed or failed`, and below it what then.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,7 +41,8 @@ impl AyazCase {
                 _ => return Err(sentence.error(Self::what_there_is(sentence, command))),
             }
             if known.contains(&token.text) {
-                return Err(sentence.error(format!("'{}' stands here twice.", token.text)));
+                return Err(sentence
+                    .error(ayaz_message!(3005; "'{word}' stands here twice."; word = token.text)));
             }
             known.push(token.text.clone());
             sentence.step();
@@ -54,17 +55,19 @@ impl AyazCase {
     }
 
     /// What may stand behind `on`, for whoever writes something else.
-    fn what_there_is(sentence: &AyazSentence, command: Option<&AyazName>) -> String {
+    fn what_there_is(sentence: &AyazSentence, command: Option<&AyazName>) -> AyazMessage {
         use AyazKeyword::{Failed, Flawed, Flawless, On};
         let [on, flawless, flawed, failed] =
             [On, Flawless, Flawed, Failed].map(|word| sentence.vocabulary().spelling_of(word));
         let there = sentence.describe();
         match command {
             Some(name) => {
-                format!("Behind this '{on}' stands what '{name}' tells of on its way, not {there}.")
+                ayaz_message!(3011; "Behind this '{on}' stands what '{name}' tells of on its way, \
+                    not {there}."; on, name, there => there)
             }
             None => {
-                format!("Behind '{on}' stands {flawless}, {flawed} or {failed}, not {there}.")
+                ayaz_message!(3012; "Behind '{on}' stands {flawless}, {flawed} or {failed}, not \
+                    {there}."; on, flawless, flawed, failed, there => there)
             }
         }
     }

@@ -1,6 +1,6 @@
 use crate::ayaz_circle::AyazCircle;
 use crate::{AyazBinder, AyazBoundName, AyazBoundValue, AyazModel, AyazSymbolId};
-use ayaz_lexer::{AyazError, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazVocabulary, ayaz_message};
 use ayaz_parser::AyazProject;
 use std::collections::HashMap;
 
@@ -82,7 +82,8 @@ impl AyazModel {
     fn circle(&self, circle: &[AyazSymbolId]) -> Option<AyazError> {
         let first = self.symbol(*circle.first()?)?.name();
         let names: Vec<_> = circle.iter().map(|&id| self.name_of(id)).collect();
-        let message = format!("'{first}' reads itself, by way of {}.", names.join(", "));
+        let message = ayaz_message!(4100; "'{first}' reads itself, by way of {way}."; first,
+            way = names.join(", "));
         Some(first.place.error(message))
     }
 }

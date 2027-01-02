@@ -2,7 +2,7 @@ use crate::{
     AyazBinder, AyazBoundCall, AyazBoundName, AyazDeclaration, AyazOfferKind, AyazSymbolId,
     AyazValueType,
 };
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazPlace};
+use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazPlace, ayaz_message, ayaz_phrase};
 use ayaz_parser::{AyazCall, AyazName, AyazReference, AyazSuggestion};
 
 /// Binds somebody and what is said to him.
@@ -17,7 +17,9 @@ impl AyazBinder<'_> {
             let known = known.iter().map(|(own, _)| own.as_str());
             let near = AyazSuggestion::near(&name.text, known);
             let kind = self.model.name_of(kind);
-            return Err(name.place.error(format!("'{kind}' has no '{name}'.{near}")));
+            return Err(name.place.error(
+                ayaz_message!(2036; "'{kind}' has no '{name}'.{near}"; kind, name, near => near),
+            ));
         };
         if let Some(own) = self.model.offer_mut(offer) {
             own.is_used = true;
@@ -28,19 +30,17 @@ impl AyazBinder<'_> {
             (is(AyazOfferKind::Event), is(AyazOfferKind::Order), own.takes.clone())
         });
         if self.own.is_some() && !takes.is_empty() {
-            return Err(name.place.error(format!(
-                "A type knows only itself, and '{name}' wants to know about whom."
-            )));
+            return Err(name.place.error(ayaz_message!(2037; "A type knows only itself, and \
+                '{name}' wants to know about whom."; name)));
         }
         let given = match &call.arguments {
             Some(given) if is_event => return Err(Self::no_parentheses(call, given)),
             None if is_event => Vec::new(),
             Some(given) => self.bind_all_given(call, given, &takes, kind)?,
             None => {
-                return Err(name.place.error(format!(
-                    "Parentheses belong to it, because it {}: {call}(). Only an event has none.",
-                    if is_order { "does something" } else { "answers" }
-                )));
+                return Err(name.place.error(ayaz_message!(4067; "Parentheses belong to it, \
+                    because it {does}: {call}(). Only an event has none."; does => if is_order {
+                    "does something" } else { "answers" }, call)));
             }
         };
         Ok(AyazBoundCall { owner, offer, given })
@@ -50,7 +50,8 @@ impl AyazBinder<'_> {
     fn bind_owner(&mut self, call: &AyazCall) -> Result<(AyazBoundName, AyazSymbolId), AyazError> {
         let Some(AyazReference { name, output }) = call.owner.as_deref() else {
             // Only behind `when` nobody stands there, and there the type is known.
-            let own = self.own.ok_or_else(|| call.name.place.error("Say who."))?;
+            let own =
+                self.own.ok_or_else(|| call.name.place.error(ayaz_message!(2038; "Say who.")))?;
             return Ok((AyazBoundName::Own, own));
         };
         if let Some(output) = output {
@@ -59,16 +60,17 @@ impl AyazBinder<'_> {
         match self.subject_of(&name.text) {
             Some(AyazValueType::Thing(kind)) => return Ok((AyazBoundName::Subject, kind)),
             Some(AyazValueType::Basic(_)) => {
-                return Err(name
-                    .place
-                    .error(format!("'{name}' is a number; compare it, such as {name} > 5.")));
+                let message = ayaz_message!(4068; "'{name}' is a number; compare it, such as \
+                    {name} > 5."; name);
+                return Err(name.place.error(message));
             }
             None => {}
         }
         if let Some((bound, kind)) = self.bind_local(name, None)? {
             let AyazValueType::Thing(kind) = kind else {
                 let word = self.word(AyazKeyword::Definition);
-                let message = format!("'{name}' is not a name written with '{word}'.");
+                let message = ayaz_message!(4069; "'{name}' is not a name written with \
+                    '{word}'."; name, word);
                 return Err(name.place.error(message));
             };
             return Ok((bound, kind));
@@ -78,13 +80,14 @@ impl AyazBinder<'_> {
             self.bind_local(name, Some(&call.name))?;
         }
         self.check_somebody(call, name)?;
-        let what = format!("a name written with '{}'", self.word(AyazKeyword::Definition));
+        let what = ayaz_phrase!("a name written with '{definition}'";
+            definition = self.word(AyazKeyword::Definition));
         let is_thing = |own: &AyazDeclaration| own.as_definition().is_some();
         let id = self.model.find(self.page, name, &what, is_thing)?;
         let kind = self.model.symbol(id).and_then(|own| own.own.kind);
         // A thing whose type is not known has been told of already.
-        let kind = kind.ok_or_else(|| name.place.error(format!("'{name}' has no type.")))?;
-        Ok((AyazBoundName::Symbol(id), kind))
+        let kind = kind.map(|kind| (AyazBoundName::Symbol(id), kind));
+        kind.ok_or_else(|| name.place.error(ayaz_message!(2039; "'{name}' has no type."; name)))
     }
 
     /// `search.found.open()`: somebody whom another script has handed on.
@@ -96,7 +99,8 @@ impl AyazBinder<'_> {
         if let Some((bound, kind)) = self.bind_local(name, Some(output))? {
             let AyazValueType::Thing(kind) = kind else {
                 let word = self.word(AyazKeyword::Definition);
-                let message = format!("'{name}.{output}' is not a name written with '{word}'.");
+                let message = ayaz_message!(4070; "'{name}.{output}' is not a name written with \
+                    '{word}'."; name, output, word);
                 return Err(name.place.error(message));
             };
             return Ok((bound, kind));
@@ -105,7 +109,7 @@ impl AyazBinder<'_> {
         // second one may be wrong itself.
         let owner = Some(Box::new(AyazReference { name: name.clone(), output: None }));
         self.bind_call(&AyazCall { owner, name: output.clone(), arguments: None })?;
-        let line = "The line ends here; '.' is too much.";
+        let line = ayaz_message!(4071; "The line ends here; '.' is too much.");
         Err(Self::behind(output).error(line))
     }
 
@@ -113,16 +117,15 @@ impl AyazBinder<'_> {
     fn check_somebody(&self, call: &AyazCall, name: &AyazName) -> Result<(), AyazError> {
         self.check_one(name)?;
         if let Some(AyazDeclaration::Type(_)) = self.declaration(&name.text) {
-            return Err(name.place.error(format!(
-                "A type does nothing by itself. Say which {name}, such as first_{}.{}().",
-                AyazSuggestion::small(&name.text),
-                call.name
-            )));
+            return Err(name.place.error(
+                ayaz_message!(2040; "A type does nothing by itself. Say \
+                which {name}, such as first_{own}.{command}()."; name,
+                own = AyazSuggestion::small(&name.text), command = call.name),
+            ));
         }
         if self.look(&name.text).is_none() && self.is_package(&name.text) {
-            return Err(name.place.error(format!(
-                "'{name}' is a package. Say whose function it is, such as first_guard.spawn()."
-            )));
+            return Err(name.place.error(ayaz_message!(2041; "'{name}' is a package. Say whose \
+                function it is, such as first_guard.spawn()."; name)));
         }
         Ok(())
     }
@@ -137,15 +140,12 @@ impl AyazBinder<'_> {
     fn no_parentheses(call: &AyazCall, given: &[AyazReference]) -> AyazError {
         let written = AyazCall { arguments: None, ..call.clone() };
         Self::behind(&call.name).error(if given.is_empty() {
-            format!(
-                "An event has no parentheses. It takes nothing, it only says that it happened: \
-                 {written}"
-            )
+            ayaz_message!(2007; "An event has no parentheses. It takes nothing, it only says that \
+                it happened: {name}"; name = written)
         } else {
-            format!(
-                "An event takes nothing, it only says that it happened: {written}. Let the one \
-                 tell of it whom it is about, such as 'sand_gate.entered'."
-            )
+            ayaz_message!(2008; "An event takes nothing, it only says that it happened: {name}. \
+                Let the one tell of it whom it is about, such as 'sand_gate.entered'.";
+                name = written)
         })
     }
 
@@ -171,25 +171,22 @@ impl AyazBinder<'_> {
             let wanted = takes.get(at).copied().unwrap_or(any);
             let truth = AyazValueType::Basic(AyazBasic::Bool);
             if own == truth && wanted != truth {
-                let message = format!("'{one}' is true or false; it cannot be given here.");
+                let message =
+                    ayaz_message!(4072; "'{one}' is true or false; it cannot be given here."; one);
                 return Err(one.name.place.error(message));
             }
             if !self.fits(own, wanted) {
-                return Err(one.name.place.error(format!(
-                    "'{function}' takes a {} here, and '{one}' is a {}.",
-                    self.name_of_kind(wanted),
-                    self.name_of_kind(own)
-                )));
+                return Err(one.name.place.error(ayaz_message!(4073; "'{function}' takes a \
+                    {wanted} here, and '{one}' is a {own}."; function,
+                    wanted = self.name_of_kind(wanted), one, own = self.name_of_kind(own))));
             }
             all.push(name);
         }
         if given.len() != takes.len() {
             let is = if given.len() == 1 { "is" } else { "are" };
-            return Err(Self::behind(&call.name).error(format!(
-                "'{function}' takes {}, here {is} {}.",
-                takes.len(),
-                given.len()
-            )));
+            return Err(Self::behind(&call.name).error(ayaz_message!(4074; "'{function}' takes \
+                {count}, here {is} {given}."; function, count = takes.len(), is,
+                given = given.len())));
         }
         Ok(all)
     }

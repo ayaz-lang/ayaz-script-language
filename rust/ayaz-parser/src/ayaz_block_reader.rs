@@ -1,5 +1,8 @@
 use crate::AyazBlock;
-use ayaz_lexer::{AyazAlphabet, AyazError, AyazKeyword, AyazLine, AyazToken, AyazVocabulary};
+use ayaz_lexer::{
+    AyazAlphabet, AyazError, AyazKeyword, AyazLine, AyazMessage, AyazToken, AyazVocabulary,
+    ayaz_message,
+};
 
 /// Finds where every block begins and where it ends.
 ///
@@ -67,10 +70,11 @@ impl<'a> AyazBlockReader<'a> {
         let Some(closed) = self.closed.take().filter(|end| line.depth > end.depth) else { return };
         let end = self.vocabulary.spelling_of(AyazKeyword::End);
         let kind = closed.tokens.get(1).map(|name| name.text.as_str()).unwrap_or_default();
-        self.note(line.first().place.error(format!(
-            "The '{kind}' above has ended, so this line is inside of nothing. Put it above the \
-             '{end}', or further to the left."
-        )));
+        self.note(line.first().place.error(
+            ayaz_message!(1015; "The '{kind}' above has ended, so \
+            this line is inside of nothing. Put it above the '{end}', or further to the left.";
+            kind, end),
+        ));
     }
 
     /// A line that is no end. It opens a block, or it stands for itself. The `next` line tells
@@ -169,31 +173,38 @@ impl<'a> AyazBlockReader<'a> {
         let name = line.tokens.get(1).unwrap_or(&line.end);
         let is_query_open = self.open.iter().any(|block| block.is(AyazKeyword::Measure));
         if name.is_keyword(AyazKeyword::Measure) && !is_query_open {
-            let message = "No query is open here. A calculation is one line and has no end.";
+            let message = ayaz_message!(4003; "No query is open here. A calculation is one line \
+                and has no end.");
             return Err(name.place.error(message));
         }
         let Some(top) = self.open.last() else {
-            return Err(first.place.error("Nothing is open here that could end."));
+            return Err(first
+                .place
+                .error(ayaz_message!(1016; "Nothing is open here that could end.")));
         };
         let (end, kind) = (&first.text, &top.line.first().text);
         let from = top.line.first().place.line;
         if name == &line.end {
-            return Err(first.place.error(format!("Say what ends here: {end} {kind}.")));
+            return Err(first
+                .place
+                .error(ayaz_message!(1017; "Say what ends here: {end} {kind}."; end, kind)));
         }
         if !Self::is_named(top, name) {
             return Err(name.place.error(self.wrong_name(top, name)));
         }
         self.check_behind(line, top)?;
         if line.depth != top.line.depth {
-            return Err(first.place.error(format!(
-                "'{end} {kind}' stands right under its '{kind}' from line {from}."
-            )));
+            return Err(first
+                .place
+                .error(ayaz_message!(1018; "'{end} {kind}' stands right under \
+                its '{kind}' from line {from}."; end, kind, from)));
         }
         use AyazKeyword::{Function, Trait, Type};
         if top.inside.is_empty() && [Type, Trait, Function].iter().any(|&keyword| top.is(keyword)) {
-            return Err(first
-                .place
-                .error(format!("Nothing stands in this {kind}, so there is nothing to end.")));
+            return Err(first.place.error(
+                ayaz_message!(1019; "Nothing stands in this {kind}, so there is nothing to \
+                    end."; kind),
+            ));
         }
         Ok(())
     }
@@ -203,43 +214,36 @@ impl<'a> AyazBlockReader<'a> {
         let Some(more) = line.tokens.get(2) else { return Ok(()) };
         let (end, kind) = (&line.first().text, &top.line.first().text);
         if !top.is(AyazKeyword::Repeat) {
-            return Err(more.place.error(format!("Nothing stands behind '{end} {kind}'.")));
+            return Err(more
+                .place
+                .error(ayaz_message!(1020; "Nothing stands behind '{end} {kind}'."; end, kind)));
         }
         if more.is_keyword(AyazKeyword::Until) {
             return Ok(());
         }
         let until = self.vocabulary.spelling_of(AyazKeyword::Until);
-        Err(more.place.error(format!(
-            "Behind '{end} {kind}' stands nothing, or '{until}' and a question: {end} {kind} \
-             {until} door.is_open()"
-        )))
+        Err(more.place.error(ayaz_message!(1021; "Behind '{end} {kind}' stands nothing, or \
+            '{until}' and a question: {end} {kind} {until} door.is_open()"; end, kind, until)))
     }
 
     /// The `end` names another block than the uppermost. Either that one is open further outside,
     /// and something was forgotten, or it is not open at all.
-    fn wrong_name(&self, top: &AyazBlock, name: &AyazToken) -> String {
+    fn wrong_name(&self, top: &AyazBlock, name: &AyazToken) -> AyazMessage {
         if self.open.iter().any(|block| Self::is_named(block, name)) {
             return self.still_open(top);
         }
         let end = self.vocabulary.spelling_of(AyazKeyword::End);
         let first = top.line.first();
-        format!(
-            "Here ends the '{kind}' from line {line}, not '{name}'. Write '{end} {kind}'.",
-            kind = first.text,
-            line = first.place.line,
-            name = name.text
-        )
+        ayaz_message!(1022; "Here ends the '{kind}' from line {line}, not '{name}'. Write '{end} \
+            {kind}'."; kind = first.text, line = first.place.line, name = name.text, end)
     }
 
     /// Something else begins or ends, and this one has no end yet.
-    fn still_open(&self, top: &AyazBlock) -> String {
+    fn still_open(&self, top: &AyazBlock) -> AyazMessage {
         let end = self.vocabulary.spelling_of(AyazKeyword::End);
         let first = top.line.first();
-        format!(
-            "The '{kind}' from line {line} is still open. When it is done, write '{end} {kind}'.",
-            kind = first.text,
-            line = first.place.line
-        )
+        ayaz_message!(1023; "The '{kind}' from line {line} is still open. When it is done, write \
+            '{end} {kind}'."; kind = first.text, line = first.place.line, end)
     }
 
     /// Whether somebody writes `do` where a script says what it does, as other languages have it.
@@ -249,12 +253,10 @@ impl<'a> AyazBlockReader<'a> {
     }
 
     /// What to say about such a `do`.
-    fn belongs_to_query(&self) -> String {
+    fn belongs_to_query(&self) -> AyazMessage {
         let [work, end, calculate] = [AyazKeyword::Work, AyazKeyword::End, AyazKeyword::Do]
             .map(|keyword| self.vocabulary.spelling_of(keyword));
-        format!(
-            "What a script does stands in '{work}', and below it '{end} {work}'. '{calculate}' \
-             belongs to a query."
-        )
+        ayaz_message!(1024; "What a script does stands in '{work}', and below it '{end} {work}'. \
+            '{calculate}' belongs to a query."; work, end, calculate)
     }
 }

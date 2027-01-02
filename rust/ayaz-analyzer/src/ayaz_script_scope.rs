@@ -1,5 +1,5 @@
 use crate::{AyazBoundName, AyazBoundStart, AyazLocal, AyazSymbolId, AyazValueType};
-use ayaz_lexer::{AyazError, AyazKeyword};
+use ayaz_lexer::{AyazError, AyazKeyword, ayaz_message};
 use ayaz_parser::{AyazName, AyazScript, AyazSuggestion};
 use std::collections::HashSet;
 
@@ -89,12 +89,12 @@ impl crate::AyazBinder<'_> {
             },
         };
         if at.is_none() && script.kept.as_ref() == Some(&name.text) {
-            return Err(name.place.error(format!(
-                "'{name}' has not been handed over, so nobody knows him here. In the '{}' write \
-                 '{}' in front of him.",
-                self.word(AyazKeyword::Trigger),
-                self.word(AyazKeyword::Pass)
-            )));
+            return Err(name.place.error(
+                ayaz_message!(3072; "'{name}' has not been handed over, \
+                so nobody knows him here. In the '{trigger}' write '{pass}' in front of him.";
+                name, trigger = self.word(AyazKeyword::Trigger),
+                pass = self.word(AyazKeyword::Pass)),
+            ));
         }
         let local = self.script.as_mut().and_then(|script| script.locals.get_mut(at?));
         let Some((at, local)) = at.zip(local) else { return Ok(None) };
@@ -118,15 +118,14 @@ impl crate::AyazBinder<'_> {
             let near =
                 AyazSuggestion::near(&output.text, known.iter().map(|(own, _)| own.text.as_str()));
             let kind = start.map(|start| self.model.name_of(start.script)).unwrap_or_default();
-            let message = format!("'{kind}' has no output '{output}'.{near}");
+            let message = ayaz_message!(3073; "'{kind}' has no output '{output}'.{near}"; kind,
+                output, near => near);
             return Err(output.place.error(message));
         };
         if !script.is_some_and(|script| script.sure.contains(&AyazSure::Ended(number))) {
-            return Err(name.place.error(format!(
-                "It is not sure that '{name}' has given anything here. Its output is there after \
-                 '{} {name}', and not when it failed.",
-                self.word(AyazKeyword::Await)
-            )));
+            return Err(name.place.error(ayaz_message!(3074; "It is not sure that '{name}' has \
+                given anything here. Its output is there after '{await} {name}', and not when it \
+                failed."; name, await = self.word(AyazKeyword::Await))));
         }
         Ok(start.outputs + at)
     }

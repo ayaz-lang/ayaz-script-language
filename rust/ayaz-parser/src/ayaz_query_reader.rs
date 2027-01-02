@@ -6,8 +6,8 @@ use crate::{
     AyazQuery, AyazSource,
 };
 use ayaz_lexer::{
-    AyazBasic, AyazError, AyazKeyword, AyazLine, AyazMath, AyazPlace, AyazToken, AyazTokenKind,
-    AyazVocabulary,
+    AyazBasic, AyazError, AyazKeyword, AyazLine, AyazMath, AyazMessage, AyazPlace, AyazToken,
+    AyazTokenKind, AyazVocabulary, ayaz_message, ayaz_phrase,
 };
 
 /// How the numbers are put in order, and how many of them count at most.
@@ -50,10 +50,11 @@ impl<'a> AyazQueryReader<'a> {
         let AyazSource::Things(source) = source else {
             let measure = self.vocabulary.spelling_of(AyazKeyword::Measure);
             let number = self.vocabulary.spelling_of(AyazBasic::Number);
-            return Err(place.error(format!(
-                "This gives things, and these are numbers. What is said about them all is a \
-                 number again: {measure} {number} ..."
-            )));
+            return Err(place.error(
+                ayaz_message!(4049; "This gives things, and these are numbers. \
+                What is said about them all is a number again: {measure} {number} ..."; measure,
+                number),
+            ));
         };
         let filter = self.read_filter()?;
         let order = self.read_order_by(&subject)?;
@@ -61,10 +62,11 @@ impl<'a> AyazQueryReader<'a> {
         if let Some(more) = self.lines.peek().filter(|next| next.is(AyazKeyword::Do)) {
             let [calculate, many] =
                 [AyazKeyword::Do, AyazKeyword::Many].map(|word| self.vocabulary.spelling_of(word));
-            return Err(more.line.first().place.error(format!(
-                "This gives the things themselves, so there is no '{calculate}'. Leave it out, or \
-                 leave out '{many}' above and say which number it is."
-            )));
+            return Err(more.line.first().place.error(
+                ayaz_message!(4050; "This gives the things \
+                themselves, so there is no '{calculate}'. Leave it out, or leave out '{many}' \
+                above and say which number it is."; calculate, many),
+            ));
         }
         self.check_end()?;
         Ok(AyazChosen { subject, source, filter, order, limit })
@@ -94,11 +96,9 @@ impl<'a> AyazQueryReader<'a> {
     /// Nothing stands behind the last part.
     fn check_end(&mut self) -> Result<(), AyazError> {
         let Some(more) = self.lines.next() else { return Ok(()) };
-        Err(more.line.first().place.error(format!(
-            "Nothing more stands in this {}. {}",
-            self.vocabulary.spelling_of(AyazKeyword::Measure),
-            self.the_order()
-        )))
+        Err(more.line.first().place.error(ayaz_message!(4051; "Nothing more stands in this \
+            {measure}. {order}"; measure = self.vocabulary.spelling_of(AyazKeyword::Measure),
+            order => self.the_order())))
     }
 
     /// `order wolf.health() descend`: a number that each of them has.
@@ -108,10 +108,9 @@ impl<'a> AyazQueryReader<'a> {
     ) -> Result<Option<(AyazOrder, AyazCall)>, AyazError> {
         let Some(mut line) = self.part(AyazKeyword::Order)? else { return Ok(None) };
         if !line.now().is_word() || !line.next().is_sign(".") {
-            return Err(line.error(format!(
-                "By which number of theirs? Ask each of them, such as {} {subject}.health().",
-                self.vocabulary.spelling_of(AyazKeyword::Order)
-            )));
+            return Err(line.error(ayaz_message!(4052; "By which number of theirs? Ask each of \
+                them, such as {order} {subject}.health().";
+                order = self.vocabulary.spelling_of(AyazKeyword::Order), subject)));
         }
         let call = AyazCall::read(&mut line)?;
         let is_down = line.accept_keyword(AyazKeyword::Descend);
@@ -135,19 +134,16 @@ impl<'a> AyazQueryReader<'a> {
             return Ok(sentence);
         }
         let place = self.lines.peek().map_or(self.last, |next| next.line.first());
-        Err(place.place.error(format!(
-            "The query needs a '{}' here. {}",
-            self.vocabulary.spelling_of(keyword),
-            self.the_order()
-        )))
+        Err(place.place.error(ayaz_message!(4053; "The query needs a '{word}' here. {order}";
+            word = self.vocabulary.spelling_of(keyword), order => self.the_order())))
     }
 
     /// How the parts follow each other, for whoever has mixed them up.
-    fn the_order(&self) -> String {
+    fn the_order(&self) -> AyazMessage {
         use AyazKeyword::*;
         let parts = [Select, From, Where, Order, Limit, Do];
         let parts = parts.map(|keyword| self.vocabulary.spelling_of(keyword));
-        format!("The order is {}.", parts.join(", "))
+        ayaz_phrase!("The order is {name}."; name = parts.join(", "))
     }
 
     /// The name that stands for each of them, where nothing else may stand.
@@ -156,7 +152,8 @@ impl<'a> AyazQueryReader<'a> {
             line.step();
             return Ok(());
         }
-        Err(line.error(format!("'{subject}' stands here, not {}.", line.describe())))
+        Err(line.error(ayaz_message!(4054; "'{subject}' stands here, not {found}."; subject,
+            found => line.describe())))
     }
 
     /// `order x descend` and `limit 3`. The first makes no difference without the second.
@@ -176,10 +173,8 @@ impl<'a> AyazQueryReader<'a> {
         let (Some(first), Some(_)) = (first, &order) else { return Ok((None, None)) };
         let [order, limit] = [AyazKeyword::Order, AyazKeyword::Limit]
             .map(|keyword| self.vocabulary.spelling_of(keyword));
-        Err(first.place.error(format!(
-            "Without '{limit}' the order changes nothing. Say how many with '{limit}', or leave \
-             '{order}' out."
-        )))
+        Err(first.place.error(ayaz_message!(4055; "Without '{limit}' the order changes nothing. \
+            Say how many with '{limit}', or leave '{order}' out."; limit, order)))
     }
 
     /// How many at most. Nobody takes half a thing.
@@ -189,7 +184,9 @@ impl<'a> AyazQueryReader<'a> {
             _ => None,
         };
         let Some(whole) = whole.filter(|whole| (1..=Self::MOST).contains(whole)) else {
-            return Err(line.error("How many at most: a whole number from 1 on."));
+            return Err(
+                line.error(ayaz_message!(4056; "How many at most: a whole number from 1 on."))
+            );
         };
         line.step();
         line.close()?;
@@ -203,11 +200,11 @@ impl<'a> AyazQueryReader<'a> {
         let math = self.vocabulary.math_of(&name.text);
         let Some(what) = math.filter(|math| AyazMath::OF_MANY.contains(math)) else {
             let known = AyazMath::OF_MANY.map(|math| self.vocabulary.spelling_of(math));
-            return Err(name.place.error(format!(
-                "A query ends with {}, not with '{name}'.{}",
-                known.join(", "),
-                AyazSuggestion::near(&name.text, known)
-            )));
+            return Err(name.place.error(
+                ayaz_message!(4057; "A query ends with {ways}, not with \
+                '{name}'.{near}"; ways = known.join(", "), name,
+                near => AyazSuggestion::near(&name.text, known)),
+            ));
         };
         line.expect_sign("(")?;
         Self::expect_subject(&mut line, subject)?;
@@ -230,9 +227,7 @@ impl<'a> AyazQueryReader<'a> {
             return Ok(());
         }
         let words: Vec<_> = line.tokens.iter().map(|token| token.text.as_str()).collect();
-        Err(sentence.error(format!(
-            "A query starts with '{select}'. A calculation stands in one line: {} {from} a + b.",
-            words.join(" ")
-        )))
+        Err(sentence.error(ayaz_message!(4058; "A query starts with '{select}'. A calculation \
+            stands in one line: {front} {from} a + b."; select, front = words.join(" "), from)))
     }
 }

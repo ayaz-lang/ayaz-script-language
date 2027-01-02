@@ -3,7 +3,7 @@ use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazBlock, AyazCalculation, AyazName, AyazQuery};
 use ayaz_lexer::{
     AyazAlphabet, AyazBasic, AyazError, AyazKeyword, AyazLine, AyazPlace, AyazTokenKind,
-    AyazVocabulary,
+    AyazVocabulary, ayaz_message,
 };
 
 /// A value that is worked out again whenever something changes on which it hangs. Nobody has to
@@ -87,12 +87,12 @@ impl AyazMeasure {
             .map(|basic| words.spelling_of(basic));
         if token.is_word() && !token.text.starts_with(AyazAlphabet::is_big) {
             let measure = words.spelling_of(AyazKeyword::Measure);
-            return Err(sentence.error(format!(
-                "Say first what it is, a {number}, a {time} or a {truth}: {measure} {number} {}",
-                token.text
-            )));
+            return Err(sentence.error(ayaz_message!(4042; "Say first what it is, a {number}, a \
+                {time} or a {truth}: {measure} {number} {name}"; number, time, truth, measure,
+                name = token.text)));
         }
-        Err(sentence.error(format!("A measure is a {number}, a {time} or a {truth}.")))
+        Err(sentence.error(ayaz_message!(4043; "A measure is a {number}, a {time} or a {truth}.";
+            number, time, truth)))
     }
 
     /// Between the name and the calculation stands `from`. It is worked out again and again, so the
@@ -104,34 +104,33 @@ impl AyazMeasure {
         let front = words.join(" ");
         let token = sentence.now();
         if token.is_sign("=") || token.is_word_of("is") {
-            return Err(sentence.error(format!(
-                "Between the name and the calculation stands '{from}': {front} {from} a + b."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(4044; "Between the name and the calculation \
+                stands '{from}': {front} {from} a + b."; from, front)));
         }
         if token.is_keyword(Select) {
-            let message = "A query begins in the next line, one step to the right.";
+            let message =
+                ayaz_message!(4045; "A query begins in the next line, one step to the right.");
             return Err(sentence.error(message));
         }
         if !sentence.accept_keyword(From) {
             let text = token.place.text.split('#').next().unwrap_or_default();
             let count = token.place.column - 1;
             let rest: String = text.chars().skip(count).collect();
-            return Err(sentence.error(format!(
-                "Behind the name stands '{from}': {front} {from} {}",
-                rest.trim_end()
-            )));
+            return Err(sentence.error(ayaz_message!(4046; "Behind the name stands '{from}': \
+                {front} {from} {rest}"; from, front, rest = rest.trim_end())));
         }
         if sentence.now().kind == AyazTokenKind::End {
-            return Err(sentence.error(format!(
-                "Behind '{from}' stands a question or a calculation: {front} {from} a + b. A query \
-                 begins in the next line, without '{from}' behind the name."
-            )));
+            return Err(sentence.error(
+                ayaz_message!(4047; "Behind '{from}' stands a question or a \
+                calculation: {front} {from} a + b. A query begins in the next line, without \
+                '{from}' behind the name."; from, front),
+            ));
         }
         if sentence.now().is_keyword(Select) {
-            return Err(sentence.error(format!(
-                "A query begins in the next line, one step to the right, without '{from}' behind \
-                 the name."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(4048; "A query begins in the next line, one \
+                step to the right, without '{from}' behind the name."; from)));
         }
         Ok(())
     }

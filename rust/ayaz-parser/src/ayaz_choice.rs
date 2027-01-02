@@ -1,7 +1,7 @@
 use crate::ayaz_query_reader::AyazQueryReader;
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazBlock, AyazCall, AyazCondition, AyazName, AyazOrder};
-use ayaz_lexer::{AyazError, AyazPlace, AyazVocabulary};
+use ayaz_lexer::{AyazError, AyazPlace, AyazVocabulary, ayaz_message};
 
 /// A measure that gives the things themselves, and not a number about them:
 ///
@@ -58,10 +58,9 @@ impl AyazChoice {
         sentence.step();
         sentence.step();
         if let Some(basic) = sentence.basic() {
-            return Err(sentence.error(format!(
-                "Many things stand here, such as many Wolf; one alone is a {}.",
-                vocabulary.spelling_of(basic)
-            )));
+            return Err(sentence
+                .error(ayaz_message!(4019; "Many things stand here, such as many \
+                Wolf; one alone is a {one}."; one = vocabulary.spelling_of(basic))));
         }
         let kind = sentence.name("a type")?;
         let name = sentence.small_name("the name of the measure")?;

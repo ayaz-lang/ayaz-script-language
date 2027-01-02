@@ -26,7 +26,7 @@ impl AyazRuntime {
         if let Some(name) = repeat.turns {
             let (name, _) = self.name_and_basic(number, name);
             if let Some(why) = turns.is_no_count(&name) {
-                self.fail(number, place, place, why);
+                self.fail(number, place, place, why.to_string());
                 return None;
             }
         }

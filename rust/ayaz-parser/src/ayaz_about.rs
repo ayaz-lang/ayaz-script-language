@@ -1,7 +1,7 @@
 use crate::ayaz_condition_reader::AyazConditionReader;
 use crate::ayaz_sentence::AyazSentence;
 use crate::{AyazCondition, AyazConditionPlace, AyazEach, AyazEachSource, AyazName};
-use ayaz_lexer::{AyazAlphabet, AyazError, AyazKeyword, AyazPlace, AyazTokenKind};
+use ayaz_lexer::{AyazAlphabet, AyazError, AyazKeyword, AyazPlace, AyazTokenKind, ayaz_message};
 
 /// Out of many, the one to whom something has happened. It stands in a `trigger`:
 ///
@@ -60,19 +60,19 @@ impl AyazAbout {
         let [when, measure, many] = [AyazKeyword::When, AyazKeyword::Measure, AyazKeyword::Many]
             .map(|word| words.spelling_of(word));
         if let AyazEachSource::Things(call) = source {
-            return Err(sentence.error(format!(
-                "This says who, and not when. What happens to him stands here: {when} {name}.died. \
-                 What stays so is chosen by a '{measure} {many}', and its name stands in the place \
-                 of {call}."
-            )));
+            return Err(sentence.error(ayaz_message!(3001; "This says who, and not when. What \
+                happens to him stands here: {when} {name}.died. What stays so is chosen by a \
+                '{measure} {many}', and its name stands in the place of {call}."; when, name,
+                measure, many, call)));
         }
         if !is_passed {
             let truth = words.spelling_of(ayaz_lexer::AyazBasic::Bool);
-            return Err(sentence.error(format!(
-                "Nobody is handed over here, so it is only asked whether there is somebody. That \
-                 is a '{measure} {truth}'. Or write '{}' in front.",
-                words.spelling_of(AyazKeyword::Pass)
-            )));
+            return Err(sentence.error(
+                ayaz_message!(3002; "Nobody is handed over here, so it is \
+                only asked whether there is somebody. That is a '{measure} {truth}'. Or write \
+                '{pass}' in front."; measure, truth,
+                pass = words.spelling_of(AyazKeyword::Pass)),
+            ));
         }
         Ok(())
     }
@@ -87,11 +87,8 @@ impl AyazAbout {
         }
         let [pass, from, when] = [AyazKeyword::Pass, AyazKeyword::From, AyazKeyword::When]
             .map(|word| sentence.vocabulary().spelling_of(word));
-        Err(sentence.error(format!(
-            "Say whose they are: {pass} {name} {from} castle.guard() {when} ... A type alone would \
-             mean every {kind} that there is, wherever he may be.",
-            name = name.text,
-            kind = kind.text
-        )))
+        Err(sentence.error(ayaz_message!(3003; "Say whose they are: {pass} {name} {from} \
+            castle.guard() {when} ... A type alone would mean every {kind} that there is, \
+            wherever he may be."; pass, name = name.text, from, when, kind = kind.text)))
     }
 }

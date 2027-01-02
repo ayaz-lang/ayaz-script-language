@@ -3,7 +3,9 @@ use crate::{
     AyazAction, AyazBlock, AyazBranch, AyazCall, AyazCase, AyazEach, AyazName, AyazOn,
     AyazReference, AyazRepeat, AyazStart, AyazStatement,
 };
-use ayaz_lexer::{AyazError, AyazKeyword, AyazLine, AyazToken, AyazTokenKind, AyazVocabulary};
+use ayaz_lexer::{
+    AyazError, AyazKeyword, AyazLine, AyazToken, AyazTokenKind, AyazVocabulary, ayaz_message,
+};
 
 /// The lines that come next, for whatever goes on in them, such as an `on` under its `await`.
 type AyazRest<'a> = std::iter::Peekable<std::slice::Iter<'a, AyazBlock>>;
@@ -56,8 +58,8 @@ impl<'a, 'b> AyazStatementReader<'a, 'b> {
             return all;
         };
         if depth > Self::DEEPEST {
-            let message = "Here are more than 20 blocks, one inside the other. Give a part of them \
-                           a script of its own, and await it.";
+            let message = ayaz_message!(3048; "Here are more than 20 blocks, one inside the \
+                other. Give a part of them a script of its own, and await it.");
             self.mistakes.push(first.line.first().place.error(message));
             return all;
         }
@@ -145,11 +147,9 @@ impl<'a, 'b> AyazStatementReader<'a, 'b> {
         }
         if sentence.now().kind != AyazTokenKind::Name {
             let wait = words.spelling_of(Await);
-            return Err(sentence.error(format!(
-                "Behind '{wait}' stands a command, a script that starts here with its name, such \
-                 as '{wait} Camera camera', or the name of a task; not {}.",
-                sentence.describe()
-            )));
+            return Err(sentence.error(ayaz_message!(3049; "Behind '{wait}' stands a command, a \
+                script that starts here with its name, such as '{wait} Camera camera', or the \
+                name of a task; not {found}."; wait, found => sentence.describe())));
         }
         let task = AyazAction::read_task(&mut sentence)?;
         Ok(AyazAction::AwaitTask { task, on: self.read_cases(rest, depth + 1, None) })
@@ -188,13 +188,14 @@ impl<'a, 'b> AyazStatementReader<'a, 'b> {
         let first = block.line.first();
         if !self.is_last {
             let [wait, last] = [Await, Finally].map(|word| self.vocabulary.spelling_of(word));
-            return Err(first.place.error(format!(
-                "'{}' stands under '{wait}' and the name of a script, or in '{last}'.",
-                first.text
-            )));
+            return Err(first
+                .place
+                .error(ayaz_message!(3050; "'{name}' stands under '{wait}' and \
+                the name of a script, or in '{last}'."; name = first.text, wait, last)));
         }
         if has_own_case {
-            let message = format!("All '{}' stand together, one below the other.", first.text);
+            let message = ayaz_message!(3051; "All '{name}' stand together, one below the \
+                other."; name = first.text);
             return Err(first.place.error(message));
         }
         let mut known = Vec::new();
@@ -218,9 +219,9 @@ impl<'a, 'b> AyazStatementReader<'a, 'b> {
         let mut sentence = AyazSentence::new(&block.line, self.vocabulary);
         if self.is_in_case {
             let on = &sentence.now().text;
-            return Err(sentence.error(format!(
-                "No '{on}' inside an '{on}'; that part gets a script of its own."
-            )));
+            return Err(sentence
+                .error(ayaz_message!(3052; "No '{on}' inside an '{on}'; that part \
+                gets a script of its own."; on)));
         }
         sentence.step();
         let when = AyazCase::read(&mut sentence, command, known)?;
@@ -265,7 +266,9 @@ impl<'a, 'b> AyazStatementReader<'a, 'b> {
     /// An `else` that goes on with nothing.
     fn no_if(&self, first: &AyazToken) -> AyazError {
         let word = self.vocabulary.spelling_of(AyazKeyword::If);
-        first.place.error(format!("This '{}' has no '{word}'.", first.text))
+        first
+            .place
+            .error(ayaz_message!(3053; "This '{name}' has no '{word}'."; name = first.text, word))
     }
 
     /// Reads `repeat`, what stands in it, and the question behind its `end`.

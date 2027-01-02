@@ -2,7 +2,7 @@ use crate::{
     AyazBinder, AyazBoundCondition, AyazBoundName, AyazBoundValue, AyazDeclaration, AyazOfferKind,
     AyazValueType,
 };
-use ayaz_lexer::{AyazBasic, AyazError, AyazNumber};
+use ayaz_lexer::{AyazBasic, AyazError, AyazNumber, ayaz_message};
 use ayaz_parser::{AyazCall, AyazComparison, AyazName, AyazOperand, AyazValue};
 
 /// Binds numbers and times, and holds them against each other.
@@ -22,11 +22,11 @@ impl AyazBinder<'_> {
         let (right, right_kind) = self.bind_operand(right)?;
         if left_kind != right_kind && !self.is_zero(&left) && !self.is_zero(&right) {
             let say = |kind| if kind == AyazBasic::Time { "a time" } else { "a number" };
-            return Err(place.error(format!(
-                "A number and a time cannot be compared: on the left stands {}, on the right {}.",
-                say(left_kind),
-                say(right_kind)
-            )));
+            return Err(place.error(
+                ayaz_message!(4105; "A number and a time cannot be compared: \
+                on the left stands {left}, on the right {right}."; left => say(left_kind),
+                right => say(right_kind)),
+            ));
         }
         Ok(AyazBoundCondition::Compare(left, sign, right))
     }
@@ -85,7 +85,9 @@ impl AyazBinder<'_> {
             AyazBasic::Bool => "true or false",
             _ => return Ok((AyazBoundValue::Name(bound), basic)),
         };
-        Err(name.place.error(format!("'{name}' is {what}, it cannot be compared.")))
+        Err(name.place.error(
+            ayaz_message!(4106; "'{name}' is {what}, it cannot be compared."; name, what => what),
+        ))
     }
 
     /// The script that was started above, when somebody asks for what it hands on: `watch.awake`.
@@ -118,7 +120,7 @@ impl AyazBinder<'_> {
             }
             _ => {
                 let name = self.name_of_offer(&bound);
-                Err(call.place().error(format!("'{name}' gives no number.")))
+                Err(call.place().error(ayaz_message!(4107; "'{name}' gives no number."; name)))
             }
         }
     }

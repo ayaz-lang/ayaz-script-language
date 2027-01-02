@@ -1,6 +1,8 @@
 use crate::AyazName;
 use crate::ayaz_sentence::AyazSentence;
-use ayaz_lexer::{AyazBasic, AyazError, AyazKeyword, AyazTokenKind, AyazUnit};
+use ayaz_lexer::{
+    AyazBasic, AyazError, AyazKeyword, AyazMessage, AyazTokenKind, AyazUnit, ayaz_message,
+};
 use std::fmt::{Display, Formatter, Result as Written};
 
 /// Something that has a name already and is handed over with it: `gate`, or `watch.dead`, which is
@@ -21,12 +23,14 @@ impl AyazReference {
         let constant = words.spelling_of(AyazKeyword::Constant);
         match sentence.now().kind {
             AyazTokenKind::Number(_) => {
-                let message = format!("No bare number here. Give it a name with '{constant}'.");
+                let message = ayaz_message!(4059; "No bare number here. Give it a name with \
+                    '{constant}'."; constant);
                 return Err(sentence.error(message));
             }
             AyazTokenKind::Text => {
                 let text = words.spelling_of(AyazBasic::Text);
-                let message = format!("No text here. Give it a name with '{constant} {text}'.");
+                let message = ayaz_message!(4060; "No text here. Give it a name with '{constant} \
+                    {text}'."; constant, text);
                 return Err(sentence.error(message));
             }
             _ => {}
@@ -43,10 +47,9 @@ impl AyazReference {
             _ => return Self::read_name(sentence, "No function here."),
         };
         let constant = sentence.vocabulary().spelling_of(AyazKeyword::Constant);
-        Err(sentence.error(format!(
-            "No bare {what} here. Give it a name with '{constant}', and write that name behind \
-             '{behind}'."
-        )))
+        Err(sentence.error(ayaz_message!(4061; "No bare {what} here. Give it a name with \
+            '{constant}', and write that name behind '{behind}'."; what => what, constant,
+            behind)))
     }
 
     /// Reads a value: `short_rest`, or `watch.awake`. A `turn` behind it is left for whoever reads
@@ -68,7 +71,10 @@ impl AyazReference {
 
     /// A name, and with a dot what is wanted of it. When a function stands here, it is said `why`
     /// it cannot.
-    fn read_name(sentence: &mut AyazSentence, why: &str) -> Result<Self, AyazError> {
+    fn read_name(
+        sentence: &mut AyazSentence,
+        why: impl Into<AyazMessage>,
+    ) -> Result<Self, AyazError> {
         let start = sentence.now();
         let name = sentence.name("a name")?;
         if !sentence.accept_sign(".") {
@@ -77,7 +83,8 @@ impl AyazReference {
         let output = sentence.name("the name of an output")?;
         if sentence.now().is_sign("(") {
             let measure = sentence.vocabulary().spelling_of(AyazKeyword::Measure);
-            let message = format!("{why} Give it a name with '{measure}'.");
+            let message =
+                ayaz_message!(4062; "{why} Give it a name with '{measure}'."; why => why, measure);
             return Err(start.place.error(message));
         }
         Ok(Self { name, output: Some(output) })

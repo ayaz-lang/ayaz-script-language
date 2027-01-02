@@ -1,7 +1,9 @@
 use crate::AyazAddress;
 use crate::ayaz_sentence::AyazSentence;
 use crate::ayaz_written_address::AyazWrittenAddress;
-use ayaz_lexer::{AyazError, AyazLine, AyazPlace, AyazVocabulary};
+use ayaz_lexer::{
+    AyazError, AyazLine, AyazMessage, AyazPlace, AyazVocabulary, ayaz_message, ayaz_phrase,
+};
 
 /// What a page brings from elsewhere: `use @house.@garden.pond.Fish` brings the `Fish` that lies in
 /// `@house.@garden.pond`.
@@ -38,9 +40,9 @@ impl AyazUse {
         let address = AyazAddress { solution, module, folders: words.collect() };
         // A module is a whole room. Nobody can carry it away; he says what he wants out of it.
         let Some(name) = name else {
-            return Err(
-                place.error(format!("Say what is wanted of {address}, such as {address}.Gate."))
-            );
+            return Err(place
+                .error(ayaz_message!(2028; "Say what is wanted of {address}, such as \
+                    {address}.Gate."; address)));
         };
         Ok(Self { place: place.clone(), address, name })
     }
@@ -50,14 +52,15 @@ impl AyazUse {
     fn solution_of(
         written: &AyazWrittenAddress,
         here: Option<&AyazAddress>,
-    ) -> Result<String, String> {
+    ) -> Result<String, AyazMessage> {
         written.solution.clone().ok_or_else(|| {
             let words = written.words.join(".");
             let whole = match here {
-                Some(here) => format!(": @{}", here.solution),
-                None => ", such as @castle.server".to_string(),
+                Some(here) => format!(": @{}", here.solution).into(),
+                None => ayaz_phrase!(", such as @castle.server"),
             };
-            format!("An address is whole, and here the solution is missing{whole}.@{words}.")
+            ayaz_message!(2029; "An address is whole, and here the solution is \
+                missing{whole}.@{words}."; whole => whole, words)
         })
     }
 }
