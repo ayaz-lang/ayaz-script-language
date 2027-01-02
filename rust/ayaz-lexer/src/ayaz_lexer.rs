@@ -34,6 +34,8 @@ mod ayaz_place;
 mod ayaz_text;
 /// One word of a line.
 mod ayaz_token;
+/// What is wrong, in another language.
+mod ayaz_tongue;
 /// What a number counts.
 mod ayaz_unit;
 /// How the words of the language are written.
@@ -54,6 +56,7 @@ pub use ayaz_normal_form::AyazNormalForm;
 pub use ayaz_number::AyazNumber;
 pub use ayaz_place::AyazPlace;
 pub use ayaz_token::{AyazToken, AyazTokenKind};
+pub use ayaz_tongue::AyazTongue;
 pub use ayaz_unit::AyazUnit;
 pub use ayaz_vocabulary::AyazVocabulary;
 pub use ayaz_word::AyazWord;

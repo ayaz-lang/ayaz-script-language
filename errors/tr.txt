@@ -1,0 +1,382 @@
+# Motorun bulduğu her hata, Türkçe. Numaralar en.txt dosyasındakilerle aynıdır. { } içindekini motor
+# koyar: adı değişmez, yeri değişebilir. Arkasına ek gelmesin, çünkü ek kelimeye göre değişir.
+#
+# Dilin bir kelimesi anlatılıyorsa [const:sabit] yazılır ve "sabit (const)" diye okunur. Parantezin
+# içindeki, Ayaz Standard Keyword Schema'dan gelir. Bir cümlede ilk geçtiği yerde bir kez yeter.
+#
+# En altta cümle parçaları durur: önce İngilizcesi, yanında Türkçesi.
+
+# 1: yazım. Harfler, satırlar, girinti ve neyin nerede bittiği.
+
+AYAZ1001 Satır Tab ile değil boşlukla sağa kaydırılır: her adım için {many} boşluk.
+AYAZ1002 Sağa bir adım {many} boşluktur, burada {spaces} boşluk var.
+AYAZ1003 Adda yalnız harf ve _ bulunur, rakam olmaz.
+AYAZ1004 Ad baştan sona küçük harftir. Yalnız [type:tip] ve [script:betik] büyük harfle başlar.
+AYAZ1005 [type:Tip] ve [script:betik] adı bitişik yazılır, örneğin OldGiant.
+AYAZ1006 '{word}' içinde iki alfabenin harfleri var ve bazıları birbirine benziyor. Hepsini tek alfabeyle yaz.
+AYAZ1007 Bu sayı çok büyük.
+AYAZ1008 Bu metin hiç bitmiyor, kapanan tırnak eksik.
+AYAZ1009 Kullanabileceklerin: =, <>, <, >, <= ve >=.
+AYAZ1010 Ad harfle başlar.
+AYAZ1011 Metin çift tırnak içinde durur.
+AYAZ1012 '!' diye bir işaret yok. Eşit değil '<>' ile yazılır, soru '{not}' ile tersine çevrilir.
+AYAZ1013 '%' diye bir işaret yok.
+AYAZ1014 Bu işaret dilde yok: '{sign}'.
+AYAZ1015 Yukarıdaki '{kind}' bitti, bu satır hiçbir şeyin içinde değil. Ya '{end}' satırının üstüne koy ya da daha sola.
+AYAZ1016 Burada bitecek açık bir şey yok.
+AYAZ1017 Neyin bittiğini de yaz: {end} {kind}.
+AYAZ1018 '{end} {kind}' tam kendi '{kind}' satırının altında durur, o da {from}. satırda.
+AYAZ1019 Bunun içinde hiçbir şey yok: {kind}. Bitecek bir şey de yok.
+AYAZ1020 '{end} {kind}' yazdıktan sonra satır biter.
+AYAZ1021 '{end} {kind}' yazdıktan sonra ya satır biter ya da '{until}' ile bir soru gelir: {end} {kind} {until} door.is_open()
+AYAZ1022 Burada {line}. satırdaki '{kind}' bitiyor, '{name}' değil. Şöyle yaz: '{end} {kind}'.
+AYAZ1023 {line}. satırdaki '{kind}' hâlâ açık. İşi bitince altına '{end} {kind}' yaz.
+AYAZ1024 [script:Betiğin] yaptıkları '{work}' içinde durur, altında da '{end} {work}'. '{calculate}' ise sorguya aittir.
+AYAZ1025 Bu satır hiçbir şeye ait değil. En solda duran satırın önünde boşluk olmaz, burada {many} boşluk var.
+AYAZ1026 Bu satırın sahibi yok. Bir [type:tipin] ya da [trait:özelliğin] altında, bir adım sağda durmalı.
+AYAZ1027 Satır şunlardan biriyle başlar: {words}. Önlerinde '{secret}' olabilir. '{name}' ile başlamaz.{near}
+AYAZ1028 Bu satır fazla sağda: önünde {many} boşluk var, {needed} boşluk olmalı.
+AYAZ1029 '{word}' boş. Yapılacak ya da söylenecek şey altında, bir adım sağda durur.{advice}
+AYAZ1030 [type:Tip] büyük harfle başlar: {big}.
+AYAZ1031 Burada {what} durmalı, {found} değil.
+AYAZ1032 '{name}' bir anahtar kelime. Burada {what} durmalı.
+AYAZ1033 Ad küçük harfle yazılır. Yalnız [type:tip] ve [script:betik] büyük harfle başlar.
+AYAZ1034 Satır burada biter, şu fazla: {found}.
+AYAZ1035 Büyük harfle başlar: {big}.
+
+# 2: adlar ve adresler. Tipler, nesneler, paketler ve kimin kim olduğu.
+
+AYAZ2001 '{secret}' yazdıktan sonra saklanan şey gelir: {kept}.
+AYAZ2002 '{solution}' bir çözüm adı olamaz. Küçük harfler ve kelimelerin arasında nokta olur, örneğin castle.server.
+AYAZ2003 '{bad}' bir [package:paket] adı olamaz. Klasör adı küçük harfli tek kelimedir, iki kelime için iki klasör açılır.
+AYAZ2004 '{solution}' bir çözüm, içinde yalnız modüller durur. Dosyayı kendi klasörüne koy.
+AYAZ2005 Burada yalnız main.ayaz durur. Öteki her dosya bir çözümün, bir modülün ve klasörlerinin içindedir, örneğin castle.server/town/Gate.ayaz.
+AYAZ2006 [type:Tip] yalnız kendini bilir. '{when}' yazdıktan sonra kendi sorusu gelir, örneğin is_open(), ya da bir sabit ({constant}). Şu gelmez: {found}.
+AYAZ2007 [event:Olayın] parantezi olmaz. Bir şey almaz, yalnız olduğunu söyler: {name}
+AYAZ2008 [event:Olay] bir şey almaz, yalnız olduğunu söyler: {name}. Kiminle ilgiliyse onu o anlatsın, örneğin 'sand_gate.entered'.
+AYAZ2009 Soru her zaman sorulabilir. '{word}' ya yalnız o zaman verilebilen bir komutun arkasında durur ya da o zaman olan bir [event:olayın].
+AYAZ2010 '{name}' yalnız cevap verir. Yolda olanı ancak bir şey yapan [fun:fonksiyon] anlatır.
+AYAZ2011 '{function}' içinde, yaparken neyi anlattığı durur, örneğin '{event} opened'. Şu durmaz: {found}.
+AYAZ2012 Bunu '{name}' işini yapan kendisi anlatır, başka bir şeyden doğmaz. '{when}' ile yazılan [event:olay] '{function}' içinde değil, yanında durur.
+AYAZ2013 Bir dosya tek bir [package:pakete] aittir.
+AYAZ2014 Burada modül yazılmaz. Onu klasör ve ilk satır söyler: {name} @castle.server.@town.
+AYAZ2015 main.ayaz bütün [package:paketlerin] dışındadır, bu yüzden paket yazmaz.
+AYAZ2016 Dosya boş. Şöyle başlar: '{word} {address}'.
+AYAZ2017 Dosya [package:paketiyle] başlar: {word} {address}.
+AYAZ2018 Bu dosya şu klasörde: {folder}. [package:Paketi] de bu yüzden şu olmalı: {address}.
+AYAZ2019 Ne olduğunu yaz. Yalnız [fun:fonksiyon] her şeyi kabul eder: {any}.
+AYAZ2020 Her satırda tek şey durur. Birden çok şey yalnız sorguya girer.
+AYAZ2021 [fun:Fonksiyon] her seferinde tek şey alır. Birden çok şey ancak geri verilir.
+AYAZ2022 Soru, nesneler hakkındadır. Bunu yalnız bir şey yapan [fun:fonksiyon] alır: {name}.
+AYAZ2023 [fun:Fonksiyon] şunlardan birini geri verir: '{yes_or_no}', '{number}', '{time}', '{many}' ile bir [type:tip]. Ya da hiçbir şey vermez.
+AYAZ2024 '{name}' zaten dilin kendisinde var.
+AYAZ2025 Yalnız [type:tip] başka bir tipi genişletir. [trait:Özellik] tek başına durur.
+AYAZ2026 [type:Tipin] altında neler yapabildiği ve ona neler olduğu durur: '{function}', '{event}' ya da '{more}'. Şu durmaz: {found}.
+AYAZ2027 [trait:Özelliğin] kendi özelliği olmaz. Hepsini [type:tip] sıralar.
+AYAZ2028 Oradan neyi istediğini de yaz: {address}. Örneğin {address}.Gate.
+AYAZ2029 Adres tam yazılır, burada çözüm eksik{whole}.@{words}.
+AYAZ2030 Burada neyin verildiği fark etmez, bu yüzden parantezin içi boş kalır: {name}().
+AYAZ2031 '{when}' yazdıktan sonra {what} gelir, örneğin '{when} is_open()'.
+AYAZ2032 [event:Olay] tek bir komuttan doğar. Öteki için ikinci bir olay yaz.
+AYAZ2033 Adres @ ile başlar, örneğin @castle.server.@town. Burada duran: {found}.
+AYAZ2034 Burada bir [package:paketin] adı durmalı, {found} değil.
+AYAZ2035 '{name}' bir [type:tip]. Hangisi olduğunu yaz.
+AYAZ2036 '{kind}' [type:tipinde] '{name}' yok.{near}
+AYAZ2037 [type:Tip] yalnız kendini bilir. '{name}' ise kimin hakkında olduğunu soruyor.
+AYAZ2038 Kim olduğunu yaz.
+AYAZ2039 '{name}' için [type:tip] yok.
+AYAZ2040 [type:Tip] kendi başına bir şey yapmaz. Hangi {name} olduğunu yaz, örneğin first_{own}.{command}().
+AYAZ2041 '{name}' bir [package:paket]. [fun:Fonksiyonun] kime ait olduğunu yaz, örneğin first_guard.spawn().
+AYAZ2042 '{name}' bir [event:olay], bir anda olup biter. Neyin sonucu olduğunu yaz.
+AYAZ2043 Parantezi de yaz: {name}().
+AYAZ2044 [type:Tip] yalnız kendini bilir. '{when}' yazdıktan sonra kendi sorusu gelir, örneğin is_open(), ya da bir sabit ({constant}). '{name}' gelmez.
+AYAZ2045 '{name}' zaten bir ad. Bir ad tek bir şeydir.
+AYAZ2046 '{name}' burada olmaz, {what} durmalı.{near}
+AYAZ2047 Bunu tanımıyorum: '{name}'.{near}
+AYAZ2048 @{from} ve @{to} birbirine muhtaç. İkisinden biri ötekisiz durabilmeli.
+AYAZ2049 '{name}' zaten tanımlı. {advice}
+AYAZ2050 {below} bir [package:paket]. Oradan neyi istediğini yaz, her satıra bir ad.
+AYAZ2051 '{name}' aynı [package:pakette] duruyor. '{word}' yazmana gerek yok.
+AYAZ2052 '{name}' zaten çağrıldı.
+AYAZ2053 Burada zaten bir '{name}' var: {other}. Bir ad tek bir şeydir.
+AYAZ2054 Böyle bir [package:paket] yok: {address}.{near}
+AYAZ2055 '{name}' bu [package:pakette] yok: {address}.{near}
+AYAZ2056 '{kind}' içinde '{name}' zaten var.
+AYAZ2057 '{function}' zaten bunu anlatıyor: '{tell}'.
+AYAZ2058 '{name}' bir [trait:özellik]. Bir şeyin ne olduğunu değil, ne yapabildiğini söyler. Burada [type:tip] durmalı.
+AYAZ2059 '{kind}' içinde '{name}' zaten var, şuradan geliyor: '{from}'.
+AYAZ2060 '{kind}' içinde '{name}' iki kez var: biri '{from}', öteki '{other}'{twice}.
+AYAZ2061 '{name}' hiç kullanılmıyor. Ya kullan ya da bu satırı sil.
+AYAZ2062 '{name}' kendi sayfasının sırrı, [package:paketi] {package}. Onu yalnız o sayfa kullanabilir.
+AYAZ2063 '{name}' bir [trait:özellik]. [type:Tipin] altında, bir adım sağda durur: {word} {name}.
+AYAZ2064 '{name}' bir [trait:özellik] değil, [type:tip]. Tipin adının arkasına yazılır: {kind} {own} {extend} {name}.
+AYAZ2065 '{name}' dönüp dolaşıp kendini genişletiyor, yolu: {way}.
+AYAZ2066 '{kind}' içinde '{name}' zaten var, şuradan geliyor: '{other}'.
+AYAZ2067 '{name}' burada kullanılmıyor.
+AYAZ2068 Nasıl bittiği yalnız bir komutun arkasında durur, '{kind}.{name}' ise komut değil.
+
+# 3: betikler ve akışları. Onları ne uyandırır, ne yaparlar, nasıl biterler.
+
+AYAZ3001 Bu, kim olduğunu söylüyor ama ne zaman olduğunu söylemiyor. Ona ne olduğu burada durur: {when} {name}.died. Hep öyle kalanı bir '{measure} {many}' seçer, adı da şunun yerine yazılır: {call}.
+AYAZ3002 Burada kimse eline verilmiyor, yalnız biri var mı diye soruluyor. O bir '{measure} {truth}' olur. Ya da önüne '{pass}' yaz.
+AYAZ3003 Kimin olduklarını yaz: {pass} {name} {from} castle.guard() {when} ... Yalnız [type:tip] yazarsan, nerede olursa olsun hepsi sayılır: {kind}.
+AYAZ3004 [script:Betiğin] nasıl bittiği bir soru değil. '{on} {result}' yaz, yeri de '{last}' içi ya da '{wait}' altıdır.
+AYAZ3005 '{word}' burada iki kez var.
+AYAZ3006 Her birinin ne olduğu zaten kendi '{many}' satırında yazıyor. Burada yalnız adı durur: {each} {name} {from} ...
+AYAZ3007 Addan sonra '{from}' gelir, sonra da kimin oldukları: {each} {name} {from} forest.wolf(). Burada duran: {found}.
+AYAZ3008 '{each}' sayıların değil, nesnelerin üzerinden geçer. Kaç kez yapılacağını '{repeat}' söyler: {repeat} push_count.{turn}
+AYAZ3009 '{name}' yazdıktan sonra ya satır biter ya da '{otherwise}', verilmezse ne olacağını söyler: {kind} {name} {otherwise} {value}
+AYAZ3010 '{otherwise}' yazdıktan sonra bir sabit ({constant}), [measure:ölçü] ya da [def:nesne] adı gelir: verilmezse o olur.
+AYAZ3011 Bu '{on}' ile, '{name}' yolda ne anlatıyorsa o yazılır. Şu yazılmaz: {there}.
+AYAZ3012 '{on}' yazdıktan sonra {flawless}, {flawed} ya da {failed} gelir. Şu gelmez: {there}.
+AYAZ3013 '{name}' nereden geliyorsa arkasında yazar: {kind} {name} {from} ve bir [const:sabit], [measure:ölçü] ya da [def:nesne] adı.
+AYAZ3014 Ad ile değerinin arasında '{from}' durur: {kind} {name} {from} {rest}
+AYAZ3015 '{name}' yazdıktan sonra '{from}' gelir, sonra da nereden geldiği.
+AYAZ3016 '{from}' yazdıktan sonra bir [const:sabit], [measure:ölçü] ya da [def:nesne] adı gelir.
+AYAZ3017 '{repeat}' tek başına sonsuza kadar sürer, bu yüzden zamanında bitemez. [script:Betiğin] ne kadar sürebileceği '{ensure}' içinde durur.
+AYAZ3018 Ya kaç kez ya da bir şey olana kadar. İkisi birden aynı '{repeat}' içinde olmaz.
+AYAZ3019 Bu '{repeat}' zaten yukarıda soruyor. Soru ya yukarıda durur ve ilk turdan önce sorulur, ya da aşağıda durur ve turdan sonra sorulur. İki yerde birden olmaz.
+AYAZ3020 Bu '{repeat}' kaç kez olacağını zaten yukarıda söylüyor. Orada '{repeat}' tek başına kalsın, en çok kaç kez olacağını buraya yaz: {within} {turns}.{turn}
+AYAZ3021 İkisini '{and}' ile bağla. İkisi de dolmadan bitmeli, hangisi önce dolarsa o bitirir.
+AYAZ3022 Ne kadar süreceği burada iki kez var.
+AYAZ3023 Kaç kez olacağı önde zaten yazıyor. '{within}' yazdıktan sonra burada bir süre gelir.
+AYAZ3024 Kaç tur olacağı burada iki kez var.
+AYAZ3025 Kaç kez olacağı birimiyle yazılır: {turns}.{turn}
+AYAZ3026 Buraya çıplak sayı yazılmaz. Ona bir sabit ({constant}) ile ad ver, sonra şöyle yaz: {repeat} push_count.{turn}
+AYAZ3027 Kendi uyanan [script:betikte] '{name}' olmaz, çünkü verecek kimse yok.
+AYAZ3028 '{name}' için burada bir '{work}' gerekir. {order}
+AYAZ3029 '{name}', '{script}' satırının bir adım sağında durur.
+AYAZ3030 [script:Betiği] uyandıran şey sonraki satırda, bir adım sağda durur. Altında da '{end} {word}'.
+AYAZ3031 '{word}' içinde tek satırda tek koşul durur. Birden çoksa '{and}' ya da '{or}' ile bağla.
+AYAZ3032 [script:Betiğin] ne kadar sürebileceği burada iki kez var.
+AYAZ3033 '{within}' bütün '{promise}' satırlarının üstünde durur.
+AYAZ3034 '{ensure}' içindeki satır ya '{promise}' ile başlar ve ne yapıldığını söyler, ya da '{within}' ile başlar ve [script:betiğin] ne kadar sürebileceğini söyler.
+AYAZ3035 '{name}' sorguya aittir. Daha önce yapılıp yapılmadığını ana program bilir. Bunu '{trigger}' içinde sor, örneğin '{not} gate.is_open()'.
+AYAZ3036 [script:Betiği] uyandıran şey '{trigger}' içinde durur. Başka bir betiğin bitişi de öyle, örneğin 'WolfNight {failed}'.
+AYAZ3037 '{inject}' [script:betiğe] dışarıdan verilecek şeyler için ayrıldı, henüz bir anlamı yok. Betiğin kendi başlattığı şey '{work}' içinde, başladığı yerde durur: '{task} Camera camera' yanında çalışır, '{wait} Camera camera' bitene kadar bekler.
+AYAZ3038 '{name}' burada durmaz. {order}
+AYAZ3039 '{script}' yazdıktan sonra buradaki adı gelir, örneğin '{word} {script} {own}'.
+AYAZ3040 [script:Betiğin] arkasına '{within}' yazılmaz. Ne kadar sürebileceği '{script}' betiğinin kendi '{ensure}' bölümünde durur.
+AYAZ3041 Bir şey verilmiyor, bu yüzden burada parantez olmaz.
+AYAZ3042 Ne olduğunu, '{script}' [script:betiğinin] '{input}' bölümündeki adıyla yaz, örneğin 'target: stable'.
+AYAZ3043 '{wait}' olmadan zamanında bitti mi diye kimse bakmaz. Önüne '{wait}' yaz.
+AYAZ3044 '{last}' beklemez, hemen yapılır.
+AYAZ3045 '{last}' ortalığı toplar, yeni bir şey başlatmaz.
+AYAZ3046 '{last}' beklemez, bu yüzden içinde bir şey tekrarlanmaz. Hemen yapılır.
+AYAZ3047 [script:Betiğin] arkasına '{within}' yazılmaz. Ne kadar sürebileceği betiğin kendi '{ensure}' bölümünde durur.
+AYAZ3048 Burada iç içe 20'den çok blok var. Bir kısmını ayrı bir [script:betik] yap ve onu bekle.
+AYAZ3049 '{wait}' yazdıktan sonra şunlardan biri gelir: bir komut, burada adıyla başlayan bir [script:betik], örneğin '{wait} Camera camera', ya da bir [task:görevin] adı. Şu gelmez: {found}.
+AYAZ3050 '{name}' ya '{wait}' ile bir [script:betik] adının altında durur ya da '{last}' içinde.
+AYAZ3051 Bütün '{name}' bölümleri bir arada, alt alta durur.
+AYAZ3052 '{on}' içinde '{on}' olmaz. O kısmı ayrı bir [script:betik] yap.
+AYAZ3053 Bu '{name}' için '{word}' yok.
+AYAZ3054 Buraya kadar '{name}' adında bir [script:betik] başlamadı. Verdiği şey ancak '{await}' yaptıktan sonra hazır olur.
+AYAZ3055 [script:Betik] kendi bitişini beklemez.
+AYAZ3056 '{name}' burada iki kez var. Bir kez yeter: {both}.
+AYAZ3057 [script:Betiğin] arkasında nasıl bittiği durur: {flawless}, {flawed} ya da {failed}.
+AYAZ3058 Sıra yalnız ilkine gelir, ötekilere hiç gelmez, çünkü bu '{each}' içindeki '{repeat}' sonsuza kadar sürüyor.
+AYAZ3059 Burada '{name}' başına gelen şey durur. Başka bir şey olunca hangisi olduğunu kimse bilemez. Onun için ayrı bir [script:betik] yaz.
+AYAZ3060 '{when}' yazdıktan sonra yalnız bir [event:olay] gelir, örneğin {name}.died. Hep öyle kalanı bir '{measure} {many}' seçer, adı da '{from}' arkasına yazılır.
+AYAZ3061 '{name}' veriliyor ama kimse kullanmıyor. Ya kullan ya da '{pass}' kelimesini sil.
+AYAZ3062 '{name}' veriliyor ama kimse kullanmıyor. Biri var mı diye sormak için '{measure} {truth}' yazılır.
+AYAZ3063 '{not}' [event:olayla] birlikte olmaz. Olay yalnızca olur.
+AYAZ3064 '{xor}' soruları bağlar. [event:Olaylar] tek tek gelir, onlar için '{or}' yeter.
+AYAZ3065 '{or}' [event:olayı] olayla, soruyu soruyla bağlar. Birini ötekiyle bağlamaz.
+AYAZ3066 [event:Olaylar] tek tek gelir, ikisi hiç aynı anda olmaz. İkisi de olmalıysa, ikincisini '{work}' içinde ayrı bir satırda bekle: {front}{second}. Biri yetiyorsa '{or}' yaz.
+AYAZ3067 Bu, hiç durmadan döner ve kimseye sıra gelmez. '{repeat}' içinde, her yolda bir '{wait}' ya da '{again}' bulunmalı.
+AYAZ3068 [event:Olay] bir anda olup biter, '{repeat}' ise yalnız iki turun arasında bakar. Burada soru sor, sorunun cevabı kalıcıdır.
+AYAZ3069 Buradan hiçbir zaman bir şey verilmez, çünkü yukarıdaki '{repeat}' sonsuza kadar sürüyor.
+AYAZ3070 Bu [script:betik] bunu hiç yapmıyor, o yüzden söz veremez. Söz, '{work}' ya da '{last}' içinde duran bir komutu söyler.
+AYAZ3071 '{wanted}' için {wanted_kind} gerekir, '{given}' ise {kind}.
+AYAZ3072 '{name}' verilmedi, bu yüzden onu burada kimse tanımıyor. '{trigger}' içinde önüne '{pass}' yaz.
+AYAZ3073 '{kind}' [script:betiğinin] '{output}' diye bir çıktısı yok.{near}
+AYAZ3074 '{name}' buraya kadar bir şey verdi mi, belli değil. Çıktısı ancak '{await} {name}' yaptıktan sonra hazır olur, başarısız olduysa hiç olmaz.
+AYAZ3075 '{name}' kendi uyanıyor, çünkü '{trigger}' bölümü var. Onu buradan başlatmak için o bölümü sil ya da bitmesini bekle: {wait} {until} {name} {flawless}
+AYAZ3076 '{name}' dönüp dolaşıp kendine geliyor, yolu: {way}.
+AYAZ3077 [script:Betik] kendini başlatmaz. Tekrar tekrar yapılan şey '{repeat}' içinde durur.
+AYAZ3078 Burada her biri için bir tane başlar, hepsinin adı da aynı olurdu. Her biri için yanda çalışacak [script:betik] kendi uyanır: '{trigger}' bölümü ona birini verir.
+AYAZ3079 Burada tekrar tekrar başlar, yan yana birikirdi. [task:Görev] bir kez başlar: '{repeat}' satırının üstünde ya da bir [event:olayın] '{on}' bölümünün dışında.
+AYAZ3080 '{written}' şurada duruyor: {to}. Orası şunun içinde değil: {from}. İş yalnız aşağı iner: [script:betik], kendi [package:paketindekini] ya da onun altındakini başlatır. '{written}' ayrı bir modülde dursun, ikisi de başlatabilsin. Ya da '{trigger}' ile kendi uyansın.
+AYAZ3081 '{kind}' bir şey almaz.
+AYAZ3082 '{kind}' [script:betiğinin] '{input}' diye bir girdisi yok. Olanlar: {names}.{near}
+AYAZ3083 '{input}' iki kez verildi.
+AYAZ3084 '{kind}' için şunlar eksik: {missing}. Şöyle yaz: {name}({example}).
+AYAZ3085 Ne olduğunu, '{kind}' [script:betiğinin] '{input}' bölümündeki adıyla yaz: {example}
+AYAZ3086 '{name}' zaten beklendi. Bir daha çalışsın istersen yeni bir tane başlat: {wait} {script} other_{name}.
+AYAZ3087 '{name}' burada başladı mı, belli değil. Onu her yolun geçtiği bir yerde başlat.
+AYAZ3088 '{wait}' yazdıktan sonra şunlardan biri gelir: bir komut, burada adıyla başlayan bir [script:betik], örneğin '{wait} Camera camera', ya da bir [task:görevin] adı. '{name}' gelmez.{near}
+AYAZ3089 Buraya kimse gelmez, çünkü yukarıdaki '{repeat}' sonsuza kadar sürüyor. Arkasına ne zamana kadar olduğunu yaz, '{repeat} {until}' ile bir soru, ya da kaç kez olduğunu, {repeat} push_count.{turn}. En sonda yapılacak şey '{last}' içinde durur.
+AYAZ3090 '{name}' {what}.
+AYAZ3091 '{name}' yolda bir şey anlatmıyor. Anlatabileceği şeyler kendi '{function}' bölümünde durur, örneğin '{event} opened', altında da '{end} {function}'.
+AYAZ3092 Bu '{on}' ile, '{name}' ne anlatıyorsa o yazılır: {known}. '{event}' yazılmaz.{near}
+
+# 4: değerler ve sorular. Sayılar, süreler, metinler, ölçüler ve koşullar.
+
+AYAZ4001 '{name}' şu an {number}, yarım tur diye bir şey yok. Tam sayı olmalı.
+AYAZ4002 '{name}' şu an {number}, hiçbir şey sıfırdan az kez yapılamaz.
+AYAZ4003 Burada açık bir sorgu yok. Hesap tek satırdır ve 'end' almaz.
+AYAZ4004 Sorudan sonra '{then}' gelir, {found} gelmez.
+AYAZ4005 '{otherwise}' yazdıktan sonra '{then}' gelmez, çünkü bir şey sormaz.
+AYAZ4006 Öyle olunca burada hiçbir şey yapılmıyor. {advice}, '{otherwise}' yazma.
+AYAZ4007 'math' diye bir şey yok. a + b ya da {min}(a, b) yaz.
+AYAZ4008 '{first}' ve '{second}' burada yan yana. Hangisi önce? Parantezle göster.
+AYAZ4009 [measure:Ölçü] ya '{select}' ile başlayan bir sorgudur ya da + - * / ile bir hesap, örneğin a + b.
+AYAZ4010 Yalnız {min}, {max} ve {rest} böyle yazılır, '{name}' yazılmaz.{near}
+AYAZ4011 '{name}' iki şey alır: ne kadar olduğu ve kaça bölündüğü.
+AYAZ4012 '{name}' iki ya da daha çok şey alır.
+AYAZ4013 '{name}' için ayrı bir [measure:ölçü] yaz.
+AYAZ4014 [fun:Fonksiyonun] içinde fonksiyon olmaz. Ona bir ölçü ({measure}) ile ad ver.
+AYAZ4015 Adın işareti çevrilmez. Onu değeri sıfır olan bir [const:sabitten] çıkar.
+AYAZ4016 İç içe çok fazla parantez var. Bir parçasına bir ölçü ({measure}) ile ad ver.
+AYAZ4017 Böldüğün şeye bir ölçü ({measure}) ile ad ver ki sıfır mı diye sorulabilsin.
+AYAZ4018 Burada bir [fun:fonksiyon] çağrılır, örneğin first_guard.spawn().
+AYAZ4019 Burada birden çok şey durur, örneğin many Wolf. Tek olan bir şey için: {one}.
+AYAZ4020 '{join}' ve '{next}' burada yan yana. Hangisi önce? Parantezle göster: a {join} (b {next} c).
+AYAZ4021 '{xor}' iki şeyin arasında durur: ya biri ya öteki, ikisi birden değil. Daha çoksa bir ölçü ({measure}) ile say ve bir ile karşılaştır.
+AYAZ4022 Burada metin olmaz, metin karşılaştırılamaz.
+AYAZ4023 Burada bir koşul durmalı, örneğin first_guard.sleeps(). Şu durmaz: {found}.
+AYAZ4024 Bir kez '{name}' yeter.
+AYAZ4025 Onun yerine işareti çevir: = için <>, > için <=, < için >=.
+AYAZ4026 Parantezin içinde parantez olmaz. Ya iki [script:betiğe] böl ya da bir parçasına bir ölçü ({measure}) ile ad ver.
+AYAZ4027 Bu parantezin içinde birbirine bağlanan bir şey yok, o yüzden gereksiz.
+AYAZ4028 Burada hesap yapılmaz. Ona bir ölçü ({measure}) ile ad ver.
+AYAZ4029 Şunlardan biriyle karşılaştır: = <> > < >= <=. Burada duran: {found}.
+AYAZ4030 [const:Sabit] ya Number ya Time ya da Text olur.
+AYAZ4031 Araya bir şey girmez: {word} {kind} {name}, sonra da değeri.
+AYAZ4032 Burada tırnak içinde bir metin durmalı, {found} değil.
+AYAZ4033 Bu metin boş.
+AYAZ4034 Burada bir sayı durmalı, {found} değil.
+AYAZ4035 Sayı burada yalnız yazılır, '{text}' ise kullanıldığı yerde durur: {constant} {number} {name} {written}, sonra da: {repeat} {name}.{text}
+AYAZ4036 {written}.{text} bir süredir: {constant} {time} {name} {written}.{text}
+AYAZ4037 Süre birimiyle yazılır, örneğin 5.{second}.
+AYAZ4038 Bir sürenin tek birimi olur. Her birine ayrı bir sabit ({constant}) ver, sonra topla: {measure} {time} all_of_it {from} one + other
+AYAZ4039 Süre sıfırdan küçük olmaz.
+AYAZ4040 Tur bir süre değildir, kaç kez olduğunu söyler: {constant} {number} {name} {written}, kullanıldığı yerde de: {repeat} {name}.{turn}
+AYAZ4041 Süre birimleri: {units}.{near}
+AYAZ4042 Önce ne olduğunu yaz: {number}, {time} ya da {truth}. Örneğin: {measure} {number} {name}
+AYAZ4043 [measure:Ölçü] şunlardan biridir: {number}, {time} ya da {truth}.
+AYAZ4044 Ad ile hesabın arasında '{from}' durur: {front} {from} a + b.
+AYAZ4045 Sorgu sonraki satırda, bir adım sağda başlar.
+AYAZ4046 Addan sonra '{from}' gelir: {front} {from} {rest}
+AYAZ4047 '{from}' yazdıktan sonra bir soru ya da hesap gelir: {front} {from} a + b. Sorgu ise sonraki satırda başlar, o zaman addan sonra '{from}' yazılmaz.
+AYAZ4048 Sorgu sonraki satırda, bir adım sağda başlar. Addan sonra '{from}' yazılmaz.
+AYAZ4049 Bu nesneler veriyor, bunlar ise sayı. Hepsi hakkında söylenen şey yine bir sayıdır: {measure} {number} ...
+AYAZ4050 Bu, nesnelerin kendisini veriyor, o yüzden '{calculate}' olmaz. Ya onu sil ya da yukarıdaki '{many}' kelimesini sil ve hangi sayı olduğunu söyle.
+AYAZ4051 Burada başka bir şey durmaz: {measure}. {order}
+AYAZ4052 Hangi sayılarına göre? Her birine sor, örneğin {order} {subject}.health().
+AYAZ4053 Sorguda burada bir '{word}' gerekir. {order}
+AYAZ4054 Burada '{subject}' durmalı, {found} değil.
+AYAZ4055 '{limit}' olmadan sıralama hiçbir şeyi değiştirmez. Ya '{limit}' ile kaç tane olduğunu yaz ya da '{order}' satırını sil.
+AYAZ4056 En çok kaç tane: 1 ya da daha büyük bir tam sayı.
+AYAZ4057 Sorgu şunlardan biriyle biter: {ways}. '{name}' ile bitmez.{near}
+AYAZ4058 Sorgu '{select}' ile başlar. Hesap ise tek satırda durur: {front} {from} a + b.
+AYAZ4059 Buraya çıplak sayı yazılmaz. Ona bir sabit ({constant}) ile ad ver.
+AYAZ4060 Buraya metin yazılmaz. Ona bir sabit ({constant} {text}) ile ad ver.
+AYAZ4061 Buraya çıplak {what} yazılmaz. Ona bir sabit ({constant}) ile ad ver, o adı da '{behind}' arkasına yaz.
+AYAZ4062 {why} Ona bir ölçü ({measure}) ile ad ver.
+AYAZ4063 '{name}.{output}' burada olmaz, {what} durmalı.
+AYAZ4064 '{name}' burada olmaz, {what} durmalı.
+AYAZ4065 Burada [fun:fonksiyon] olmaz. Ona bir ölçü ({measure}) ile ad ver.
+AYAZ4066 '{name}' başkasına verilemez.
+AYAZ4067 Parantezini de yaz, çünkü {does}: {call}(). Yalnız [event:olayın] parantezi olmaz.
+AYAZ4068 '{name}' bir sayı. Onu karşılaştır, örneğin {name} > 5.
+AYAZ4069 '{name}' bir '{word}' adı değil.
+AYAZ4070 '{name}.{output}' bir '{word}' adı değil.
+AYAZ4071 Satır burada biter, '.' fazla.
+AYAZ4072 '{one}' ya true ya false olur, buraya verilemez.
+AYAZ4073 '{function}' burada {wanted} alır, '{one}' ise {own}.
+AYAZ4074 '{function}' {count} şey alır, burada {given} tane var.
+AYAZ4075 '{name}' bir [event:olay]. Sorguda ise soru sorulur.
+AYAZ4076 '{name}' evet ya da hayır değil, birden çok şey verir. Üzerlerinden bir ölçü ({measure}) ile geç.
+AYAZ4077 '{name}' bir komut. Burada soru ya da [event:olay] durmalı.{advice}
+AYAZ4078 '{name}' {what}. Şunlardan biriyle karşılaştır: = <> > < >= <=.
+AYAZ4079 Burada bir koşul durmalı, örneğin first_guard.sleeps(). '{name}' durmaz.
+AYAZ4080 '{name}' bir sayı değil, {kind}. Hakkında bir soru sor, örneğin {name}.sleeps().
+AYAZ4081 '{name}' bir metin, karşılaştırılamaz.
+AYAZ4082 '{name}' üzerinden geçilecek birden çok şey vermiyor.
+AYAZ4083 Bu yarım kalmış.
+AYAZ4084 Burada {own} değil, {gives} var: {measure} {many} {gives} {name}
+AYAZ4085 Bu hepsinde aynı, kimseyi sıraya koymaz. '{name}' hakkında bir şey sor.
+AYAZ4086 '{name}' tek şey değil, birden çok şey verir. Üzerlerinden geç: {each} x {from} {name}
+AYAZ4087 Bu {says} değil, {gives} verir: {measure} {gives} {name}
+AYAZ4088 Sayı ile süre birbirine karışmaz.
+AYAZ4089 '{name}' {what}. Burada bir sayı ya da süre durmalı.
+AYAZ4090 '{sign}' süre almaz, sayı alır.
+AYAZ4091 '{name}' sıfır. Hiçbir şey sıfıra bölünmez.
+AYAZ4092 Bunun sıralanacak bir büyüklüğü yok: {kind}. Yalnız sayılar sıraya konur.
+AYAZ4093 Bu bir sayı değil: {kind}. Burada yalnız {count} ve {exist} çalışır.
+AYAZ4094 '{name}' bir [type:tip], hangileri olduğunu söylemez. Kimde olduklarını sor, örneğin sand_gate.guard().
+AYAZ4095 Küçük olan önce yazılır. Geriye doğru saymak için '{order}' ile '{descend}' kullan.
+AYAZ4096 Sorgu en çok {many} sayıya bakar.
+AYAZ4097 Adım değişmez. Burada bir sayı ya da sabit ({constant}) durmalı.
+AYAZ4098 Adım yukarı gider. Sıfır ya da daha küçük olursa sona hiç varılmaz.
+AYAZ4099 '{name}' bir sayı değil.
+AYAZ4100 '{first}' dönüp dolaşıp kendini okuyor, yolu: {way}.
+AYAZ4101 '{turns}' bir süre. Burada kaç kez olduğu durmalı, 'push_count.{turn}'. Ne kadar sürebileceği arkasında durur, '{within} {turns}'.
+AYAZ4102 '{time}' bir sayı. Kaç kez olacağı birimiyle yazılır: {time}.{turn}
+AYAZ4103 '{time}' {what}. Burada ne kadar süreceği durmalı, o da bir süredir, örneğin: {constant} {kind} short_rest 3.second
+AYAZ4104 [event:Olay] bir anda olup biter. '{word}' ise soru sorar.
+AYAZ4105 Sayı ile süre karşılaştırılamaz: solda {left}, sağda {right} var.
+AYAZ4106 '{name}' {what}, karşılaştırılamaz.
+AYAZ4107 '{name}' bir sayı vermiyor.
+AYAZ4108 Burada '{name}' ile bölünüyor, o da sıfır olabilir. Önce onu sor, bu satırda: {name} <> 0 and ...
+
+# Cümle parçaları
+
+"a type" = "bir [type:tip]"
+"a trait" = "bir [trait:özellik]"
+"a script" = "bir [script:betik]"
+"a text" = "bir metin"
+"a number" = "bir sayı"
+"a time" = "bir süre"
+"a yes or no" = "bir evet ya da hayır"
+"a name" = "bir ad"
+"true or false" = "ya true ya false"
+"number" = "sayı"
+"text" = "metin"
+"is a number" = "bir sayı"
+"is a time" = "bir süre"
+"gives a number" = "bir sayı verir"
+"does something" = "bir şey yapar"
+"answers" = "cevap verir"
+"a const or a measure" = "bir [const:sabit] ya da [measure:ölçü]"
+"a name written with '{word}'" = "'{word}' ile yazılmış bir ad"
+"a name written with '{definition}'" = "'{definition}' ile yazılmış bir ad"
+"a '{measure} {many}'" = "bir ölçü ({measure} {many})"
+"somebody who has many, such as forest.wolf(), or a '{measure}'" = "birden çok şeyi olan biri, örneğin forest.wolf(), ya da bir ölçü ({measure})"
+"and a name" = "bir de ad"
+"the name" = "adı"
+"the name it has here" = "buradaki adı"
+"the name of a function" = "bir [fun:fonksiyon] adı"
+"the name of a task" = "bir [task:görev] adı"
+"the name of a type" = "bir [type:tip] adı"
+"the name of an output" = "bir çıktı adı"
+"the name of the const" = "[const:sabit] adı"
+"the name of the event" = "[event:olayın] adı"
+"the name of the function" = "[fun:fonksiyonun] adı"
+"the name of the measure" = "[measure:ölçü] adı"
+"the name of the script" = "[script:betiğin] adı"
+"the name of the {part}" = "{part} adı"
+"the name of the {word}" = "{word} adı"
+"the name of what it takes" = "aldığı şeyin adı"
+"the name for each of them, such as wolf" = "her biri için bir ad, örneğin wolf,"
+"the name for each of them, such as x" = "her biri için bir ad, örneğin x,"
+"the end of the line" = "satırın sonu"
+"what has to be true" = "doğru olması gereken şey"
+"what it follows from" = "neyin sonucu olduğu"
+"{all} or {last}" = "{all} ya da {last}"
+" Did you mean '{best}'?" = " Şunu mu demek istedin: '{best}'?"
+" Write 'use {address}' at the top." = " En üste 'use {address}' yaz."
+" If there is nothing, leave out '{word}'." = " Bir şey yoksa '{word}' satırını da yazma."
+" How a command went stands first: {event} done {when} {command}() {flawless} {and} ..." = " Komutun nasıl bittiği önce yazılır: {event} done {when} {command}() {flawless} {and} ..."
+"The order is {name}." = "Sıra şöyle: {name}."
+"Ask the other way round" = "Soruyu tersinden sor"
+"Write: {word} {question}" = "Şöyle yaz: {word} {question}"
+"Write: {word} {not} {question}" = "Şöyle yaz: {word} {not} {question}"
+"No function inside a function." = "[fun:Fonksiyonun] içinde fonksiyon olmaz."
+"No function here." = "Burada [fun:fonksiyon] olmaz."
+"One name is one thing, so give one of them another name." = "Bir ad tek bir şeydir, birine başka bir ad ver."
+", and they are not the same" = ", ikisi de aynı değil"
+", such as @castle.server" = ", örneğin @castle.server"
+"is an event, it only happens. It stands in a '{trigger}' or behind '{wait} {until}'" = "bir [event:olay], yalnızca olur. Yeri '{trigger}' içi ya da '{wait} {until}' arkasıdır"
+"only answers, it does nothing. A question stands in a '{trigger}', behind '{test}' or behind '{until}'" = "yalnız cevap verir, bir şey yapmaz. Sorunun yeri '{trigger}' içi, '{test}' arkası ya da '{until}' arkasıdır"

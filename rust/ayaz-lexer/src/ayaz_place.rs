@@ -21,6 +21,7 @@ impl AyazPlace {
     /// place.
     pub fn error(&self, message: impl Into<AyazMessage>) -> AyazError {
         let said = message.into();
+        debug_assert!(said.code > 0, "a mistake without a number: {said}");
         AyazError { message: said.to_string(), said: Box::new(said), place: self.clone() }
     }
 }

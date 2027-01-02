@@ -1,4 +1,4 @@
-use std::fmt::{Display, Formatter, Result};
+use std::fmt::{Display, Formatter, Result, Write};
 
 /// A sentence of the engine: its number, how it reads in English, and what stands in it.
 ///
@@ -30,6 +30,27 @@ impl AyazMessage {
         if self.code == 0 { String::new() } else { format!("AYAZ{:04}", self.code) }
     }
 
+    /// Writes a sentence, and puts what it says about the parts to where their names stand. A word
+    /// of the script has no parts, and is written as it is.
+    pub(crate) fn fill(
+        &self,
+        sentence: &str,
+        out: &mut impl Write,
+        say: &impl Fn(&AyazMessage) -> String,
+    ) -> Result {
+        let mut rest = sentence;
+        while let Some((before, after)) = rest.split_once('{').filter(|_| !self.parts.is_empty()) {
+            let (name, behind) = after.split_once('}').unwrap_or((after, ""));
+            out.write_str(before)?;
+            match self.parts.iter().find(|(own, _)| *own == name) {
+                Some((_, part)) => out.write_str(&say(part))?,
+                None => write!(out, "{{{name}}}")?,
+            }
+            rest = behind;
+        }
+        out.write_str(rest)
+    }
+
     /// Whether nothing is said.
     pub fn is_empty(&self) -> bool {
         self.english.is_empty()
@@ -39,17 +60,7 @@ impl AyazMessage {
 /// The sentence in English.
 impl Display for AyazMessage {
     fn fmt(&self, out: &mut Formatter) -> Result {
-        let mut rest = self.english.as_str();
-        while let Some((before, after)) = rest.split_once('{').filter(|_| !self.parts.is_empty()) {
-            let (name, behind) = after.split_once('}').unwrap_or((after, ""));
-            write!(out, "{before}")?;
-            match self.parts.iter().find(|(own, _)| *own == name) {
-                Some((_, part)) => write!(out, "{part}")?,
-                None => write!(out, "{{{name}}}")?,
-            }
-            rest = behind;
-        }
-        write!(out, "{rest}")
+        self.fill(&self.english, out, &|part| part.to_string())
     }
 }
 

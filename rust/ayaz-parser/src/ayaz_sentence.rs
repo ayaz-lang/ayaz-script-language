@@ -171,7 +171,7 @@ impl<'a> AyazSentence<'a> {
         let mut letters = name.text.chars();
         let first: String = letters.by_ref().take(1).flat_map(char::to_uppercase).collect();
         let big = format!("{first}{}", letters.as_str());
-        Err(name.place.error(ayaz_phrase!("It starts with a big letter: {big}."; big)))
+        Err(name.place.error(ayaz_message!(1035; "It starts with a big letter: {big}."; big)))
     }
 
     /// Goes one word further only if it is the right one.

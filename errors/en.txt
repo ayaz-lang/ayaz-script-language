@@ -45,6 +45,7 @@ AYAZ1031 Here stands {what}, not {found}.
 AYAZ1032 '{name}' is a keyword; here stands {what}.
 AYAZ1033 A name is written small; only a type or a script starts with a big letter.
 AYAZ1034 The line ends here; {found} is too much.
+AYAZ1035 It starts with a big letter: {big}.
 
 # 2: names and addresses. Types, things, packages, and who is who.
 
